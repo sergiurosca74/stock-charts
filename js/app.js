@@ -1,5 +1,6 @@
 import { DataSource, TFS, tfById, marketOpen, nyOffset } from './data.js';
 import { LiveFeed } from './live.js';
+import { GistSync } from './sync.js';
 import { sma, ema, bollinger, rsi, macd, vwap, IND_TYPES } from './indicators.js';
 import { VolumeProfile, Drawings, DrawController } from './primitives.js';
 
@@ -24,9 +25,10 @@ const DEF_INDS = () => [
 const S = Object.assign({ drawW: 2, theme: 'dark', td: '', fh: '', sym: 'AAPL', tf: '1D', magnet: false, poll: 60, recent: [] }, store.get('settings', {}));
 let INDS = store.get('inds', null) || DEF_INDS();
 let WL = store.get('wl', null) || { cur: 'a', lists: [{ id: 'a', name: 'My list', items: [['AAPL', 'Apple Inc'], ['MSFT', 'Microsoft Corp'], ['NVDA', 'NVIDIA Corp'], ['AMZN', 'Amazon.com Inc'], ['GOOGL', 'Alphabet Inc Class A'], ['META', 'Meta Platforms Inc'], ['TSLA', 'Tesla Inc'], ['SPY', 'SPDR S&P 500 ETF'], ['QQQ', 'Invesco QQQ Trust']].map(([s, n]) => ({ s, n })) }] };
-const saveS = () => store.set('settings', S);
-const saveInds = () => store.set('inds', INDS);
-const saveWL = () => store.set('wl', WL);
+let syncSoon = () => {}; // replaced once sync is set up
+const saveS = () => { store.set('settings', S); syncSoon(); };
+const saveInds = () => { store.set('inds', INDS); syncSoon(); };
+const saveWL = () => { store.set('wl', WL); syncSoon(); };
 
 // ---------------- icons ----------------
 const IC = {
@@ -221,7 +223,7 @@ let tool = null;
 let undoStack = [];
 const clean = items => items.map(({ _box, _handles, ...d }) => d);
 function loadDrawings() { drLayer.items = store.get('dr.' + S.sym, []); drLayer.selected = null; undoStack = []; drLayer.redraw(); onSelect(null); }
-function saveDrawings() { if (drLayer.items.length) store.set('dr.' + S.sym, clean(drLayer.items)); else store.del('dr.' + S.sym); }
+function saveDrawings() { if (drLayer.items.length) store.set('dr.' + S.sym, clean(drLayer.items)); else store.del('dr.' + S.sym); syncSoon(); }
 function snapshot() { undoStack.push(JSON.stringify(clean(drLayer.items))); if (undoStack.length > 60) undoStack.shift(); }
 function undo() {
   if (!undoStack.length) return toast('Nothing to undo');
@@ -630,6 +632,8 @@ function openSettings() {
       <select id="pollS">${[[60, 'Every minute'], [120, 'Every 2 minutes'], [300, 'Every 5 minutes']].map(([v, t]) => `<option value="${v}" ${S.poll == v ? 'selected' : ''}>${t}</option>`).join('')}</select></div>
     <label class="switch"><input type="checkbox" id="magS" ${S.magnet ? 'checked' : ''}> Magnet: drawing points snap to candle prices</label>
     <label class="switch"><input type="checkbox" id="thS" ${S.theme === 'light' ? 'checked' : ''}> Light theme</label>
+    <h3>Sync between devices</h3>
+    <div id="syncBox"></div>
     <h3>Backup</h3>
     <p class="small muted">Watchlists, indicators, drawings and settings live in this browser only. Save a backup file here and restore it on your other device. Keys are not included.</p>
     <div class="btnRow"><button class="btn" id="bkSave">Download backup</button><label class="btn" for="bkFile" style="display:inline-flex;align-items:center">Restore from file</label><input type="file" id="bkFile" accept=".json,application/json" hidden></div>
@@ -644,11 +648,12 @@ function openSettings() {
     toast(S.td ? 'Keys saved, loading real data' : 'Keys cleared, showing demo data');
     closeSheet(); load(true);
   };
+  renderSyncBox(body.querySelector('#syncBox'));
   body.querySelector('#pollS').onchange = e => { S.poll = +e.target.value; saveS(); };
   body.querySelector('#magS').onchange = e => { S.magnet = e.target.checked; saveS(); renderTools(); };
   body.querySelector('#thS').onchange = e => { S.theme = e.target.checked ? 'light' : 'dark'; saveS(); applyTheme(); };
   body.querySelector('#bkSave').onclick = () => {
-    const { td, fh, ...settings } = S;
+    const { td, fh, gh, ...settings } = S;
     const dr = {};
     for (const k of store.keys()) if (k.startsWith('dr.')) dr[k.slice(3)] = store.get(k, []);
     const blob = new Blob([JSON.stringify({ app: 'candledesk', v: 1, saved: new Date().toISOString(), settings, inds: INDS, wl: WL, drawings: dr }, null, 1)], { type: 'application/json' });
@@ -665,7 +670,7 @@ function openSettings() {
       if (!(await confirmBox('Replace your watchlists, indicators, drawings and settings with this backup?', 'Restore'))) return;
       for (const k of store.keys()) if (k.startsWith('dr.')) store.del(k);
       for (const [sym, items] of Object.entries(j.drawings || {})) store.set('dr.' + sym, items);
-      store.set('settings', { ...j.settings, td: S.td, fh: S.fh });
+      store.set('settings', { ...j.settings, td: S.td, fh: S.fh, gh: S.gh });
       if (j.inds) store.set('inds', j.inds);
       if (j.wl) store.set('wl', j.wl);
       location.reload();
@@ -831,6 +836,109 @@ document.addEventListener('keydown', e => {
   document.addEventListener('webkitfullscreenchange', paint);
 }
 
+// ---------------- sync between devices (GitHub Gist) ----------------
+const sync = new GistSync({
+  getToken: () => S.gh,
+  store,
+  busy: () => !!dc.act,
+  getLocal: () => {
+    const drawings = {};
+    for (const k of store.keys()) if (k.startsWith('dr.')) for (const d of store.get(k, [])) if (d && d.id) drawings[d.id] = { sym: k.slice(3), d };
+    return {
+      lists: Object.fromEntries(WL.lists.map(l => [l.id, { name: l.name, items: l.items }])),
+      listOrder: WL.lists.map(l => l.id),
+      inds: INDS,
+      recent: S.recent,
+      drawings,
+    };
+  },
+  applyLocal: m => {
+    // watchlists
+    const alive = Object.entries(m.lists).filter(([, l]) => !l.del);
+    const order = (m.listOrder?.v || []).filter(id => m.lists[id] && !m.lists[id].del);
+    const rest = alive.map(([id]) => id).filter(id => !order.includes(id)).sort((a, b) => m.lists[a].t - m.lists[b].t);
+    WL.lists = [...order, ...rest].map(id => ({ id, name: m.lists[id].name, items: m.lists[id].items || [] }));
+    if (!WL.lists.length) WL.lists = [{ id: uid(), name: 'My list', items: [] }];
+    if (!WL.lists.some(l => l.id === WL.cur)) WL.cur = WL.lists[0].id;
+    store.set('wl', WL);
+    // indicators
+    if (m.inds && JSON.stringify(m.inds.v) !== JSON.stringify(INDS)) { INDS = m.inds.v; store.set('inds', INDS); buildIndicators(); }
+    // recent symbols
+    if (m.recent) { S.recent = m.recent.v || []; store.set('settings', S); }
+    // drawings, grouped by symbol
+    const by = {};
+    for (const x of Object.values(m.drawings)) if (!x.del && x.sym && x.d) (by[x.sym] ||= []).push(x.d);
+    for (const k of store.keys()) if (k.startsWith('dr.') && !by[k.slice(3)]) store.del(k);
+    for (const [sym, list] of Object.entries(by)) store.set('dr.' + sym, list);
+    const mineNow = by[S.sym] || [];
+    if (JSON.stringify(mineNow) !== JSON.stringify(clean(drLayer.items))) {
+      const selId = drLayer.selected && drLayer.selected.id;
+      drLayer.items = mineNow.map(d => ({ ...d }));
+      drLayer.selected = drLayer.items.find(d => d.id === selId) || null;
+      onSelect(drLayer.selected);
+      drLayer.redraw();
+    }
+    if (screen === 'wl') renderWL();
+    liveSubs();
+    toast('Updated from your other device');
+  },
+  onStatus: (s, msg) => {
+    const box = document.querySelector('#syncBox');
+    if (box) renderSyncBox(box);
+    if (s === 'error' && msg !== lastSyncErr) toast('Sync: ' + msg);
+    lastSyncErr = s === 'error' ? msg : '';
+  },
+});
+let lastSyncErr = '', syncT;
+syncSoon = () => { if (!sync.on) return; clearTimeout(syncT); syncT = setTimeout(() => sync.sync(), 4000); };
+setInterval(() => { if (sync.on && !document.hidden) sync.sync(); }, 60000);
+document.addEventListener('visibilitychange', () => { if (!document.hidden && sync.on) sync.sync(); });
+
+const TOKEN_URL = 'https://github.com/settings/tokens/new?scopes=gist&description=CandleDesk%20sync';
+function renderSyncBox(box) {
+  if (!S.gh) {
+    box.innerHTML = `
+      <p class="small muted">Keep watchlists, drawings and indicators the same on your phone and PC. Data is saved in a secret file (a Gist) in your GitHub account. API keys and the theme stay on each device.</p>
+      <ol class="small steps">
+        <li>Open <a href="${TOKEN_URL}" target="_blank" rel="noopener">GitHub: new token</a>. The name and the <b>gist</b> permission are already filled in.</li>
+        <li>Set <b>Expiration</b> to <b>No expiration</b> (or the longest you like), scroll down and click <b>Generate token</b>.</li>
+        <li>Copy the token (starts with <code>ghp_</code>) and paste it below.</li>
+        <li>On your other device, paste the <b>same token</b> here.</li>
+      </ol>
+      <p class="small muted">Connect the device with your main data first. When a second device connects, the online copy wins where both have the same item; items only on that device are added.</p>
+      <form id="ghF" class="btnRow"><input id="ghI" placeholder="Paste GitHub token" autocomplete="off" spellcheck="false" style="flex:1;font-size:16px;padding:9px 12px;border:1px solid var(--line);border-radius:8px;background:var(--bg);min-height:42px"><button class="btn primary">Connect</button></form>`;
+    box.querySelector('#ghF').onsubmit = async e => {
+      e.preventDefault();
+      const tok = box.querySelector('#ghI').value.trim();
+      if (!tok) return;
+      const btn = box.querySelector('#ghF button'); btn.disabled = true; btn.textContent = 'Connecting…';
+      S.gh = tok;
+      try {
+        const login = await sync.connect();
+        store.set('settings', S);
+        await sync.sync();
+        toast(store.get('sync.err', null) ? 'Sync: ' + store.get('sync.err') : `Sync on, connected as ${login}`);
+      } catch (err) {
+        S.gh = ''; store.set('settings', S);
+        toast('Could not connect: ' + err.message);
+      }
+      renderSyncBox(box);
+    };
+    return;
+  }
+  const last = store.get('sync.last', 0), err = store.get('sync.err', null);
+  box.innerHTML = `
+    <p class="small">${err ? `<span style="color:var(--down)">Sync problem: ${esc(err)}</span>` : `<span class="up">●</span> Sync on`} · GitHub account <b>${esc(store.get('sync.login', ''))}</b>${last ? ` · last synced ${new Date(last).toLocaleTimeString()}` : ''}</p>
+    <div class="btnRow"><button class="btn" id="syncNow">Sync now</button><button class="btn danger" id="syncOff">Disconnect</button></div>`;
+  box.querySelector('#syncNow').onclick = async () => { await sync.sync(); toast(store.get('sync.err', null) ? 'Sync: ' + store.get('sync.err') : 'Synced'); renderSyncBox(box); };
+  box.querySelector('#syncOff').onclick = async () => {
+    if (!(await confirmBox('Stop syncing on this device? Your data stays here and in your GitHub account.', 'Disconnect'))) return openSettings();
+    S.gh = ''; store.set('settings', S);
+    for (const k of ['sync.gist', 'sync.shadow', 'sync.last', 'sync.err', 'sync.login']) store.del(k);
+    openSettings();
+  };
+}
+
 // ---------------- start ----------------
 applyTheme();
 liveSubs();
@@ -841,3 +949,4 @@ buildIndicators();
 loadDrawings();
 updateHeader();
 load(true);
+if (sync.on) sync.sync();

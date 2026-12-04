@@ -196,3 +196,6 @@ button { cursor: pointer; }
   #sheet { max-height: 94vh; }
   #wlScreen { padding-top: 6px; }
 }
+
+.steps { padding-left: 20px; margin: 6px 0; } .steps li { margin: 4px 0; }
+#sheetBody code { font-size: 12px; }
