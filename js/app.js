@@ -530,7 +530,7 @@ function confirmBox(text, ok = 'OK') {
   });
 }
 let toastT;
-function toast(t) { const el = $('#toast'); el.textContent = t; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => el.hidden = true, 2800); }
+function toast(t) { const el = $('#toast'); el.textContent = t; el.hidden = false; clearTimeout(toastT); toastT = setTimeout(() => el.hidden = true, t.length > 80 ? 8000 : 2800); }
 
 // ---------------- symbol search ----------------
 function resultRows(list) {
@@ -816,9 +816,15 @@ document.addEventListener('keydown', e => {
     try {
       if (isFs()) { try { screen.orientation.unlock(); } catch {} await (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
       await (root.requestFullscreen ? root.requestFullscreen({ navigationUI: 'hide' }) : root.webkitRequestFullscreen());
-      if (matchMedia('(pointer: coarse)').matches && screen.orientation && screen.orientation.lock) {
-        try { await screen.orientation.lock('landscape'); } catch { toast('Turn your phone sideways for landscape'); }
+      if (!matchMedia('(pointer: coarse)').matches) return; // computers: full screen only
+      if (!screen.orientation || !screen.orientation.lock) return toast('This browser can\'t rotate the screen. Turn on auto-rotate and turn your phone sideways.');
+      // give the browser a moment to finish entering full screen, then try to rotate
+      await new Promise(r => setTimeout(r, 300));
+      let err;
+      for (const o of ['landscape', 'landscape-primary']) {
+        try { await screen.orientation.lock(o); err = null; break; } catch (e) { err = e; }
       }
+      if (err) toast(`Couldn't rotate (${err.name}: ${err.message}). Turn on auto-rotate and turn your phone sideways.`);
     } catch { toast('Full screen is not available in this browser'); }
   };
   document.addEventListener('fullscreenchange', paint);
