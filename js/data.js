@@ -57,6 +57,7 @@ export class DataSource {
   // ---- candles ----
   async candles(sym, tf, { fresh = false } = {}) {
     const key = `${sym}|${tf.id}`;
+    this.mergeFrom = undefined;
     const hit = this.cache.get(key);
     if (this.demo) {
       if (!hit) this.cache.set(key, { bars: demoBars(sym, tf), at: Date.now() });
@@ -68,6 +69,7 @@ export class DataSource {
       // incremental: only the last few bars
       const size = Math.min(5000, Math.ceil(age / 1000 / tf.sec) + 3);
       const add = await this.fetchTD(sym, tf, size);
+      this.mergeFrom = add.length ? add[0].time : Infinity;
       hit.bars = mergeBars(hit.bars, add);
       hit.at = Date.now();
       return hit.bars;
@@ -160,12 +162,14 @@ function dedupe(bars) {
   return out;
 }
 
+// Replace old bars from add[0] onward with add, but keep newer bars that only
+// the live feed has created so far (they get corrected on a later poll).
 export function mergeBars(old, add) {
   if (!add.length) return old;
-  const first = add[0].time;
+  const first = add[0].time, last = add[add.length - 1].time;
   let i = old.length;
   while (i > 0 && old[i - 1].time >= first) i--;
-  return old.slice(0, i).concat(add);
+  return old.slice(0, i).concat(add, old.filter(b => b.time > last));
 }
 
 // New York wall-clock "now", as fake-UTC seconds (matches bar times).
@@ -174,6 +178,9 @@ export function nyNow() {
     .formatToParts(new Date()).reduce((o, x) => (o[x.type] = x.value, o), {});
   return Date.UTC(+p.year, +p.month - 1, +p.day, +p.hour, +p.minute, +p.second) / 1000;
 }
+
+// Seconds to add to a real UTC timestamp to get New York wall-clock seconds.
+export function nyOffset() { return Math.round((nyNow() - Date.now() / 1000) / 60) * 60; }
 
 // Is the US market (incl. a small margin) open now?
 export function marketOpen() {

@@ -1,4 +1,5 @@
-import { DataSource, TFS, tfById, marketOpen } from './data.js';
+import { DataSource, TFS, tfById, marketOpen, nyOffset } from './data.js';
+import { LiveFeed } from './live.js';
 import { sma, ema, bollinger, rsi, macd, vwap, IND_TYPES } from './indicators.js';
 import { VolumeProfile, Drawings, DrawController } from './primitives.js';
 
@@ -290,7 +291,8 @@ function baseStatus() {
   if (ds.demo) return setStatus('Demo data, not real prices · add your free API keys in Settings', true);
   const b = ctrl.bars[ctrl.bars.length - 1];
   const t = b ? new Date(b.time * 1000).toISOString().slice(tfById(S.tf).intra ? 11 : 0, tfById(S.tf).intra ? 16 : 10) : '';
-  setStatus(`Twelve Data · ${marketOpen() ? 'market open, updating' : 'market closed'} · last bar ${t} NY`);
+  const src = live.flowing ? 'Live trades (Finnhub), corrected by Twelve Data' : 'Twelve Data';
+  setStatus(`${src} · ${marketOpen() ? 'market open' : 'market closed'} · last bar ${t} NY`);
 }
 function showMsg(html) { const m = $('#msg'); m.hidden = !html; m.innerHTML = html ? `<div class="box">${html}</div>` : ''; }
 
@@ -331,7 +333,8 @@ function applyBars(bars, reset) {
     const n = bars.length;
     chart.timeScale().setVisibleLogicalRange({ from: Math.max(0, n - (chartEl.clientWidth < 600 ? 90 : 160)), to: n + 6 });
   } else {
-    for (const b of bars) if (b.time >= prevLast) candle.update(b);
+    const from = Math.min(ds.mergeFrom ?? prevLast, prevLast);
+    for (const b of bars) if (b.time >= from) candle.update(b, b.time < prevLast);
   }
   updateIndicators();
   updateHeader();
@@ -364,11 +367,99 @@ async function refreshHeaderQuote() {
   try { const q = await ds.quote(sym); if (q && !q.missing && sym === S.sym) { headerQuote = { ...q, sym }; updateHeader(); } } catch {}
 }
 
+// ---------------- live trades (Finnhub stream) ----------------
+const live = new LiveFeed({ getKey: () => S.fh, onTrade: (s, p, ms, v) => onTrade(s, p, ms, v), onState: () => renderLive() });
+let nyOff = nyOffset(), chartDirty = false, indDirty = false;
+const wlDirty = new Set();
+setInterval(() => { nyOff = nyOffset(); }, 60000);
+
+function liveSubs() {
+  const syms = new Set([S.sym]);
+  if (screen === 'wl') for (const it of curList().items) syms.add(it.s);
+  live.watch(syms);
+}
+// connect only while the page is visible, a key is set and the market is open
+function liveCheck() {
+  const want = S.fh && !ds.demo && !document.hidden && marketOpen();
+  if (want) live.start(); else if (live.state !== 'off') live.stop();
+  renderLive();
+}
+setInterval(liveCheck, 15000);
+document.addEventListener('visibilitychange', liveCheck);
+
+function renderLive() {
+  const el = $('#liveDot');
+  if (!S.fh || ds.demo) { el.hidden = true; return; }
+  el.hidden = false;
+  let cls, label, tip;
+  if (!marketOpen()) { cls = 'off'; label = 'Closed'; tip = 'Live updates resume when the US market opens (9:30 New York time).'; }
+  else if (live.flowing) { cls = 'on'; label = 'Live'; tip = 'Live: the last candle moves with each trade (Finnhub). Twelve Data corrects candles every 5 minutes.'; }
+  else if (live.state === 'live') { cls = 'idle'; label = 'Live'; tip = 'Connected, waiting for trades.'; }
+  else if (live.state === 'connecting') { cls = 'wait'; label = 'Live'; tip = 'Connecting to live trades…'; }
+  else if (live.state === 'error') { cls = 'wait'; label = 'Live'; tip = 'Live trades unavailable: ' + (live.error || 'reconnecting') + '. The chart still updates every minute.'; }
+  else { cls = 'off'; label = 'Live'; tip = 'Live trades off.'; }
+  el.className = 'live ' + cls;
+  el.title = tip;
+  el.dataset.tip = tip;
+  el.querySelector('span').textContent = label;
+}
+$('#liveDot').onclick = () => toast($('#liveDot').dataset.tip || '');
+
+function onTrade(sym, p, ms, v) {
+  const t = Math.floor(ms / 1000) + nyOff;
+  const mins = Math.floor((t % 86400) / 60);
+  if (mins < 570 || mins >= 960) return; // regular session only, like the candles
+  if (sym === S.sym) {
+    if (headerQuote && headerQuote.sym === sym) headerQuote.price = p;
+    if (ctrl.bars.length && applyTrade(t, p, v)) chartDirty = true;
+  }
+  const q = quotes.get(sym);
+  if (q && q.prev) { q.price = p; q.chg = p - q.prev; q.pct = q.chg / q.prev * 100; wlDirty.add(sym); }
+}
+
+// Put one trade into the right candle. Returns true if the chart changed.
+function applyTrade(t, p, v) {
+  const bars = ctrl.bars, tf = tfById(S.tf), last = bars[bars.length - 1];
+  const day = Math.floor(t / 86400) * 86400;
+  let time;
+  if (tf.intra) {
+    if (t < last.time) return false;
+    const sameDay = Math.floor(last.time / 86400) * 86400 === day;
+    if (sameDay && t < last.time + tf.sec) time = last.time;
+    else if (sameDay) time = last.time + Math.floor((t - last.time) / tf.sec) * tf.sec;
+    else { const open = day + 570 * 60; time = open + Math.floor((t - open) / tf.sec) * tf.sec; }
+  } else if (tf.id === '1D') {
+    if (day < last.time) return false;
+    time = day;
+  } else {
+    if (t < last.time) return false;
+    time = t < last.time + 7 * 86400 ? last.time : day - ((new Date(day * 1000).getUTCDay() + 6) % 7) * 86400;
+  }
+  if (time === last.time) {
+    last.high = Math.max(last.high, p); last.low = Math.min(last.low, p); last.close = p; last.volume += v;
+  } else {
+    bars.push({ time, open: p, high: p, low: p, close: p, volume: v });
+  }
+  indDirty = true;
+  return true;
+}
+
+// draw at most 4 times a second; indicators once a second
+setInterval(() => {
+  if (chartDirty) { chartDirty = false; candle.update(ctrl.bars[ctrl.bars.length - 1]); updateHeader(); baseStatus(); if (hoverIdx == null) renderLegend(); }
+  if (wlDirty.size && screen === 'wl' && !wlEdit) { for (const s of wlDirty) updateWLRow(s); wlDirty.clear(); }
+}, 250);
+setInterval(() => {
+  if (indDirty && !document.hidden) { indDirty = false; updateIndicators(); }
+  renderLive();
+}, 1000);
+
 // polling while the chart is visible and the market is open
 setInterval(() => {
   if (document.hidden || screen !== 'chart' || ds.demo || !ctrl.bars.length) return;
   const tf = tfById(S.tf);
-  const every = (tf.intra ? S.poll : Math.max(300, S.poll)) * 1000;
+  // with live trades flowing, Twelve Data only corrects the candles every 5 minutes
+  const every = (tf.intra && !live.flowing ? S.poll : Math.max(300, S.poll)) * 1000;
   if (Date.now() - lastLoad < every) return;
   if (!marketOpen()) { baseStatus(); return; }
   lastLoad = Date.now();
@@ -383,6 +474,7 @@ function setSymbol(sym, name) {
   S.recent = [{ s: sym, n: name || S.recent.find(r => r.s === sym)?.n || '' }, ...S.recent.filter(r => r.s !== sym)].slice(0, 12);
   saveS();
   headerQuote = null;
+  liveSubs();
   setTool(null);
   loadDrawings();
   updateHeader();
@@ -540,12 +632,13 @@ function openSettings() {
     <p class="small muted">Watchlists, indicators, drawings and settings live in this browser only. Save a backup file here and restore it on your other device. Keys are not included.</p>
     <div class="btnRow"><button class="btn" id="bkSave">Download backup</button><label class="btn" for="bkFile" style="display:inline-flex;align-items:center">Restore from file</label><input type="file" id="bkFile" accept=".json,application/json" hidden></div>
     <h3>About</h3>
-    <p class="small muted">Free data can be delayed and is not suitable for live order decisions. Twelve Data free plan: about 8 requests per minute and 800 per day; Finnhub free plan: about 60 per minute. Volume profile is estimated from the candles on screen. Charts drawn with Lightweight Charts™ by TradingView (Apache 2.0).</p>
+    <p class="small muted">Free data can be delayed and is not suitable for live order decisions. Twelve Data free plan: about 8 requests per minute and 800 per day; Finnhub free plan: about 60 per minute, plus a live trade stream that moves the last candle during market hours (the green Live dot); live volume is approximate until Twelve Data corrects it every 5 minutes. Volume profile is estimated from the candles on screen. Charts drawn with Lightweight Charts™ by TradingView (Apache 2.0).</p>
     <div class="btnRow"><button class="btn danger" id="resetAll">Reset everything</button></div>`);
   body.querySelector('#keysF').onsubmit = e => {
     e.preventDefault();
     S.td = body.querySelector('#kTd').value.trim(); S.fh = body.querySelector('#kFh').value.trim(); saveS();
     ds.cache.clear(); quotes.clear(); headerQuote = null;
+    live.stop(); liveCheck();
     toast(S.td ? 'Keys saved, loading real data' : 'Keys cleared, showing demo data');
     closeSheet(); load(true);
   };
@@ -609,6 +702,14 @@ function renderWL() {
     return `<div class="row" data-s="${esc(it.s)}"><div><div class="s">${esc(it.s)}</div><div class="n">${esc(it.n || '')}</div></div><div class="px num">${wlEdit ? '' : q && q.price != null ? q.price.toFixed(q.price < 1 ? 4 : 2) : '—'}</div>${right}</div>`;
   }).join('');
 }
+function updateWLRow(sym) {
+  const row = document.querySelector(`#wlRows .row[data-s="${CSS.escape(sym)}"]`), q = quotes.get(sym);
+  if (!row || !q || q.price == null) return;
+  const cls = q.chg >= 0 ? 'up' : 'down';
+  row.querySelector('.px').textContent = q.price.toFixed(q.price < 1 ? 4 : 2);
+  const ch = row.querySelector('.ch');
+  if (ch) { ch.className = 'ch num ' + cls; ch.innerHTML = `${q.chg >= 0 ? '+' : ''}${q.chg.toFixed(2)}<div>${q.pct >= 0 ? '+' : ''}${q.pct.toFixed(2)}%</div>`; }
+}
 async function refreshQuotes() {
   clearTimeout(wlTimer);
   if (screen !== 'wl') return;
@@ -616,9 +717,9 @@ async function refreshQuotes() {
   const L = curList(), syms = L.items.map(i => i.s);
   ds.fhLimit.drop(() => true);
   await Promise.all(syms.map(s => ds.quote(s).then(q => { if (q) { quotes.set(s, q); if (screen === 'wl' && !wlEdit) renderWL(); } }).catch(() => {})));
-  if (screen === 'wl') wlTimer = setTimeout(refreshQuotes, marketOpen() ? 30000 : 120000);
+  if (screen === 'wl') wlTimer = setTimeout(refreshQuotes, !marketOpen() ? 120000 : live.flowing ? 300000 : 30000);
 }
-$('#wlTabs').onclick = e => { const b = e.target.closest('[data-l]'); if (b) { WL.cur = b.dataset.l; saveWL(); renderWL(); refreshQuotes(); } };
+$('#wlTabs').onclick = e => { const b = e.target.closest('[data-l]'); if (b) { WL.cur = b.dataset.l; saveWL(); renderWL(); refreshQuotes(); liveSubs(); } };
 $('#wlNew').onclick = async () => {
   if (WL.lists.length >= 20) return toast('You can have up to 20 watchlists');
   const n = await askText('New watchlist', '', 'Name');
@@ -646,7 +747,7 @@ function addTicker(sym, name) {
   if (!/^[A-Z][A-Z.\-]{0,9}$/.test(sym)) return toast('That doesn\'t look like a ticker');
   if (L.items.some(i => i.s === sym)) return toast(sym + ' is already in this list');
   if (L.items.length >= 25) return toast('A watchlist can hold up to 25 tickers');
-  L.items.push({ s: sym, n: name || '' }); saveWL();
+  L.items.push({ s: sym, n: name || '' }); saveWL(); liveSubs();
   $('#wlInput').value = ''; $('#wlSugg').hidden = true;
   renderWL(); refreshQuotes();
 }
@@ -675,6 +776,7 @@ function show(s) {
   $('#wlBtn').textContent = s === 'wl' ? 'Back to chart' : 'Watchlists';
   document.querySelectorAll('#bottom [data-nav]').forEach(b => b.classList.toggle('on', b.dataset.nav === s || (b.dataset.nav === 'draw' && s === 'chart' && $('#chartScreen').classList.contains('drawing'))));
   document.querySelectorAll('#bottom [data-nav=chart]').forEach(b => b.classList.toggle('on', s === 'chart' && !$('#chartScreen').classList.contains('drawing')));
+  liveSubs();
   if (s === 'wl') { renderWL(); refreshQuotes(); }
   else { clearTimeout(wlTimer); if (ctrl.bars.length && Date.now() - lastLoad > 60000 && !ds.demo) load(false); }
 }
@@ -701,6 +803,8 @@ document.addEventListener('keydown', e => {
 
 // ---------------- start ----------------
 applyTheme();
+liveSubs();
+liveCheck();
 renderTfs();
 renderTools();
 buildIndicators();

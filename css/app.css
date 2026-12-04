@@ -30,6 +30,14 @@ button { cursor: pointer; }
 #symName { font-weight: 700; font-size: 16px; }
 #symPx { font-weight: 600; }
 #symChg { font-size: 12px; }
+.live { display: inline-flex; align-items: center; gap: 6px; background: none; border: 0; padding: 6px 8px; min-height: 36px; font-size: 12px; font-weight: 600; color: var(--muted); flex: none; }
+.live i { width: 9px; height: 9px; border-radius: 50%; background: var(--muted); }
+.live.on { color: var(--up); } .live.on i { background: var(--up); animation: pulse 1.6s ease-out infinite; }
+.live.idle { color: var(--up); } .live.idle i { background: var(--up); }
+.live.wait { color: #f59e0b; } .live.wait i { background: #f59e0b; }
+.live[hidden] { display: none; }
+@keyframes pulse { 0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--up) 70%, transparent); } 100% { box-shadow: 0 0 0 7px transparent; } }
+@media (prefers-reduced-motion: reduce) { .live.on i { animation: none; } }
 .tfs { display: flex; gap: 2px; overflow-x: auto; scrollbar-width: none; flex: 0 1 auto; }
 .tfs::-webkit-scrollbar { display: none; }
 .tfs button { flex: none; background: none; border: 0; border-radius: 6px; padding: 8px 9px; min-height: 36px; color: var(--muted); font-weight: 600; }
@@ -156,6 +164,8 @@ button { cursor: pointer; }
   #symChg { display: none; }
   .tfs button { padding: 8px 5px; font-size: 13px; }
   #symPx { font-size: 13px; }
+  .live { padding: 6px 4px; }
+  .live span { display: none; }
   #chartScreen { grid-template-columns: minmax(0,1fr); grid-template-rows: minmax(0,1fr) auto; }
   #tools { grid-row: 2; flex-direction: row; border-right: 0; border-top: 1px solid var(--line); overflow-x: auto; padding: 4px; }
   #tools hr { border-top: 0; border-left: 1px solid var(--line); margin: 6px 2px; }
