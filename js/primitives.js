@@ -155,7 +155,7 @@ export class Drawings extends Base {
         const x0 = Math.min(a.x, b.x), x1 = Math.max(a.x, b.x, x0 + 40);
         const fmt = this.series.priceFormatter();
         ctx.font = '11px system-ui, sans-serif';
-        ctx.lineWidth = 1;
+        ctx.lineWidth = Math.max(1, (d.width || 2) - 1);
         let prevY = null;
         FIB.forEach((lv, i) => {
           const price = d.pts[1].p - (d.pts[1].p - d.pts[0].p) * lv;
@@ -237,8 +237,8 @@ function segDist(x, y, a, b) {
 // The chart library listens to mouse/touch events; we listen to pointer events
 // in the capture phase and swallow the mouse/touch events we handle ourselves.
 export class DrawController {
-  constructor({ el, chart, series, layer, getTool, setTool, magnet, onChange, onSelect, askText }) {
-    Object.assign(this, { el, chart, series, layer, getTool, setTool, magnet, onChange, onSelect, askText });
+  constructor({ el, chart, series, layer, getTool, setTool, magnet, onChange, onSelect, askText, getWidth }) {
+    Object.assign(this, { el, chart, series, layer, getTool, setTool, magnet, onChange, onSelect, askText, getWidth });
     this.block = false;
     this.act = null; // current action
     el.addEventListener('pointerdown', e => this.down(e), { capture: true });
@@ -298,7 +298,7 @@ export class DrawController {
         L.redraw();
         return;
       }
-      const d = { id: Math.random().toString(36).slice(2, 9), type: tool, pts: [pt, { ...pt }], color: null };
+      const d = { id: Math.random().toString(36).slice(2, 9), type: tool, pts: [pt, { ...pt }], color: null, width: this.getWidth ? this.getWidth() : 2 };
       if (tool === 'hline' || tool === 'vline' || tool === 'text') d.pts = [pt];
       L.preview = d;
       this.act = { kind: 'create', d, start: p, moved: false };

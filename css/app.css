@@ -67,6 +67,11 @@ button { cursor: pointer; }
 #ctxBar[hidden], #pending[hidden] { display: none; }
 #ctxBar .sw { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--panel); outline: 1px solid var(--line); padding: 0; }
 #ctxBar .sw.on { outline: 2px solid var(--ink); }
+#ctxBar .lw { width: 34px; height: 34px; border: 0; border-radius: 6px; background: none; color: var(--ink); display: grid; place-items: center; padding: 0; }
+#ctxBar .lw svg { width: 22px; height: 22px; stroke: currentColor; stroke-linecap: round; }
+#ctxBar .lw.on { background: var(--panel2); box-shadow: inset 0 0 0 1px var(--accent); }
+#ctxBar .sep { width: 1px; align-self: stretch; background: var(--line); margin: 2px 2px; }
+.ind select.wsel { font-size: 14px; padding: 5px 6px; border: 1px solid var(--line); border-radius: 6px; background: var(--panel); min-height: 32px; }
 #ctxBar button.tx { border: 0; background: none; padding: 6px 10px; border-radius: 6px; min-height: 34px; }
 #ctxBar button.tx:hover { background: var(--panel2); }
 
@@ -141,7 +146,9 @@ button { cursor: pointer; }
 /* ---- phones ---- */
 @media (max-width: 760px) {
   #top .desk, #themeBtn { display: none; }
-  #ctxBar { top: auto; bottom: 34px; }
+  #ctxBar { top: auto; bottom: 34px; max-width: calc(100% - 12px); overflow-x: auto; }
+  #ctxBar .sw { width: 24px; height: 24px; flex: none; }
+  #ctxBar > * { flex: none; }
   #bottom { display: flex; }
   #top { padding: 4px 6px; gap: 4px; }
   .sym { padding: 4px 6px; gap: 6px; }

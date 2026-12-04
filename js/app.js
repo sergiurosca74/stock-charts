@@ -20,7 +20,7 @@ const DEF_INDS = () => [
   { id: uid(), type: 'sma', p: { length: 50 }, color: '#f59e0b' },
   { id: uid(), type: 'rsi', p: { length: 14, ob: 70, os: 30 }, color: '#8b5cf6' },
 ];
-const S = Object.assign({ theme: 'dark', td: '', fh: '', sym: 'AAPL', tf: '1D', magnet: false, poll: 60, recent: [] }, store.get('settings', {}));
+const S = Object.assign({ drawW: 2, theme: 'dark', td: '', fh: '', sym: 'AAPL', tf: '1D', magnet: false, poll: 60, recent: [] }, store.get('settings', {}));
 let INDS = store.get('inds', null) || DEF_INDS();
 let WL = store.get('wl', null) || { cur: 'a', lists: [{ id: 'a', name: 'My list', items: [['AAPL', 'Apple Inc'], ['MSFT', 'Microsoft Corp'], ['NVDA', 'NVIDIA Corp'], ['AMZN', 'Amazon.com Inc'], ['GOOGL', 'Alphabet Inc Class A'], ['META', 'Meta Platforms Inc'], ['TSLA', 'Tesla Inc'], ['SPY', 'SPDR S&P 500 ETF'], ['QQQ', 'Invesco QQQ Trust']].map(([s, n]) => ({ s, n })) }] };
 const saveS = () => store.set('settings', S);
@@ -108,19 +108,20 @@ function buildIndicators() {
     if (ind.hidden) continue;
     const T = IND_TYPES[ind.type], p = { ...Object.fromEntries(T.params.map(x => [x[0], x[2]])), ...ind.p };
     const col = ind.color || T.color;
+    const lw = ind.w || (ind.type === 'bb' ? 1 : 2);
     const B = { ind, series: [], vals: {} };
     switch (ind.type) {
       case 'sma': case 'ema': {
-        const s = chart.addSeries(LC.LineSeries, lineOpts(col));
+        const s = chart.addSeries(LC.LineSeries, lineOpts(col, { lineWidth: lw }));
         B.series.push(s);
         B.update = bars => { const c = bars.map(b => b.close); B.vals.v = (ind.type === 'sma' ? sma : ema)(c, Math.max(1, p.length | 0)); s.setData(toLine(bars, B.vals.v)); };
         B.legend = i => `<span style="color:${col}">${T.name} ${p.length} <b>${fmtPx(B.vals.v[i])}</b></span>`;
         break;
       }
       case 'bb': {
-        const mid = chart.addSeries(LC.LineSeries, lineOpts(col, { lineWidth: 1, lineStyle: LC.LineStyle.Dashed, lastValueVisible: false }));
-        const up = chart.addSeries(LC.LineSeries, lineOpts(col, { lineWidth: 1 }));
-        const lo = chart.addSeries(LC.LineSeries, lineOpts(col, { lineWidth: 1 }));
+        const mid = chart.addSeries(LC.LineSeries, lineOpts(col, { lineWidth: lw, lineStyle: LC.LineStyle.Dashed, lastValueVisible: false }));
+        const up = chart.addSeries(LC.LineSeries, lineOpts(col, { lineWidth: lw }));
+        const lo = chart.addSeries(LC.LineSeries, lineOpts(col, { lineWidth: lw }));
         B.series.push(mid, up, lo);
         B.update = bars => { B.vals = bollinger(bars.map(b => b.close), Math.max(2, p.length | 0), +p.mult || 2); mid.setData(toLine(bars, B.vals.mid)); up.setData(toLine(bars, B.vals.up)); lo.setData(toLine(bars, B.vals.lo)); };
         B.legend = i => `<span style="color:${col}">BB ${p.length} ${p.mult} <b>${fmtPx(B.vals.up[i])} ${fmtPx(B.vals.mid[i])} ${fmtPx(B.vals.lo[i])}</b></span>`;
@@ -128,7 +129,7 @@ function buildIndicators() {
       }
       case 'vwap': {
         if (!tf.intra) { B.update = () => {}; B.legend = () => `<span class="muted">VWAP: intraday timeframes only</span>`; break; }
-        const s = chart.addSeries(LC.LineSeries, lineOpts(col));
+        const s = chart.addSeries(LC.LineSeries, lineOpts(col, { lineWidth: lw }));
         B.series.push(s);
         B.update = bars => { B.vals.v = vwap(bars); s.setData(toLine(bars, B.vals.v)); };
         B.legend = i => `<span style="color:${col}">VWAP <b>${fmtPx(B.vals.v[i])}</b></span>`;
@@ -152,7 +153,7 @@ function buildIndicators() {
         break;
       }
       case 'rsi': {
-        const s = chart.addSeries(LC.LineSeries, lineOpts(col), pane);
+        const s = chart.addSeries(LC.LineSeries, lineOpts(col, { lineWidth: lw }), pane);
         for (const [v, st] of [[+p.ob, LC.LineStyle.Dashed], [+p.os, LC.LineStyle.Dashed], [50, LC.LineStyle.Dotted]])
           s.createPriceLine({ price: v, color: ctrl.theme.text + '80', lineWidth: 1, lineStyle: st, axisLabelVisible: false });
         B.series.push(s); B.pane = pane++;
@@ -162,8 +163,8 @@ function buildIndicators() {
       }
       case 'macd': {
         const h = chart.addSeries(LC.HistogramSeries, { priceLineVisible: false, lastValueVisible: false }, pane);
-        const m = chart.addSeries(LC.LineSeries, lineOpts(col, { lineWidth: 1.5 }), pane);
-        const sg = chart.addSeries(LC.LineSeries, lineOpts('#f97316', { lineWidth: 1.5 }), pane);
+        const m = chart.addSeries(LC.LineSeries, lineOpts(col, { lineWidth: lw }), pane);
+        const sg = chart.addSeries(LC.LineSeries, lineOpts('#f97316', { lineWidth: lw }), pane);
         B.series.push(h, m, sg); B.pane = pane++;
         B.update = bars => {
           B.vals = macd(bars.map(b => b.close), p.fast | 0 || 12, p.slow | 0 || 26, p.signal | 0 || 9);
@@ -229,6 +230,7 @@ const dc = new DrawController({
   onChange: ph => ph === 'before' ? snapshot() : saveDrawings(),
   onSelect: d => onSelect(d),
   askText: v => askText('Text note', v),
+  getWidth: () => S.drawW,
 });
 const TOOLS = [['cursor', 'Select / move (Esc)'], ['trend', 'Trend line'], ['hline', 'Horizontal line'], ['vline', 'Vertical line'], ['rect', 'Rectangle'], ['fib', 'Fibonacci retracement'], ['text', 'Text note']];
 function renderTools() {
@@ -262,6 +264,7 @@ function onSelect(d) {
   if (!d) { bar.hidden = true; return; }
   const col = d.color || ctrl.theme.accent;
   bar.innerHTML = SWATCH.map(c => `<button class="sw${c === col ? ' on' : ''}" data-c="${c}" style="background:${c}" aria-label="Color ${c}"></button>`).join('') +
+    (d.type !== 'text' ? '<span class="sep"></span>' + [[1, 'Thin'], [2, 'Medium'], [3.5, 'Thick']].map(([w, t]) => `<button class="lw${(d.width || 2) === w ? ' on' : ''}" data-w="${w}" title="${t} line" aria-label="${t} line"><svg viewBox="0 0 24 24"><path d="M4 12h16" stroke-width="${w}"/></svg></button>`).join('') + '<span class="sep"></span>' : '') +
     (d.type === 'trend' ? `<button class="tx" data-a="ext">${d.ext ? 'No extend' : 'Extend'}</button>` : '') +
     (d.type === 'text' ? `<button class="tx" data-a="edit">Edit</button>` : '') +
     `<button class="tx" data-a="del" style="color:var(--down)">Delete</button>`;
@@ -271,6 +274,7 @@ $('#ctxBar').addEventListener('click', async e => {
   const b = e.target.closest('button'), d = drLayer.selected; if (!b || !d) return;
   snapshot();
   if (b.dataset.c) d.color = b.dataset.c;
+  if (b.dataset.w) { d.width = +b.dataset.w; S.drawW = d.width; saveS(); }
   if (b.dataset.a === 'ext') d.ext = !d.ext;
   if (b.dataset.a === 'edit') { const t = await askText('Text note', d.text); if (t) d.text = t; }
   if (b.dataset.a === 'del') { drLayer.items = drLayer.items.filter(x => x !== d); drLayer.selected = null; }
@@ -478,6 +482,7 @@ function openIndicators() {
       return `<div class="ind" data-id="${ind.id}"><div class="h">
         <input type="checkbox" data-a="vis" ${ind.hidden ? '' : 'checked'} aria-label="Show ${T.name}" style="width:20px;height:20px">
         <b>${T.full}</b>
+        ${colorable && ind.type !== 'vp' ? `<select data-a="w" class="wsel" aria-label="Line thickness">${[[1, 'Thin'], [2, 'Medium'], [3, 'Thick']].map(([v, t]) => `<option value="${v}" ${(ind.w || (ind.type === 'bb' ? 1 : 2)) === v ? 'selected' : ''}>${t}</option>`).join('')}</select>` : ''}
         ${colorable ? `<input type="color" data-a="color" value="${ind.color || T.color}" aria-label="Color">` : ''}
         <button class="x" data-a="del" aria-label="Remove">✕</button></div>
         ${ps ? `<div class="ps">${ps}</div>` : ''}</div>`;
@@ -508,6 +513,7 @@ function openIndicators() {
     const ind = INDS.find(i => i.id === box.dataset.id);
     if (el.dataset.a === 'vis') ind.hidden = !el.checked;
     else if (el.dataset.a === 'color') ind.color = el.value;
+    else if (el.dataset.a === 'w') ind.w = +el.value;
     else if (el.dataset.k) { const v = parseFloat(el.value); if (isFinite(v) && v > 0) ind.p[el.dataset.k] = v; }
     apply();
   };
