@@ -46,6 +46,8 @@ const IC = {
   undo: '<path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 010 12h-3"/>',
   trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/>',
+  expand: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
+  shrink: '<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>',
   moon: '<path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/>',
 };
 const icon = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
@@ -184,7 +186,7 @@ function buildIndicators() {
 }
 function sizePanes() {
   const panes = chart.panes();
-  const sub = chartEl.clientHeight < 500 ? 0.3 : 0.24;
+  const H = chartEl.clientHeight, sub = H < 380 ? 0.22 : H < 500 ? 0.3 : 0.24;
   panes.forEach((p, i) => p.setStretchFactor(i ? sub : 1));
   requestAnimationFrame(renderLegend);
 }
@@ -773,7 +775,8 @@ function show(s) {
   screen = s;
   $('#chartScreen').hidden = s !== 'chart';
   $('#wlScreen').hidden = s !== 'wl';
-  $('#wlBtn').textContent = s === 'wl' ? 'Back to chart' : 'Watchlists';
+  $('#wlBtn span').textContent = s === 'wl' ? 'Back to chart' : 'Watchlists';
+  $('#wlBtn').title = s === 'wl' ? 'Back to chart' : 'Watchlists';
   document.querySelectorAll('#bottom [data-nav]').forEach(b => b.classList.toggle('on', b.dataset.nav === s || (b.dataset.nav === 'draw' && s === 'chart' && $('#chartScreen').classList.contains('drawing'))));
   document.querySelectorAll('#bottom [data-nav=chart]').forEach(b => b.classList.toggle('on', s === 'chart' && !$('#chartScreen').classList.contains('drawing')));
   liveSubs();
@@ -800,6 +803,27 @@ document.addEventListener('keydown', e => {
   if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z') { undo(); e.preventDefault(); return; }
   if (screen === 'chart' && !e.ctrlKey && !e.metaKey && !e.altKey && /^[a-zA-Z]$/.test(e.key)) { e.preventDefault(); openSearch(e.key.toUpperCase()); }
 });
+
+// ---------------- full screen / landscape ----------------
+{
+  const root = document.documentElement, fs = $('#fsBtn');
+  const canFs = !!(root.requestFullscreen || root.webkitRequestFullscreen);
+  const isFs = () => !!(document.fullscreenElement || document.webkitFullscreenElement);
+  const paint = () => { fs.innerHTML = icon(isFs() ? 'shrink' : 'expand'); fs.title = isFs() ? 'Exit full screen' : 'Full screen (landscape on phones)'; };
+  fs.hidden = !canFs;
+  paint();
+  fs.onclick = async () => {
+    try {
+      if (isFs()) { try { screen.orientation.unlock(); } catch {} await (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
+      await (root.requestFullscreen ? root.requestFullscreen({ navigationUI: 'hide' }) : root.webkitRequestFullscreen());
+      if (matchMedia('(pointer: coarse)').matches && screen.orientation && screen.orientation.lock) {
+        try { await screen.orientation.lock('landscape'); } catch { toast('Turn your phone sideways for landscape'); }
+      }
+    } catch { toast('Full screen is not available in this browser'); }
+  };
+  document.addEventListener('fullscreenchange', paint);
+  document.addEventListener('webkitfullscreenchange', paint);
+}
 
 // ---------------- start ----------------
 applyTheme();
