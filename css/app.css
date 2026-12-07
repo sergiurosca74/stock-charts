@@ -316,3 +316,15 @@ table.tr .ideaTag { display: block; white-space: nowrap; margin-top: 2px; }
   .idBar select, .idBar input { min-width: 0; width: 100%; }
 }
 @media (max-width: 400px) { #bottom button { font-size: 10px; } #bottom svg { width: 19px; height: 19px; } }
+
+/* ---- autopilot and stats ---- */
+.idTabs { display: grid; grid-template-columns: repeat(4, 1fr); width: 100%; }
+.idTabs button { padding: 8px 4px; }
+.idTabs small { font-size: 11px; opacity: .8; margin-left: 2px; }
+.apChart { height: 220px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); overflow: hidden; }
+h3.idH { font-size: 15px; margin: 6px 0 0; }
+table.tr tr.void td { opacity: .55; }
+table.st td:first-child { min-width: 160px; }
+#stBy { flex-wrap: wrap; max-width: 100%; }
+@media (max-width: 760px) { .apChart { height: 180px; } #stBy { display: grid; grid-template-columns: repeat(3, 1fr); } #stBy button { padding: 8px 4px; } }
+#idScreen > *, #trScreen > * { flex-shrink: 0; }

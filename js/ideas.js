@@ -5,12 +5,15 @@ const FILES = [
   { f: 'watchlist.csv', label: 'Waiting list (CSV)', note: 'Stocks close to a setup and the trigger each one waits for' },
   { f: 'prices.csv', label: 'Prices (CSV)', note: 'Last 60 daily candles of each idea' },
   { f: 'prompt.md', label: 'AI prompt (text)', note: 'Paste into Claude or another AI chat together with the CSV files' },
+  { f: 'autopilot-trades.csv', label: 'Autopilot trades (CSV)', note: 'Every order and trade of the autopilot account' },
+  { f: 'idea-outcomes.csv', label: 'Idea outcomes (CSV)', note: 'Every past idea followed as if traded, with its result in R' },
 ];
 
 export function initIdeas(ctx) {
   const { $, esc, store, toast, openSheet, trading } = ctx;
   let data = store.get('agent.latest', null);
   let loadedAt = store.get('agent.loadedAt', 0);
+  let extra = { auto: null, stats: null, at: 0, gen: null, err: '' }, apChart = null, statBy = 'bySetup';
   let tab = 'ideas', side = 'all', setup = 'all', query = '', open = new Set(), loading = false, err = '';
 
   // where the scanner publishes: https://raw.githubusercontent.com/<owner>/<repo>/agent-data/
@@ -86,6 +89,8 @@ export function initIdeas(ctx) {
       ch.expired?.length ? `<b>Expired from the waiting list:</b> ${ch.expired.map(x => esc(x.sym)).join(', ')}` : '',
       ch.dropped?.length ? `<b>No longer close to a setup:</b> ${ch.dropped.length} stock${ch.dropped.length > 1 ? 's' : ''}` : '',
     ].filter(Boolean);
+    const A = D.autopilot;
+    if (apChart) { apChart.remove(); apChart = null; }
     box.innerHTML = `
       <div class="idHead">
         <div class="idTitle"><b>Scan of ${fmtDate(D.asOf)} close</b>${D.mock ? ' <span class="pendTag">TEST DATA</span>' : ''}
@@ -94,18 +99,123 @@ export function initIdeas(ctx) {
       </div>
       ${D.problems?.length ? `<div class="idNote warn small">${D.problems.map(esc).join('<br>')}</div>` : ''}
       ${D.feed === 'iex' ? '<div class="idNote warn small">Volumes come from IEX only (a small part of the market), so volume rules are less reliable.</div>' : ''}
+      <div class="seg idTabs" id="idTab"><button data-t="ideas">Ideas <small>${D.ideas.length}</small></button><button data-t="watch">Waiting <small>${D.watch.length}</small></button><button data-t="auto">Autopilot${A ? ` <small class="${A.returnPct >= 0 ? 'up' : 'down'}">${A.returnPct >= 0 ? '+' : ''}${A.returnPct}%</small>` : ''}</button><button data-t="stats">Stats</button></div>
+      ${tab === 'ideas' || tab === 'watch' ? `
       ${chg.length ? `<div class="idNote small">${chg.join(' · ')}</div>` : ''}
       <div class="idBar">
-        <div class="seg" id="idTab"><button data-t="ideas">Ideas (${D.ideas.length})</button><button data-t="watch">Waiting list (${D.watch.length})</button></div>
         <div class="seg" id="idSide"><button data-sd="all">All</button><button data-sd="long">Long</button><button data-sd="short">Short</button></div>
         <select id="idSetup" aria-label="Setup"><option value="all">All setups</option>${setups.map(([k, s]) => `<option value="${k}">${esc(s.name)}</option>`).join('')}</select>
         <input id="idQ" type="search" placeholder="Symbol, name or sector" value="${esc(query)}" autocomplete="off">
       </div>
       <div id="idRows" class="icards">${list.length ? list.map(tab === 'ideas' ? ideaCard : watchCard).join('') : '<div class="empty">Nothing matches these filters.</div>'}</div>
-      <p class="small muted">Ideas come from simple rules on daily candles, not advice. Sizes risk 1% of your paper equity (${money(trading.equity())}), at most 25% of equity per position. Orders from ideas expire after 3 trading days.</p>`;
+      <p class="small muted">Ideas come from simple rules on daily candles, not advice. Sizes risk 1% of your paper equity (${money(trading.equity())}), at most 25% of equity per position. Orders from ideas expire after 3 trading days.</p>`
+      : tab === 'auto' ? autoHtml() : statsHtml()}`;
     box.querySelectorAll('#idTab button').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
-    box.querySelectorAll('#idSide button').forEach(b => b.classList.toggle('on', b.dataset.sd === side));
-    box.querySelector('#idSetup').value = setup;
+    if (tab === 'ideas' || tab === 'watch') {
+      box.querySelectorAll('#idSide button').forEach(b => b.classList.toggle('on', b.dataset.sd === side));
+      box.querySelector('#idSetup').value = setup;
+    } else {
+      loadExtra();
+      if (tab === 'auto') drawEquity();
+      box.querySelectorAll('#stBy button').forEach(b => b.classList.toggle('on', b.dataset.by === statBy));
+    }
+  }
+
+  // ---- autopilot account and statistics (autopilot.json, stats.json) ----
+  async function loadExtra(force) {
+    if (extra.loading || (!force && extra.gen === data.generated && extra.auto)) return;
+    extra.loading = true;
+    try {
+      const get = async f => { const r = await fetch(base() + f + '?t=' + Date.now(), { cache: 'no-store' }); if (r.status === 404) return null; if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); };
+      const [a, st] = await Promise.all([get('autopilot.json'), get('stats.json')]);
+      extra = { auto: a, stats: st, gen: data.generated, err: a ? '' : 'none' };
+    } catch (e) { extra.err = e.message; }
+    extra.loading = false;
+    if (tab === 'auto' || tab === 'stats') render();
+  }
+  const pct = v => v == null ? '—' : (v >= 0 ? '+' : '') + v.toFixed(2) + '%';
+  const rr = v => v == null ? '—' : `<span class="${v > 0 ? 'up' : v < 0 ? 'down' : ''}">${v > 0 ? '+' : ''}${v.toFixed(2)}R</span>`;
+  const usd = v => v == null ? '—' : `<span class="${v > 0 ? 'up' : v < 0 ? 'down' : ''}">${v < 0 ? '-' : '+'}$${Math.abs(v).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</span>`;
+  const waitMsg = () => extra.err && extra.err !== 'none' ? `<div class="empty">Couldn't load (${esc(extra.err)}). <button class="btn sm" data-a="refresh">Try again</button></div>`
+    : extra.err === 'none' ? '<div class="empty">No autopilot data yet. It starts with the next nightly scan.</div>' : '<div class="empty">Loading…</div>';
+
+  function autoHtml() {
+    const a = extra.auto;
+    if (!a || extra.gen !== data.generated) return waitMsg();
+    const S = a.summary, T = a.trades;
+    const open = T.filter(t => t.status === 'open'), pend = T.filter(t => t.status === 'pending');
+    const closed = T.filter(t => t.status === 'closed' || t.status === 'expired').sort((x, y) => (y.exitDate || '').localeCompare(x.exitDate || '')).slice(0, 60);
+    const you = trading.account();
+    const youRet = (you.equity / you.start - 1) * 100;
+    const ur = t => (t.side === 'long' ? t.last - t.fill : t.fill - t.last);
+    const sym = t => `<button class="linkb" data-go="${esc(t.sym)}">${esc(t.sym)}</button>`;
+    return `
+      <div class="trSum">
+        <div><span>Autopilot equity</span><b class="num">$${S.equity.toLocaleString('en-US', { maximumFractionDigits: 0 })}</b><small class="${S.returnPct >= 0 ? 'up' : 'down'}">${pct(S.returnPct)} since ${fmtDate(a.equity[0]?.d)}</small></div>
+        <div><span>Your paper account</span><b class="num">$${Math.round(you.equity).toLocaleString('en-US')}</b><small class="${youRet >= 0 ? 'up' : 'down'}">${pct(youRet)} all time</small></div>
+        <div><span>Win rate</span><b class="num">${S.winRate ?? '—'}${S.winRate != null ? '%' : ''}</b><small>${S.closed} closed</small></div>
+        <div><span>Average result</span><b class="num">${rr(S.avgR)}</b><small>profit factor ${S.profitFactor ?? '—'}</small></div>
+        <div><span>Max drawdown</span><b class="num">${S.maxDrawdownPct.toFixed(1)}%</b><small>${S.open} open · ${S.pending} pending</small></div>
+      </div>
+      <div id="apChart" class="apChart"></div>
+      <h3 class="idH">Open positions (${open.length})</h3>
+      ${open.length ? `<div class="scroll"><table class="tr"><thead><tr><th>Symbol</th><th>Side</th><th>Setup</th><th class="r">Shares</th><th class="r">Entry</th><th>Filled</th><th class="r">Stop</th><th class="r">Target</th><th class="r">Last close</th><th class="r">P/L</th><th class="r">Now</th><th class="r">Days</th></tr></thead><tbody>
+        ${open.map(t => `<tr><td>${sym(t)}</td><td>${sideTag(t.side)}</td><td class="nw">${esc(t.setupName)} <small class="muted">${t.score}</small></td><td class="r num">${t.qty}</td><td class="r num">${px(t.fill)}</td><td class="nw">${fmtDate(t.fillDate)}</td><td class="r num">${px(t.stop)}</td><td class="r num">${px(t.target)}</td><td class="r num">${px(t.last)}</td><td class="r num nw">${usd(ur(t) * t.qty)}</td><td class="r num">${rr(ur(t) / t.risk)}</td><td class="r num">${t.held}</td></tr>`).join('')}
+      </tbody></table></div>` : '<p class="small muted">None.</p>'}
+      <h3 class="idH">Orders for the next session (${pend.length})</h3>
+      ${pend.length ? `<div class="scroll"><table class="tr"><thead><tr><th>Symbol</th><th>Side</th><th>Setup</th><th class="r">Shares</th><th>Order</th><th class="r">Stop</th><th class="r">Target</th><th>Placed</th><th class="r">Sessions left</th></tr></thead><tbody>
+        ${pend.map(t => `<tr><td>${sym(t)}</td><td>${sideTag(t.side)}</td><td class="nw">${esc(t.setupName)} <small class="muted">${t.score}</small></td><td class="r num">${t.qty}</td><td class="nw">${t.order} <b class="num">${px(t.entry)}</b></td><td class="r num">${px(t.stop)}</td><td class="r num">${px(t.target)}</td><td class="nw">${fmtDate(t.placed)}</td><td class="r num">${a.rules.orderDays - (t.sessions || 0)}</td></tr>`).join('')}
+      </tbody></table></div>` : '<p class="small muted">None.</p>'}
+      <h3 class="idH">Closed and expired (latest ${closed.length})</h3>
+      ${closed.length ? `<div class="scroll"><table class="tr"><thead><tr><th>Symbol</th><th>Side</th><th>Setup</th><th class="r">Shares</th><th class="r">Entry</th><th class="r">Exit</th><th>Dates</th><th>Reason</th><th class="r">Days</th><th class="r">Result</th><th class="r">P/L</th></tr></thead><tbody>
+        ${closed.map(t => t.status === 'expired'
+          ? `<tr class="void"><td>${sym(t)}</td><td>${sideTag(t.side)}</td><td class="nw">${esc(t.setupName)}</td><td class="r num">${t.qty}</td><td class="r num">${t.order} ${px(t.entry)}</td><td></td><td class="nw">${fmtDate(t.placed)}</td><td class="muted">not filled</td><td></td><td></td><td></td></tr>`
+          : `<tr><td>${sym(t)}</td><td>${sideTag(t.side)}</td><td class="nw">${esc(t.setupName)}</td><td class="r num">${t.qty}</td><td class="r num">${px(t.fill)}</td><td class="r num">${px(t.exit)}</td><td class="nw">${fmtDate(t.fillDate)} → ${fmtDate(t.exitDate)}</td><td class="nw">${esc(t.reason)}</td><td class="r num">${t.held}</td><td class="r num">${rr(t.r)}</td><td class="r num nw">${usd(t.pl)}</td></tr>`).join('')}
+      </tbody></table></div>` : '<p class="small muted">None yet.</p>'}
+      <p class="small muted">The autopilot trades its own $${a.start.toLocaleString('en-US')} paper account on GitHub every night, from the top ideas: score ${a.rules.minScore}+, ${a.rules.riskPct}% risk per trade, at most ${a.rules.maxOpen} positions and orders, ${a.rules.maxPerSector} per sector, no leverage, exit after ${a.rules.timeStopDays} sessions at the latest. It works on daily candles: orders fill at the next sessions' prices; when a day touches both the stop and the target, the stop counts. Values are as of the last close.</p>`;
+  }
+
+  function drawEquity() {
+    const el = document.querySelector('#apChart'), a = extra.auto;
+    if (!el || !a || !window.LightweightCharts || a.equity.length < 1) return;
+    const LC = window.LightweightCharts, css = getComputedStyle(document.documentElement);
+    const v = n => css.getPropertyValue(n).trim();
+    apChart = LC.createChart(el, { autoSize: true, layout: { background: { color: 'transparent' }, textColor: v('--muted') || '#888', attributionLogo: false }, grid: { vertLines: { visible: false }, horzLines: { color: v('--line') || '#333' } }, rightPriceScale: { borderVisible: false }, timeScale: { borderVisible: false }, handleScroll: false, handleScale: false });
+    const up = a.summary.equity >= a.start;
+    const s = apChart.addSeries(LC.AreaSeries, { lineColor: up ? '#16a34a' : '#dc2626', topColor: up ? 'rgba(22,163,74,.25)' : 'rgba(220,38,38,.25)', bottomColor: 'rgba(0,0,0,0)', lineWidth: 2, priceFormat: { type: 'price', precision: 0, minMove: 1 } });
+    s.setData(a.equity.map(e => ({ time: e.d, value: e.eq })));
+    s.createPriceLine({ price: a.start, color: v('--muted') || '#888', lineWidth: 1, lineStyle: LC.LineStyle.Dashed, axisLabelVisible: false, title: 'start' });
+    apChart.timeScale().fitContent();
+  }
+
+  function statTable(rows, money) {
+    if (!rows?.length) return '<p class="small muted">No data yet.</p>';
+    return `<div class="scroll"><table class="tr st"><thead><tr><th></th><th class="r">Ideas</th><th class="r">Filled</th><th class="r">Closed</th><th class="r">Win rate</th><th class="r">Avg result</th><th class="r">Total</th><th class="r">Avg win</th><th class="r">Avg loss</th><th class="r">Profit factor</th><th class="r">Avg days</th>${money ? '<th class="r">P/L</th>' : ''}</tr></thead><tbody>
+      ${rows.map(r => `<tr><td class="nw"><b>${esc(r.key)}</b></td><td class="r num">${r.placed}</td><td class="r num">${r.fillRate != null ? r.fillRate + '%' : '—'}</td><td class="r num">${r.closed}${r.closed && r.closed < 30 ? ' <small class="muted" title="Small sample">•</small>' : ''}</td><td class="r num">${r.winRate != null ? r.winRate + '%' : '—'}</td><td class="r num">${rr(r.avgR)}</td><td class="r num">${rr(r.totalR)}</td><td class="r num">${rr(r.avgWinR)}</td><td class="r num">${rr(r.avgLossR)}</td><td class="r num">${r.profitFactor ?? '—'}</td><td class="r num">${r.avgDays ?? '—'}</td>${money ? `<td class="r num nw">${usd(r.pl)}</td>` : ''}</tr>`).join('')}
+    </tbody></table></div>`;
+  }
+
+  function statsHtml() {
+    const st = extra.stats;
+    if (!st || extra.gen !== data.generated) return waitMsg();
+    const mine = trading.ideaStats();
+    const BY = [['bySetup', 'Setup'], ['bySide', 'Long / short'], ['byCap', 'Size'], ['byScore', 'Score'], ['byRegime', 'Market']];
+    return `
+      <p class="small">Every idea since <b>${fmtDate(st.since)}</b> is followed as if it had been traded: the same orders, stops, targets and 20-session limit, with no money limits. <b>R</b> is the result in multiples of the risk: +2R is a full target, −1R a full stop. A setup is worth keeping when its average result stays above 0R over many trades.</p>
+      <div class="trSum">
+        <div><span>Ideas followed</span><b class="num">${st.all.placed}</b><small>${st.all.open} open now</small></div>
+        <div><span>Closed</span><b class="num">${st.all.closed}</b><small>${st.all.fillRate != null ? st.all.fillRate + '% of orders filled' : ''}</small></div>
+        <div><span>Win rate</span><b class="num">${st.all.winRate ?? '—'}${st.all.winRate != null ? '%' : ''}</b></div>
+        <div><span>Average result</span><b class="num">${rr(st.all.avgR)}</b><small>total ${st.all.totalR}R</small></div>
+      </div>
+      <h3 class="idH">All ideas, followed as if traded</h3>
+      <div class="seg" id="stBy">${BY.map(([k, l]) => `<button data-by="${k}">${l}</button>`).join('')}</div>
+      ${statTable(st[statBy])}
+      <h3 class="idH">Autopilot account, by setup</h3>
+      ${statTable(st.autopilot?.bySetup, true)}
+      <h3 class="idH">Your paper trades from ideas, by setup</h3>
+      ${mine.length ? statTable(mine, true) : '<p class="small muted">None closed yet. Trades you open from the Ideas screen are counted here.</p>'}
+      <p class="small muted">• = fewer than 30 closed trades: too few to judge, results can swing a lot. Results on daily candles; when a day touches both the stop and the target, the stop counts.</p>`;
   }
 
   function ideaCard(i) {
@@ -151,10 +261,10 @@ export function initIdeas(ctx) {
     const body = openSheet('Download scan files', `
       <p class="small muted">Scan of ${fmtDate(data?.asOf)}. For a manual review: download the files and attach them to a chat with Claude (or another AI), then paste the prompt.</p>
       <div class="files">${FILES.map(x => `<button class="btn" data-f="${x.f}"><b>${x.label}</b><small>${x.note}</small></button>`).join('')}</div>
-      <div class="btnRow"><button class="btn primary" data-f="all">Download all four</button></div>`);
+      <div class="btnRow"><button class="btn primary" data-f="all">Download the first four</button></div>`);
     body.onclick = async e => {
       const b = e.target.closest('[data-f]'); if (!b) return;
-      const list = b.dataset.f === 'all' ? FILES.map(x => x.f) : [b.dataset.f];
+      const list = b.dataset.f === 'all' ? FILES.slice(0, 4).map(x => x.f) : [b.dataset.f];
       for (const f of list) {
         try {
           const r = await fetch(base() + f + '?t=' + Date.now(), { cache: 'no-store' });
@@ -189,9 +299,11 @@ export function initIdeas(ctx) {
   $('#idScreen').addEventListener('click', e => {
     const b = e.target.closest('button, [data-a]'); if (!b) return;
     if (b.dataset.t) { tab = b.dataset.t; open.clear(); return render(); }
+    if (b.dataset.by) { statBy = b.dataset.by; return render(); }
+    if (b.dataset.go) return ctx.openChart(b.dataset.go);
     if (b.dataset.sd) { side = b.dataset.sd; return render(); }
     const a = b.dataset.a; if (!a) return;
-    if (a === 'refresh') return load(true);
+    if (a === 'refresh') { if (tab === 'auto' || tab === 'stats') loadExtra(true); return load(true); }
     if (a === 'files') return files();
     if (a === 'setup') return setupGuide();
     const card = b.closest('[data-k]'); if (!card) return;

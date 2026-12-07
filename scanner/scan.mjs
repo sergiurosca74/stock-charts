@@ -9,6 +9,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { RULES, SETUPS, metrics, evaluate, r2, addBusinessDays, businessDaysBetween } from './lib.mjs';
 import { loadUniverse } from './universe.mjs';
+import { AP, simDay, unreal, summarize, groupStats, scoreBucket, capGroup } from './sim.mjs';
 
 const args = process.argv.slice(2);
 const OUT = args.includes('--out') ? args[args.indexOf('--out') + 1] : 'out';
@@ -109,6 +110,8 @@ function mockData() {
       p = c;
       return { d: day, o, h, l, c, v: Math.round(base * (0.5 + rnd() * (rnd() < 0.05 ? 4 : 1.2))) };
     });
+    // MOCK_CUT=n drops the last n days, to replay several "nights" in a row when testing
+    if (process.env.MOCK_CUT) bars[s] = bars[s].slice(0, bars[s].length - +process.env.MOCK_CUT);
   }
   const assets = new Map(list.map((x, i) => [x.sym, { symbol: x.sym, name: x.name, shortable: true, easy_to_borrow: i % 9 !== 0 }]));
   const earn = new Map(list.filter((_, i) => i % 11 === 0).map((x, i) => [x.sym, addBusinessDays(days[days.length - 1], 1 + (i % 15))]));
@@ -119,6 +122,10 @@ function mockData() {
 async function main() {
   fs.mkdirSync(OUT, { recursive: true });
   const state = readJson('state.json', { v: 1, watch: {}, expired: {}, universe: null });
+  const tracker = readJson('tracker.json', { lastDate: null, trades: [] });
+  const ap = readJson('autopilot.json', null) || { start: AP.start, lastDate: null, trades: [], equity: [] };
+  const live = t => t.status === 'pending' || t.status === 'open';
+  const extraSyms = [...new Set([...tracker.trades, ...ap.trades].filter(live).map(t => t.sym))];
   const problems = [];
 
   let list, bars, assets = null, earn = null;
@@ -134,7 +141,7 @@ async function main() {
     state.universe = { date: new Date().toISOString().slice(0, 10), list };
     try { assets = await alpacaAssets(); log(`Alpaca assets: ${assets.size}`); } catch (e) { problems.push('Short availability not checked: ' + e.message); }
     const start = new Date(Date.now() - 420 * 864e5).toISOString().slice(0, 10);
-    bars = await alpacaBars([...list.map(x => x.sym), 'SPY'], start);
+    bars = await alpacaBars([...new Set([...list.map(x => x.sym), ...extraSyms, 'SPY'])], start);
   }
 
   // drop today's candle while the market day is not finished
@@ -221,6 +228,80 @@ async function main() {
   const topIdeas = ideas.slice(0, RULES.maxIdeas).map((x, i) => ({ rank: i + 1, ...x }));
   const topWatch = kept.slice(0, RULES.maxWatch);
 
+  // ---- follow up earlier ideas and the autopilot account, one trading day at a time ----
+  const days = spyBars.map(b => b.d);
+  const byDate = {};
+  const barOn = (sym, d) => (byDate[sym] ||= new Map((bars[sym] || []).map(b => [b.d, b]))).get(d);
+  function advance(book, onDay) {
+    for (const d of days.filter(d => book.lastDate && d > book.lastDate && d <= asOf)) {
+      for (const t of book.trades) {
+        if (!live(t) || d <= t.placed) continue;
+        const b = barOn(t.sym, d);
+        if (!b) { t.missing = (t.missing || 0) + 1; if (t.status === 'pending' && t.missing >= AP.orderDays) { t.status = 'expired'; t.exitDate = d; } continue; }
+        simDay(t, b);
+        t.last = b.c; t.lastDate = d;
+      }
+      onDay?.(d);
+    }
+    book.lastDate = asOf;
+  }
+  const apEquity = () => ap.start + ap.trades.reduce((s, t) => s + (t.status === 'closed' ? t.pl || 0 : t.status === 'open' ? unreal(t, t.last ?? t.fill) : 0), 0);
+  const firstRun = !ap.lastDate;
+  advance(tracker);
+  advance(ap, d => { ap.equity.push({ d, eq: Math.round(apEquity() * 100) / 100 }); });
+  if (firstRun) ap.equity.push({ d: asOf, eq: ap.start });
+
+  // every idea is tracked as if it had been traded (no money limits): this shows which setups work
+  const known = new Set(tracker.trades.map(t => t.id));
+  for (const i of topIdeas) {
+    const id = asOf + ':' + i.sym;
+    if (known.has(id)) continue;
+    tracker.trades.push({ id, sym: i.sym, sector: i.sector, cap: capGroup(i.index), side: i.side, setup: i.setup, setupName: i.setupName, score: i.score, order: i.order, entry: i.entry, stop: i.stop, target: i.target, placed: asOf, regime, status: 'pending', sessions: 0 });
+  }
+  const cutoff = new Date(Date.parse(asOf) - 400 * 864e5).toISOString().slice(0, 10);
+  tracker.trades = tracker.trades.filter(t => live(t) || t.placed >= cutoff);
+
+  // autopilot: new orders for the next session from the best ideas
+  const apNew = [];
+  {
+    const eq = apEquity();
+    const active = ap.trades.filter(live);
+    let gross = active.reduce((s, t) => s + (t.status === 'open' ? (t.last ?? t.fill) : t.entry) * t.qty, 0);
+    const perSector = {};
+    for (const t of active) perSector[t.sector] = (perSector[t.sector] || 0) + 1;
+    for (const i of topIdeas) {
+      if (active.length >= AP.maxOpen) break;
+      if (i.score < AP.minScore) continue;
+      if (active.some(t => t.sym === i.sym) || ap.trades.some(t => t.id === asOf + ':' + i.sym)) continue;
+      if ((perSector[i.sector] || 0) >= AP.maxPerSector) continue;
+      const risk = Math.abs(i.entry - i.stop);
+      const qty = Math.min(Math.floor(eq * AP.riskPct / 100 / risk), Math.floor(eq * AP.maxPosPct / 100 / i.entry), Math.floor((eq * AP.maxGrossPct / 100 - gross) / i.entry));
+      if (!(qty >= 1)) continue;
+      const t = { id: asOf + ':' + i.sym, sym: i.sym, name: i.name, sector: i.sector, cap: capGroup(i.index), side: i.side, setup: i.setup, setupName: i.setupName, score: i.score, order: i.order, entry: i.entry, stop: i.stop, target: i.target, qty, placed: asOf, regime, status: 'pending', sessions: 0 };
+      ap.trades.push(t); active.push(t); apNew.push(t);
+      gross += qty * i.entry; perSector[i.sector] = (perSector[i.sector] || 0) + 1;
+    }
+  }
+  const apCut = new Date(Date.parse(asOf) - 730 * 864e5).toISOString().slice(0, 10);
+  ap.trades = ap.trades.filter(t => live(t) || t.placed >= apCut);
+  ap.equity = ap.equity.filter(e => e.d >= apCut);
+  let peak = -Infinity, maxDD = 0;
+  for (const e of ap.equity) { peak = Math.max(peak, e.eq); maxDD = Math.max(maxDD, (peak - e.eq) / peak * 100); }
+  const apNow = apEquity();
+  const apSummary = { equity: Math.round(apNow * 100) / 100, returnPct: Math.round((apNow / ap.start - 1) * 10000) / 100, maxDrawdownPct: Math.round(maxDD * 100) / 100, ...summarize(ap.trades.filter(t => t.status !== 'pending')), pending: ap.trades.filter(t => t.status === 'pending').length, newOrders: apNew.map(t => t.sym) };
+  const T = tracker.trades;
+  const perf = {
+    asOf, since: T.length ? T.reduce((m, t) => t.placed < m ? t.placed : m, asOf) : asOf,
+    all: summarize(T),
+    bySetup: groupStats(T, t => `${t.setupName} (${t.side})`),
+    bySide: groupStats(T, t => t.side === 'long' ? 'Long' : 'Short'),
+    byCap: groupStats(T, t => t.cap),
+    byScore: groupStats(T, t => scoreBucket(t.score)),
+    byRegime: groupStats(T, t => 'Market ' + t.regime),
+    autopilot: { bySetup: groupStats(ap.trades, t => `${t.setupName} (${t.side})`) },
+  };
+  log(`autopilot: equity ${apSummary.equity}, ${apSummary.open} open, ${apSummary.pending} pending, ${apNew.length} new orders; idea tracker: ${T.length} ideas, ${perf.all.closed} closed`);
+
   // ---- files ----
   const latest = {
     app: 'candledesk-agent', v: 1,
@@ -230,12 +311,18 @@ async function main() {
     stats: { ...stats, ideasFound: ideas.length, watchFound: kept.length },
     changes, problems,
     ideas: topIdeas, watch: topWatch,
+    autopilot: apSummary,
   };
   write('latest.json', JSON.stringify(latest));
   write('ideas.csv', ideasCsv(topIdeas, asOf));
   write('watchlist.csv', watchCsv(topWatch, asOf));
   write('prices.csv', pricesCsv(topIdeas, lastBars));
-  write('prompt.md', prompt(latest));
+  write('prompt.md', prompt(latest, perf));
+  write('autopilot.json', JSON.stringify({ app: 'candledesk-autopilot', asOf, start: ap.start, lastDate: ap.lastDate, rules: AP, summary: apSummary, equity: ap.equity, trades: ap.trades }));
+  write('stats.json', JSON.stringify(perf));
+  write('tracker.json', JSON.stringify(tracker));
+  write('autopilot-trades.csv', tradesCsv(ap.trades, true));
+  write('idea-outcomes.csv', tradesCsv(T, false));
   write(`archive/${asOf}.json`, JSON.stringify({ asOf, regime, ideas: topIdeas.map(i => ({ sym: i.sym, side: i.side, setup: i.setup, score: i.score, order: i.order, entry: i.entry, stop: i.stop, target: i.target, close: i.m.close, atr: i.m.atr })) }));
   // keep about a year of archives
   const arch = path.join(OUT, 'archive');
@@ -283,7 +370,17 @@ function pricesCsv(ideas, lastBars) {
   return 'Symbol,Date,Open,High,Low,Close,Volume\n' + rows.map(r => r.join(',')).join('\n') + '\n';
 }
 
-function prompt(L) {
+function tradesCsv(list, money) {
+  const cols = [['Scan date', t => t.placed], ['Symbol', t => t.sym], ['Sector', t => t.sector], ['Size group', t => t.cap], ['Side', t => t.side], ['Setup', t => t.setupName], ['Score', t => t.score],
+    ['Market at signal', t => t.regime], ['Order type', t => t.order], ['Order price', t => t.entry], ['Stop', t => t.stop], ['Target', t => t.target],
+    ...(money ? [['Shares', t => t.qty]] : []), ['Status', t => t.status], ['Fill date', t => t.fillDate], ['Fill price', t => t.fill],
+    ['Exit date', t => t.exitDate], ['Exit price', t => t.exit], ['Exit reason', t => t.reason], ['Days held', t => t.held], ['Result (R)', t => t.r],
+    ...(money ? [['P/L $', t => t.pl ?? (t.status === 'open' ? r2(unreal(t, t.last ?? t.fill)) : '')]] : []), ['Last close', t => t.last]];
+  return csv(cols, [...list].sort((a, b) => a.placed < b.placed ? 1 : a.placed > b.placed ? -1 : b.score - a.score));
+}
+
+const statRow = r => `| ${r.key} | ${r.placed} | ${r.closed} | ${r.winRate ?? '—'}% | ${r.avgR ?? '—'} | ${r.totalR} |`;
+function prompt(L, S) {
   const sp = L.market.spy;
   return `# Trade ideas review: scan of ${L.asOf}
 
@@ -304,6 +401,12 @@ SPY closed at ${sp.close}; SMA 50 ${sp.sma50}, SMA 200 ${sp.sma200}, RSI ${sp.rs
 - Oversold bounce (long) / Overbought fade (short): RSI under 32 above the SMA 200 / over 68 below the SMA 200, turning.
 - Stops: below/above the recent swing, kept between ${L.rules.stopMinAtr} and ${L.rules.stopMaxAtr} ATR. Targets: ${L.rules.rr}× the risk. Orders expire after 3 trading days if not filled.
 - Excluded: price under $${L.rules.minPrice}, average traded value under $${L.rules.minDollarVol / 1e6}M a day, earnings within ${L.rules.earningsSkipDays} trading days, shorts that are not easy to borrow.
+
+## How the setups have done so far
+Every idea since ${S.since} is followed as if it had been traded (same rules, no money limits). "R" = result in multiples of the risk (stop distance); +2R is a full target, -1R a full stop.
+${S.all.closed ? `| Setup | Ideas | Closed | Win rate | Avg R | Total R |\n|---|---|---|---|---|---|\n${S.bySetup.map(statRow).join('\n')}` : 'No closed trades yet: too early to judge.'}
+
+The autopilot account (separate, $${AP.start.toLocaleString('en-US')} start, 1% risk, max ${AP.maxOpen} positions) is at $${L.autopilot.equity.toLocaleString('en-US')} (${L.autopilot.returnPct >= 0 ? '+' : ''}${L.autopilot.returnPct}%).
 
 ## What I'd like from you
 1. Pick the 10 best long and the 10 best short ideas, and say why, in one or two sentences each.

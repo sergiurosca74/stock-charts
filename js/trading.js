@@ -495,6 +495,29 @@ export function initTrading(ctx) {
     setPx, checkBars, render, drawChart, ticket, refresh,
     openSymbols: () => [...new Set([...open(), ...pending()].map(t => t.sym))],
     equity: () => totals().equity,
+    account: () => ({ start: acct.start, equity: totals().equity }),
+    // results of trades opened from scanner ideas, grouped by setup (same shape as the scanner's stats)
+    ideaStats: () => {
+      const by = new Map();
+      for (const t of trades.filter(t => t.idea)) { const k = `${t.idea.setupName} (${t.side})`; (by.get(k) || by.set(k, []).get(k)).push(t); }
+      const r2 = v => Math.round(v * 100) / 100;
+      return [...by.entries()].map(([key, l]) => {
+        const filled = l.filter(t => t.entryT), expired = l.filter(t => t.void && !t.entryT);
+        const closed = l.filter(t => t.exit != null && !t.void && t.sl != null).map(t => ({ ...t, r: t.pl / (Math.abs(t.entry - t.sl) * t.qty) }));
+        const wins = closed.filter(t => t.r > 0), losses = closed.filter(t => t.r <= 0);
+        const sum = a => a.reduce((s, t) => s + t.r, 0), gl = -sum(losses);
+        return {
+          key, placed: l.length, closed: closed.length,
+          fillRate: filled.length + expired.length ? Math.round(filled.length / (filled.length + expired.length) * 100) : null,
+          winRate: closed.length ? Math.round(wins.length / closed.length * 100) : null,
+          avgR: closed.length ? r2(sum(closed) / closed.length) : null, totalR: r2(sum(closed)),
+          avgWinR: wins.length ? r2(sum(wins) / wins.length) : null, avgLossR: losses.length ? r2(sum(losses) / losses.length) : null,
+          profitFactor: gl > 0 ? r2(sum(wins) / gl) : null,
+          avgDays: closed.length ? Math.round(closed.reduce((s, t) => s + (t.exitT - t.entryT) / 864e5, 0) / closed.length * 10) / 10 : null,
+          pl: r2(l.filter(t => t.exit != null && !t.void).reduce((s, t) => s + t.pl, 0)),
+        };
+      }).sort((a, b) => b.closed - a.closed || b.placed - a.placed);
+    },
     setIdea: v => { ideaView = v; drawChart(); },
     hasOpen: () => open().length > 0,
     // sync
