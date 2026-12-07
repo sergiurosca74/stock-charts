@@ -110,7 +110,7 @@ export function initTrading(ctx) {
     $('#trFilt').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.f === filter));
     $('#trNote').textContent = T.missing ? 'Some open positions have no current price yet. Add a Finnhub key in Settings for prices of symbols that are not on the chart.' : '';
     if (!list.length) { $('#trRows').innerHTML = `<div class="empty">${trades.length ? 'Nothing here with this filter.' : 'No paper trades yet. Use Buy or Sell to open one at the current price.'}</div>`; return; }
-    const head = '<tr><th>Symbol</th><th>Side</th><th class="r">Qty</th><th class="r">Entry</th><th>Entered</th><th class="r">Stop</th><th class="r">Target</th><th class="r">Exit / now</th><th>Exited</th><th class="r">P/L</th><th class="r">%</th><th></th></tr>';
+    const head = '<tr><th>Symbol</th><th>Side</th><th class="r">Qty</th><th class="r">Entry</th><th class="r">Invested</th><th>Entered</th><th class="r">Stop</th><th class="r">Target</th><th class="r">Exit / now</th><th>Exited</th><th class="r">P/L</th><th class="r">%</th><th></th></tr>';
     const row = t => {
       const isOpen = t.exit == null, q = isOpen ? priceOf(t.sym) : null;
       const now = isOpen ? q && q.p : t.exit;
@@ -123,7 +123,7 @@ export function initTrading(ctx) {
     const table = `<table class="tr"><thead>${head}</thead><tbody>${rows.map(({ t, isOpen, now, pl, pct, acts }) => `
       <tr class="${isOpen ? 'open' : ''}"><td><button class="linkb sym" data-go="${esc(t.sym)}">${esc(t.sym)}</button></td>
       <td><span class="side ${t.side}">${t.side === 'long' ? 'Long' : 'Short'}</span></td>
-      <td class="r num">${t.qty}</td><td class="r num">${pxf(t.entry)}</td><td class="nw">${when(t.entryT)}</td>
+      <td class="r num">${t.qty}</td><td class="r num">${pxf(t.entry)}</td><td class="r num nw">${money(t.entry * t.qty)}</td><td class="nw">${when(t.entryT)}</td>
       <td class="r num">${pxf(t.sl)}</td><td class="r num">${pxf(t.tp)}</td>
       <td class="r num">${pxf(now)}${isOpen ? ' <small class="muted">now</small>' : ''}</td>
       <td class="nw">${isOpen ? '<span class="muted">open</span>' : `${when(t.exitT)}<small class="muted"> · ${REASON[t.reason] || ''}</small>`}</td>
@@ -134,7 +134,7 @@ export function initTrading(ctx) {
       <div class="tcard ${isOpen ? 'open' : ''}">
         <div class="l1"><button class="linkb sym" data-go="${esc(t.sym)}">${esc(t.sym)}</button><span class="side ${t.side}">${t.side === 'long' ? 'Long' : 'Short'} ${t.qty}</span>
           <b class="num ${cls(pl)}">${pl == null ? '—' : signed(pl)}</b></div>
-        <div class="l2"><span>In <b class="num">${pxf(t.entry)}</b> · ${when(t.entryT)}</span><span class="num ${cls(pl)}">${pct == null ? '' : (pct >= 0 ? '+' : '') + pct.toFixed(2) + '%'}${isOpen ? ' open' : ''}</span></div>
+        <div class="l2"><span>In <b class="num">${pxf(t.entry)}</b> · <b class="num">${money(t.entry * t.qty)}</b> · ${when(t.entryT)}</span><span class="num ${cls(pl)}">${pct == null ? '' : (pct >= 0 ? '+' : '') + pct.toFixed(2) + '%'}${isOpen ? ' open' : ''}</span></div>
         <div class="l2"><span>${isOpen ? `Now <b class="num">${pxf(now)}</b>` : `Out <b class="num">${pxf(t.exit)}</b> · ${when(t.exitT)} · ${REASON[t.reason] || ''}`}</span></div>
         <div class="l3"><span class="muted">Stop ${pxf(t.sl)} · Target ${pxf(t.tp)}</span><span class="acts">${acts}</span></div>
       </div>`).join('');
@@ -327,11 +327,11 @@ export function initTrading(ctx) {
   function csv() {
     const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
     const iso = ms => ms ? new Date(ms).toISOString() : '';
-    const rows = [['Symbol', 'Side', 'Qty', 'Entry', 'Entry time', 'Stop', 'Target', 'Exit', 'Exit time', 'Exit reason', 'P/L', 'P/L %', 'Status']];
+    const rows = [['Symbol', 'Side', 'Qty', 'Entry', 'Invested', 'Entry time', 'Stop', 'Target', 'Exit', 'Exit time', 'Exit reason', 'P/L', 'P/L %', 'Status']];
     for (const t of [...trades].sort((a, b) => a.entryT - b.entryT)) {
       const p = t.exit == null ? priceOf(t.sym) : null;
       const pl = t.exit == null ? (p ? pnl(t, p.p) : '') : t.pl;
-      rows.push([t.sym, t.side, t.qty, t.entry, iso(t.entryT), t.sl ?? '', t.tp ?? '', t.exit ?? (p ? p.p : ''), iso(t.exitT), REASON[t.reason] || '', pl === '' ? '' : pl.toFixed(2), pl === '' ? '' : (pl / (t.entry * t.qty) * 100).toFixed(2), t.exit == null ? 'open' : 'closed']);
+      rows.push([t.sym, t.side, t.qty, t.entry, (t.entry * t.qty).toFixed(2), iso(t.entryT), t.sl ?? '', t.tp ?? '', t.exit ?? (p ? p.p : ''), iso(t.exitT), REASON[t.reason] || '', pl === '' ? '' : pl.toFixed(2), pl === '' ? '' : (pl / (t.entry * t.qty) * 100).toFixed(2), t.exit == null ? 'open' : 'closed']);
     }
     const blob = new Blob([rows.map(r => r.map(q).join(',')).join('\n')], { type: 'text/csv' });
     const a = document.createElement('a');
