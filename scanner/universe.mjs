@@ -6,7 +6,7 @@ import fs from 'node:fs';
 const UA = 'CandleDesk-scanner/1.0 (GitHub Actions; personal paper-trading tool)';
 const PAGES = [
   { idx: 'S&P 500', page: 'List_of_S&P_500_companies', min: 450 },
-  { idx: 'Nasdaq 100', page: ['Nasdaq-100', 'List_of_Nasdaq-100_companies'], min: 90 },
+  { idx: 'Nasdaq 100', page: 'Nasdaq-100', min: 90 },
   { idx: 'S&P 400', page: 'List_of_S&P_400_companies', min: 350 },
 ];
 const SP500_CSV = 'https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv';
