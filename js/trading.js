@@ -7,6 +7,14 @@ const REASON = { manual: 'Closed by you', sl: 'Stop loss', tp: 'Take profit', ex
 const isPend = t => !!t.pending && t.exit == null && !t.void;
 const isOpen = t => t.exit == null && !t.pending && !t.void;
 const placedAt = t => t.entryT || t.order?.placedT || 0;
+// planned result if the take profit / stop loss is hit, from the entry (or the order price while pending)
+export function plan(t) {
+  const px = t.entry ?? t.order?.px;
+  if (px == null) return { win: null, loss: null, rr: null };
+  const win = t.tp != null ? Math.abs(t.tp - px) * t.qty : null;
+  const loss = t.sl != null ? -Math.abs(px - t.sl) * t.qty : null;
+  return { win, loss, rr: win != null && loss ? win / -loss : null };
+}
 export const EXPIRY_DAYS = 3;
 
 export function initTrading(ctx) {
@@ -156,13 +164,13 @@ export function initTrading(ctx) {
 
   // ---- totals ----
   function totals() {
-    let real = 0, unreal = 0, wins = 0, closed = 0, missing = 0;
+    let real = 0, unreal = 0, wins = 0, closed = 0, missing = 0, gw = 0, gl = 0;
     for (const t of trades) {
       if (t.void || t.pending) continue;
-      if (t.exit != null) { real += t.pl; closed++; if (t.pl > 0) wins++; }
+      if (t.exit != null) { real += t.pl; closed++; if (t.pl > 0) { wins++; gw += t.pl; } else gl -= t.pl; }
       else { const q = priceOf(t.sym); if (q) unreal += pnl(t, q.p); else missing++; }
     }
-    return { real, unreal, wins, closed, missing, equity: acct.start + real + unreal };
+    return { real, unreal, wins, closed, missing, pf: gl > 0 ? gw / gl : gw > 0 ? Infinity : null, equity: acct.start + real + unreal };
   }
 
   // ---- screen ----
@@ -178,6 +186,7 @@ export function initTrading(ctx) {
       <div><span>Open P/L</span><b class="num ${cls(T.unreal)}">${signed(T.unreal)}</b></div>
       <div><span>Closed P/L</span><b class="num ${cls(T.real)}">${signed(T.real)}</b></div>
       <div><span>Win rate</span><b class="num">${T.closed ? Math.round(T.wins / T.closed * 100) + '%' : '—'}</b><small>${T.closed} closed</small></div>
+      <div><span>Profit factor</span><b class="num">${T.pf == null ? '—' : T.pf === Infinity ? '∞' : T.pf.toFixed(2)}</b><small>gross profit ÷ gross loss</small></div>
       <div><span>Start balance</span><button class="linkb num" id="trStart">${money(acct.start)}</button></div>`;
     $('#trBuy').innerHTML = `Buy ${esc(sym)}${q ? ` <small class="num">${pxf(q.p)}</small>` : ''}`;
     $('#trSell').innerHTML = `Sell ${esc(sym)}${q ? ` <small class="num">${pxf(q.p)}</small>` : ''}`;
@@ -185,7 +194,7 @@ export function initTrading(ctx) {
     const np = pending().length;
     $('#trNote').textContent = (np ? `${np} pending order${np > 1 ? 's' : ''}: filled when the price reaches the order price, cancelled after ${EXPIRY_DAYS} trading days. ` : '') + (T.missing ? 'Some open positions have no current price yet. Add a Finnhub key in Settings for prices of symbols that are not on the chart.' : '');
     if (!list.length) { $('#trRows').innerHTML = `<div class="empty">${trades.length ? 'Nothing here with this filter.' : 'No paper trades yet. Use Buy or Sell to open one at the current price.'}</div>`; return; }
-    const head = '<tr><th>Symbol</th><th>Side</th><th class="r">Qty</th><th class="r">Entry</th><th class="r">Invested</th><th>Entered</th><th class="r">Stop</th><th class="r">Target</th><th class="r">Exit / now</th><th>Exited</th><th class="r">P/L</th><th class="r">%</th><th></th></tr>';
+    const head = '<tr><th>Symbol</th><th>Side</th><th class="r">Qty</th><th class="r">Entry</th><th class="r">Invested</th><th>Entered</th><th class="r">Stop</th><th class="r">Target</th><th class="r" title="Profit if the take profit is hit">At target</th><th class="r" title="Loss if the stop loss is hit">At stop</th><th class="r" title="Planned profit ÷ planned loss">Reward/risk</th><th class="r">Exit / now</th><th>Exited</th><th class="r">P/L</th><th class="r">%</th><th></th></tr>';
     const row = t => {
       const pend = isPend(t), isOpen = pend || t.exit == null && !t.void, q = isOpen ? priceOf(t.sym) : null;
       const now = isOpen ? q && q.p : t.exit;
@@ -200,20 +209,23 @@ export function initTrading(ctx) {
         : t.void ? `<span class="muted">${REASON[t.reason] || ''}</span>`
         : isOpen ? '<span class="muted">open</span>' : `${when(t.exitT)}<small class="muted"> · ${REASON[t.reason] || ''}</small>`;
       const tag = t.idea ? `<small class="muted ideaTag" title="From the scanner's ideas of ${esc(t.idea.asOf || '')}">${esc(t.idea.setupName || '')}${t.idea.score != null ? ' · ' + t.idea.score : ''}</small>` : '';
-      return { t, isOpen, pend, now, pl, pct, px, acts, entryTxt, enteredTxt, exitedTxt, tag };
+      const P = plan(t);
+      const pw = P.win == null ? '—' : `<span class="up">${signed(P.win)}</span>`, pls = P.loss == null ? '—' : `<span class="down">${signed(P.loss)}</span>`;
+      const prr = P.rr == null ? '—' : P.rr.toFixed(2);
+      return { t, isOpen, pend, now, pl, pct, px, acts, entryTxt, enteredTxt, exitedTxt, tag, pw, pls, prr };
     };
     const rows = list.map(row);
-    const table = `<table class="tr"><thead>${head}</thead><tbody>${rows.map(({ t, isOpen, pend, now, pl, pct, px, acts, entryTxt, enteredTxt, exitedTxt, tag }) => `
+    const table = `<table class="tr"><thead>${head}</thead><tbody>${rows.map(({ t, isOpen, pend, now, pl, pct, px, acts, entryTxt, enteredTxt, exitedTxt, tag, pw, pls, prr }) => `
       <tr class="${pend ? 'pend' : isOpen ? 'open' : t.void ? 'void' : ''}"><td><button class="linkb sym" data-go="${esc(t.sym)}">${esc(t.sym)}</button>${tag}</td>
       <td><span class="side ${t.side}">${t.side === 'long' ? 'Long' : 'Short'}</span></td>
       <td class="r num">${t.qty}</td><td class="r num nw">${entryTxt}</td><td class="r num nw">${pend || t.void ? '<span class="muted">≈ </span>' : ''}${money(px * t.qty)}</td><td class="nw">${enteredTxt}</td>
-      <td class="r num">${pxf(t.sl)}</td><td class="r num">${pxf(t.tp)}</td>
+      <td class="r num">${pxf(t.sl)}</td><td class="r num">${pxf(t.tp)}</td><td class="r num nw">${pw}</td><td class="r num nw">${pls}</td><td class="r num">${prr}</td>
       <td class="r num">${pxf(now)}${isOpen ? ' <small class="muted">now</small>' : ''}</td>
       <td class="nw">${exitedTxt}</td>
       <td class="r num ${cls(pl)}">${pl == null ? '—' : signed(pl)}${isOpen && pl != null ? '<small class="muted"> open</small>' : ''}</td>
       <td class="r num ${cls(pl)}">${pct == null ? '—' : (pct >= 0 ? '+' : '') + pct.toFixed(2) + '%'}</td>
       <td><div class="acts">${acts}</div></td></tr>`).join('')}</tbody></table>`;
-    const cards = rows.map(({ t, isOpen, pend, now, pl, pct, px, acts, enteredTxt, exitedTxt, tag }) => `
+    const cards = rows.map(({ t, isOpen, pend, now, pl, pct, px, acts, enteredTxt, exitedTxt, tag, pw, pls, prr }) => `
       <div class="tcard ${pend ? 'pend' : isOpen ? 'open' : t.void ? 'void' : ''}">
         <div class="l1"><button class="linkb sym" data-go="${esc(t.sym)}">${esc(t.sym)}</button><span class="side ${t.side}">${t.side === 'long' ? 'Long' : 'Short'} ${t.qty}</span>${tag}
           <b class="num ${cls(pl)}">${pend ? '<span class="pendTag">Pending</span>' : pl == null ? '—' : signed(pl)}</b></div>
@@ -222,7 +234,8 @@ export function initTrading(ctx) {
              <div class="l2"><span>${pend ? `Now <b class="num">${pxf(now)}</b> · expires ${nyWhen(t.order.exp)}` : exitedTxt}</span></div>`
           : `<div class="l2"><span>In <b class="num">${pxf(t.entry)}</b> · <b class="num">${money(t.entry * t.qty)}</b> · ${when(t.entryT)}</span><span class="num ${cls(pl)}">${pct == null ? '' : (pct >= 0 ? '+' : '') + pct.toFixed(2) + '%'}${isOpen ? ' open' : ''}</span></div>
              <div class="l2"><span>${isOpen ? `Now <b class="num">${pxf(now)}</b>` : `Out <b class="num">${pxf(t.exit)}</b> · ${when(t.exitT)} · ${REASON[t.reason] || ''}`}</span></div>`}
-        <div class="l3"><span class="muted">Stop ${pxf(t.sl)} · Target ${pxf(t.tp)}</span><span class="acts">${acts}</span></div>
+        <div class="l2"><span>Target ${pxf(t.tp)} → ${pw} · Stop ${pxf(t.sl)} → ${pls}</span><span class="muted">R/R ${prr}</span></div>
+        <div class="l3"><span></span><span class="acts">${acts}</span></div>
       </div>`).join('');
     $('#trRows').innerHTML = `<div class="scroll trWide">${table}</div><div class="trCards">${cards}</div>`;
   }
@@ -473,13 +486,13 @@ export function initTrading(ctx) {
   function csv() {
     const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
     const iso = ms => ms ? new Date(ms).toISOString() : '';
-    const rows = [['Symbol', 'Side', 'Qty', 'Order type', 'Order price', 'Order placed', 'Entry', 'Invested', 'Entry time', 'Stop', 'Target', 'Exit', 'Exit time', 'Exit reason', 'P/L', 'P/L %', 'Status', 'Idea setup', 'Idea score', 'Idea scan date']];
+    const rows = [['Symbol', 'Side', 'Qty', 'Order type', 'Order price', 'Order placed', 'Entry', 'Invested', 'Entry time', 'Stop', 'Target', 'P/L at target', 'P/L at stop', 'Reward/risk', 'Exit', 'Exit time', 'Exit reason', 'P/L', 'P/L %', 'Status', 'Idea setup', 'Idea score', 'Idea scan date']];
     for (const t of [...trades].sort((a, b) => placedAt(a) - placedAt(b))) {
       const filled = !t.pending && !t.void;
       const p = filled && t.exit == null ? priceOf(t.sym) : null;
       const pl = !filled ? '' : t.exit == null ? (p ? pnl(t, p.p) : '') : t.pl;
       const status = isPend(t) ? 'pending' : t.void ? t.reason : t.exit == null ? 'open' : 'closed';
-      rows.push([t.sym, t.side, t.qty, t.order?.type || 'market', t.order?.px ?? '', iso(t.order?.placedT), t.entry ?? '', filled ? (t.entry * t.qty).toFixed(2) : '', iso(t.entryT), t.sl ?? '', t.tp ?? '', t.exit ?? (p ? p.p : ''), iso(t.exitT), REASON[t.reason] || '', pl === '' ? '' : pl.toFixed(2), pl === '' ? '' : (pl / (t.entry * t.qty) * 100).toFixed(2), status, t.idea?.setupName || '', t.idea?.score ?? '', t.idea?.asOf || '']);
+      rows.push([t.sym, t.side, t.qty, t.order?.type || 'market', t.order?.px ?? '', iso(t.order?.placedT), t.entry ?? '', filled ? (t.entry * t.qty).toFixed(2) : '', iso(t.entryT), t.sl ?? '', t.tp ?? '', ...(P => [P.win?.toFixed(2) ?? '', P.loss?.toFixed(2) ?? '', P.rr?.toFixed(2) ?? ''])(plan(t)), t.exit ?? (p ? p.p : ''), iso(t.exitT), REASON[t.reason] || '', pl === '' ? '' : pl.toFixed(2), pl === '' ? '' : (pl / (t.entry * t.qty) * 100).toFixed(2), status, t.idea?.setupName || '', t.idea?.score ?? '', t.idea?.asOf || '']);
     }
     const blob = new Blob([rows.map(r => r.map(q).join(',')).join('\n')], { type: 'text/csv' });
     const a = document.createElement('a');
