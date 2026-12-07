@@ -1,6 +1,8 @@
 // Index member lists (S&P 500, Nasdaq 100, S&P MidCap 400) from Wikipedia.
 // Falls back to the list saved by the previous run, then to a public S&P 500 CSV.
 
+import fs from 'node:fs';
+
 const UA = 'CandleDesk-scanner/1.0 (GitHub Actions; personal paper-trading tool)';
 const PAGES = [
   { idx: 'S&P 500', page: 'List_of_S&P_500_companies', min: 450 },
@@ -44,8 +46,8 @@ export function parseCsv500(text) {
   }).filter(x => x.sym);
 }
 
-async function get(url) {
-  const r = await fetch(url, { headers: { 'User-Agent': UA } });
+async function get(url, headers = {}) {
+  const r = await fetch(url, { headers: { 'User-Agent': UA, ...headers }, signal: AbortSignal.timeout(20000) });
   if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
   return r.text();
 }
@@ -71,7 +73,7 @@ export async function loadUniverse(prev, log) {
     }
     if (list.length < p.min && p.idx === 'Nasdaq 100') {
       try {
-        const j = JSON.parse(await get('https://api.nasdaq.com/api/quote/list-type/nasdaq100'));
+        const j = JSON.parse(await get('https://api.nasdaq.com/api/quote/list-type/nasdaq100', { 'User-Agent': 'Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36', Accept: 'application/json, text/plain, */*', Origin: 'https://www.nasdaq.com', Referer: 'https://www.nasdaq.com/' }));
         const rows = j?.data?.data?.rows || [];
         const alt = rows.map(r => ({ sym: cleanSym(String(r.symbol || '').replace('/', '.')), name: decode(String(r.companyName || '')), sector: '' })).filter(x => x.sym);
         if (alt.length >= p.min) { list = alt; html = ''; log(`Nasdaq 100 list from nasdaq.com (${alt.length})`); }
@@ -86,6 +88,12 @@ export async function loadUniverse(prev, log) {
       const heads = [...html.matchAll(/<table[\s\S]*?<\/table>/gi)].filter(t => (t[0].match(/<tr/gi) || []).length > 20)
         .map(t => decode((t[0].match(/<tr[\s\S]*?<\/tr>/i) || [''])[0]).slice(0, 80));
       problems.push(`${p.idx} page: ${html.length} chars, big tables: ${heads.join(' | ') || 'none'}`);
+    }
+    if (list.length < p.min && p.idx === 'Nasdaq 100') {
+      const builtIn = fs.readFileSync(new URL('./nasdaq100.txt', import.meta.url), 'utf8').split('\n').map(l => l.trim()).filter(l => l && !l.startsWith('#'));
+      const old = (prev?.list || []).filter(x => x.idx.includes(p.idx));
+      if (old.length >= p.min) { list = old; problems.push(`${p.idx}: using the list saved by an earlier scan (${old.length})`); }
+      else { list = builtIn.map(sym => ({ sym, name: '', sector: '' })); problems.push(`${p.idx}: no online source worked, using the built-in list (${list.length}, may be out of date)`); }
     }
     if (list.length < p.min) {
       const old = (prev?.list || []).filter(x => x.idx.includes(p.idx));
