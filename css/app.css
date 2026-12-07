@@ -328,3 +328,16 @@ table.st td:first-child { min-width: 160px; }
 #stBy { flex-wrap: wrap; max-width: 100%; }
 @media (max-width: 760px) { .apChart { height: 180px; } #stBy { display: grid; grid-template-columns: repeat(3, 1fr); } #stBy button { padding: 8px 4px; } }
 #idScreen > *, #trScreen > * { flex-shrink: 0; }
+
+/* ---- strategy ledgers ---- */
+.trTop { display: flex; gap: 8px; align-items: center; }
+.trTop select, .stratField select { font: inherit; font-size: 15px; font-weight: 600; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; min-height: 40px; padding: 4px 10px; }
+.trTop select { flex: 0 1 320px; min-width: 0; }
+.stratField select { width: 100%; margin-top: 4px; font-size: 16px; }
+.stratTag { display: inline-block; font-size: 11px; font-weight: 600; padding: 1px 6px; border-radius: 5px; background: var(--panel2); color: var(--ink); margin-right: 4px; white-space: nowrap; }
+table.tr .stratTag { display: table; margin-top: 3px; }
+.strats { display: grid; gap: 8px; margin: 8px 0; }
+.strat { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; display: grid; gap: 4px; }
+.strat .l1 { display: flex; justify-content: space-between; gap: 8px; }
+.strat .btnRow { margin-top: 4px; }
+@media (max-width: 760px) { .trTop select { flex: 1; } }

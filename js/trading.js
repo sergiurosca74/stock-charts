@@ -21,6 +21,16 @@ export function initTrading(ctx) {
   const { $, esc, store, openSheet, closeSheet, confirmBox, toast, LC, candle, syncSoon } = ctx;
   let trades = store.get('trades', []);
   let acct = store.get('acct', { start: 100000 });
+  // strategies: each has its own ledger and starting balance. Older data becomes the "General" ledger.
+  const fixAcct = a => { if (!a.strats || !a.strats.length) a.strats = [{ id: 'main', name: 'General', start: a.start || 100000 }]; return a; };
+  acct = fixAcct(acct);
+  const strats = () => acct.strats;
+  const stratOf = t => t.strat && strats().some(x => x.id === t.strat) ? t.strat : strats()[0].id;
+  const stratName = id => (strats().find(x => x.id === id) || strats()[0]).name;
+  let view = store.get('trView', 'all');             // which ledger the Trades screen shows (this device only)
+  if (view !== 'all' && !strats().some(x => x.id === view)) view = 'all';
+  const lastStrat = () => { const id = store.get('tkStrat', null); return strats().some(x => x.id === id) ? id : strats()[0].id; };
+  const saveAcct = () => { store.set('acct', acct); syncSoon(); };
   const chk = store.get('trchk', {}); // id -> last time (ms) prices were checked for stops (local only)
   const lastPx = new Map();           // sym -> { p, ms, src }
   let filter = 'all';
@@ -163,14 +173,15 @@ export function initTrading(ctx) {
   }
 
   // ---- totals ----
-  function totals() {
+  function totals(sid = view) {
     let real = 0, unreal = 0, wins = 0, closed = 0, missing = 0, gw = 0, gl = 0;
+    const start = sid === 'all' ? strats().reduce((s, x) => s + x.start, 0) : (strats().find(x => x.id === sid) || strats()[0]).start;
     for (const t of trades) {
-      if (t.void || t.pending) continue;
+      if (t.void || t.pending || (sid !== 'all' && stratOf(t) !== sid)) continue;
       if (t.exit != null) { real += t.pl; closed++; if (t.pl > 0) { wins++; gw += t.pl; } else gl -= t.pl; }
       else { const q = priceOf(t.sym); if (q) unreal += pnl(t, q.p); else missing++; }
     }
-    return { real, unreal, wins, closed, missing, pf: gl > 0 ? gw / gl : gw > 0 ? Infinity : null, equity: acct.start + real + unreal };
+    return { real, unreal, wins, closed, missing, pf: gl > 0 ? gw / gl : gw > 0 ? Infinity : null, start, equity: start + real + unreal };
   }
 
   // ---- screen ----
@@ -179,7 +190,9 @@ export function initTrading(ctx) {
     if (box.hidden) return;
     const T = totals(), sym = ctx.getSym(), q = priceOf(sym);
     const live = t => isOpen(t) || isPend(t);
-    const list = trades.filter(t => filter === 'all' || (filter === 'open' ? live(t) : !live(t)))
+    $('#trLedger').innerHTML = `<option value="all">All strategies (${strats().length})</option>` + strats().map(x => `<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('');
+    $('#trLedger').value = view;
+    const list = trades.filter(t => (view === 'all' || stratOf(t) === view) && (filter === 'all' || (filter === 'open' ? live(t) : !live(t))))
       .sort((a, b) => live(b) - live(a) || isPend(b) - isPend(a) || (b.exitT || placedAt(b)) - (a.exitT || placedAt(a)));
     $('#trSum').innerHTML = `
       <div><span>Equity</span><b class="num">${money(T.equity)}</b></div>
@@ -187,13 +200,13 @@ export function initTrading(ctx) {
       <div><span>Closed P/L</span><b class="num ${cls(T.real)}">${signed(T.real)}</b></div>
       <div><span>Win rate</span><b class="num">${T.closed ? Math.round(T.wins / T.closed * 100) + '%' : '—'}</b><small>${T.closed} closed</small></div>
       <div><span>Profit factor</span><b class="num">${T.pf == null ? '—' : T.pf === Infinity ? '∞' : T.pf.toFixed(2)}</b><small>gross profit ÷ gross loss</small></div>
-      <div><span>Start balance</span><button class="linkb num" id="trStart">${money(acct.start)}</button></div>`;
+      <div><span>Start balance${view === 'all' ? ' (all)' : ''}</span><button class="linkb num" id="trStart">${money(T.start)}</button></div>`;
     $('#trBuy').innerHTML = `Buy ${esc(sym)}${q ? ` <small class="num">${pxf(q.p)}</small>` : ''}`;
     $('#trSell').innerHTML = `Sell ${esc(sym)}${q ? ` <small class="num">${pxf(q.p)}</small>` : ''}`;
     $('#trFilt').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.f === filter));
     const np = pending().length;
     $('#trNote').textContent = (np ? `${np} pending order${np > 1 ? 's' : ''}: filled when the price reaches the order price, cancelled after ${EXPIRY_DAYS} trading days. ` : '') + (T.missing ? 'Some open positions have no current price yet. Add a Finnhub key in Settings for prices of symbols that are not on the chart.' : '');
-    if (!list.length) { $('#trRows').innerHTML = `<div class="empty">${trades.length ? 'Nothing here with this filter.' : 'No paper trades yet. Use Buy or Sell to open one at the current price.'}</div>`; return; }
+    if (!list.length) { $('#trRows').innerHTML = `<div class="empty">${trades.length ? 'Nothing here with this ledger and filter.' : 'No paper trades yet. Use Buy or Sell to open one at the current price.'}</div>`; return; }
     const head = '<tr><th>Symbol</th><th>Side</th><th class="r">Qty</th><th class="r">Entry</th><th class="r">Invested</th><th>Entered</th><th class="r">Stop</th><th class="r">Target</th><th class="r" title="Profit if the take profit is hit">At target</th><th class="r" title="Loss if the stop loss is hit">At stop</th><th class="r" title="Planned profit ÷ planned loss">Reward/risk</th><th class="r">Exit / now</th><th>Exited</th><th class="r">P/L</th><th class="r">%</th><th></th></tr>';
     const row = t => {
       const pend = isPend(t), isOpen = pend || t.exit == null && !t.void, q = isOpen ? priceOf(t.sym) : null;
@@ -210,9 +223,10 @@ export function initTrading(ctx) {
         : isOpen ? '<span class="muted">open</span>' : `${when(t.exitT)}<small class="muted"> · ${REASON[t.reason] || ''}</small>`;
       const tag = t.idea ? `<small class="muted ideaTag" title="From the scanner's ideas of ${esc(t.idea.asOf || '')}">${esc(t.idea.setupName || '')}${t.idea.score != null ? ' · ' + t.idea.score : ''}</small>` : '';
       const P = plan(t);
+      const stag = view === 'all' && strats().length > 1 ? `<small class="stratTag">${esc(stratName(stratOf(t)))}</small>` : '';
       const pw = P.win == null ? '—' : `<span class="up">${signed(P.win)}</span>`, pls = P.loss == null ? '—' : `<span class="down">${signed(P.loss)}</span>`;
       const prr = P.rr == null ? '—' : P.rr.toFixed(2);
-      return { t, isOpen, pend, now, pl, pct, px, acts, entryTxt, enteredTxt, exitedTxt, tag, pw, pls, prr };
+      return { t, isOpen, pend, now, pl, pct, px, acts, entryTxt, enteredTxt, exitedTxt, tag: stag + tag, pw, pls, prr };
     };
     const rows = list.map(row);
     const table = `<table class="tr"><thead>${head}</thead><tbody>${rows.map(({ t, isOpen, pend, now, pl, pct, px, acts, entryTxt, enteredTxt, exitedTxt, tag, pw, pls, prr }) => `
@@ -299,8 +313,11 @@ export function initTrading(ctx) {
     let sz = store.get('tkSize', { shares: 10, amount: 5000 });
     const idea = pre.idea || null;
     if (!priceOf(sym) && ctx.fetchPx) ctx.fetchPx(sym);
+    let strat = pre.strat || (view !== 'all' ? view : lastStrat());
+    const stratOpts = () => strats().map(x => `<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('') + '<option value="__new">+ New strategy…</option>';
     const body = openSheet(`Paper trade · ${sym}`, `
       <div class="tk">
+        <div class="field stratField"><label for="tkStrat">Strategy (ledger)</label><select id="tkStrat">${stratOpts()}</select></div>
         ${idea ? `<div class="ideaNote small">From the scanner: <b>${esc(idea.setupName)}</b>${idea.score != null ? ` · score ${idea.score}` : ''} · scan of ${esc(idea.asOf || '')}</div>` : ''}
         <div class="tkPx"><b id="tkPx" class="num">—</b><span id="tkSrc" class="muted small"></span></div>
         <div class="seg two" id="tkSide"><button data-s="long" class="buy">Buy (long)</button><button data-s="short" class="sell">Sell (short)</button></div>
@@ -352,7 +369,7 @@ export function initTrading(ctx) {
         if (now) $b('#tkKindHelp').textContent += ` The price is already there, so it will probably fill right away.`;
       }
       const risk = sl != null && qty ? Math.abs(px - sl) * qty : null, rew = tp != null && qty ? Math.abs(tp - px) * qty : null;
-      const eq = totals().equity;
+      const eq = totals(strat).equity;
       $b('#tkRisk').innerHTML = [risk != null ? `Risk <b class="down">${money(risk)}</b> <small class="muted">(${(risk / eq * 100).toFixed(2)}% of equity)</small>` : '', rew != null ? `Reward <b class="up">${money(rew)}</b>` : '', risk && rew ? `Reward/risk <b>${(rew / risk).toFixed(2)}</b>` : ''].filter(Boolean).join(' · ');
       $b('#tkErr').textContent = err;
       const go = $b('#tkGo');
@@ -360,6 +377,7 @@ export function initTrading(ctx) {
       go.className = 'btn big ' + (long ? 'buyB' : 'sellB');
       const verb = long ? 'Buy' : 'Sell short';
       go.textContent = !(qty && px) ? verb : kind === 'market' ? `${verb} ${qty} ${sym} at ${pxf(px)}` : `Place ${long ? 'buy' : 'short'} ${kind} · ${qty} ${sym} at ${pxf(px)}`;
+      if (qty && px) go.textContent += ` · ${stratName(strat)}`;
       $b('#tkFoot').textContent = kind === 'market'
         ? 'Paper trade: filled instantly at the price shown, no fees. Stops are checked while the app is open, and when it reopens from the candles.'
         : `Pending order: fills when the price reaches ${pxf(px)} during market hours. Cancelled if not filled by ${nyWhen(expiryFrom(Date.now()))}. Checked while the app is open, and from the candles when it reopens.`;
@@ -369,6 +387,14 @@ export function initTrading(ctx) {
     if (pre.px) $b('#tkEnt').value = pre.px;
     if (pre.sl) $b('#tkSl').value = pre.sl;
     if (pre.tp) $b('#tkTp').value = pre.tp;
+    $b('#tkStrat').value = strat;
+    $b('#tkStrat').onchange = async e => {
+      if (e.target.value !== '__new') { strat = e.target.value; return calc(); }
+      // creating a strategy uses the dialog, so the ticket is reopened afterwards with what was typed
+      const keep = { ...pre, sym, kind, px: num($b('#tkEnt')) || pre.px, sl: num($b('#tkSl')), tp: num($b('#tkTp')), qty: mode === 'shares' ? num($b('#tkSize')) : pre.qty };
+      const id = await newStrategy(true);
+      ticket(side, { ...keep, strat: id || strat });
+    };
     body.oninput = calc;
     body.onclick = e => {
       const b = e.target.closest('button'); if (!b) return;
@@ -378,7 +404,7 @@ export function initTrading(ctx) {
       if (b.dataset.risk) {
         const px = refPx(), sl = num($b('#tkSl'));
         if (!px || !sl) { $b('#tkErr').textContent = 'Set the stop loss first: the size is worked out from the distance to the stop.'; return; }
-        const eq = totals().equity, per = Math.abs(px - sl);
+        const eq = totals(strat).equity, per = Math.abs(px - sl);
         let n = Math.floor(eq * +b.dataset.risk / 100 / per);
         const cap = Math.floor(eq * 0.25 / px);
         if (n > cap) { n = cap; toast('Size capped at 25% of equity'); }
@@ -396,7 +422,8 @@ export function initTrading(ctx) {
         const o = calc(); if (o.err) return;
         if (!pre.qty) { sz[mode] = num($b('#tkSize')); store.set('tkSize', sz); store.set('tkMode', mode); }
         const now = Date.now();
-        const tr = { id: uid(), sym, side, qty: o.qty, entry: null, entryT: null, sl: o.sl, tp: o.tp, exit: null, exitT: null, reason: null, pl: null };
+        const tr = { id: uid(), sym, side, qty: o.qty, entry: null, entryT: null, sl: o.sl, tp: o.tp, exit: null, exitT: null, reason: null, pl: null, strat };
+        store.set('tkStrat', strat);
         if (idea) tr.idea = idea;
         if (kind === 'market') { tr.entry = o.px; tr.entryT = now; chk[tr.id] = now; }
         else { tr.pending = true; tr.order = { type: kind, px: o.px, placedT: now, exp: expiryFrom(now) }; chk[tr.id] = now; }
@@ -460,18 +487,15 @@ export function initTrading(ctx) {
   // ---- screen events ----
   $('#trBuy').onclick = () => ticket('long');
   $('#trSell').onclick = () => ticket('short');
+  $('#trLedger').onchange = e => { view = e.target.value; store.set('trView', view); render(); drawChart(); };
   $('#trFilt').onclick = e => { const b = e.target.closest('[data-f]'); if (b) { filter = b.dataset.f; render(); } };
   $('#trScreen').addEventListener('click', async e => {
     const b = e.target.closest('button'); if (!b) return;
-    if (b.id === 'trStart') {
-      const v = await ctx.askText('Starting balance', String(acct.start), 'Paper account starting balance ($)');
-      const n = parseFloat(String(v || '').replace(/[$,\s]/g, ''));
-      if (isFinite(n) && n > 0) { acct = { start: n }; store.set('acct', acct); syncSoon(); }
-      render(); return;
-    }
+    if (b.id === 'trStart' || b.id === 'trStrats') { if (view === 'all' || b.id === 'trStrats') return manage(); return setStart(view); }
     if (b.id === 'trCsv') return csv();
     if (b.id === 'trReset') {
-      if (await confirmBox('Delete all paper trades (open and closed) on all synced devices?', 'Delete all')) { trades = []; save(); refresh(); }
+      const what = view === 'all' ? 'all paper trades (open and closed, every strategy)' : `all trades of the "${stratName(view)}" strategy`;
+      if (await confirmBox(`Delete ${what} on all synced devices?`, 'Delete')) { trades = view === 'all' ? [] : trades.filter(t => stratOf(t) !== view); save(); refresh(); }
       return;
     }
     const id = b.dataset.ed || b.dataset.cl || b.dataset.del || b.dataset.cx, tr = trades.find(t => t.id === id);
@@ -483,20 +507,71 @@ export function initTrading(ctx) {
     if (b.dataset.del && await confirmBox(`Delete this ${tr.sym} record from the ledger?`, 'Delete')) { trades = trades.filter(t => t !== tr); save(); refresh(); }
   });
 
+  const parseMoney = v => { const n = parseFloat(String(v || '').replace(/[$,\s]/g, '')); return isFinite(n) && n > 0 ? n : null; };
+  async function newStrategy(fromTicket) {
+    const name = (await ctx.askText('New strategy', '', 'Strategy name, e.g. "Breakouts only" or "Pullbacks, score 75+"') || '').trim();
+    if (!name) return null;
+    if (strats().some(x => x.name.toLowerCase() === name.toLowerCase())) { toast('A strategy with this name already exists'); return null; }
+    const start = parseMoney(await ctx.askText('Starting balance', '100000', `Starting balance for "${name}" ($)`)) || 100000;
+    const id = uid();
+    acct.strats.push({ id, name, start }); saveAcct(); render();
+    toast(`Strategy "${name}" created`);
+    if (!fromTicket) manage();
+    return id;
+  }
+  async function setStart(id) {
+    const x = strats().find(x => x.id === id); if (!x) return;
+    const n = parseMoney(await ctx.askText('Starting balance', String(x.start), `Starting balance for "${x.name}" ($)`));
+    if (n) { x.start = n; saveAcct(); }
+    render();
+  }
+  function manage() {
+    const body = openSheet('Strategies', `
+      <p class="small muted">Each strategy has its own ledger, starting balance and results. Choose the strategy in the order ticket before each trade.</p>
+      <div class="strats">${strats().map(x => {
+        const T = totals(x.id), n = trades.filter(t => stratOf(t) === x.id), live = n.filter(t => isOpen(t) || isPend(t)).length;
+        return `<div class="strat" data-id="${esc(x.id)}">
+          <div class="l1"><b>${esc(x.name)}</b><span class="num ${cls(T.equity - T.start)}">${money(T.equity)}</span></div>
+          <div class="small muted">Start ${money(x.start)} · ${n.length} trade${n.length === 1 ? '' : 's'}${live ? ` (${live} open or pending)` : ''} · win rate ${T.closed ? Math.round(T.wins / T.closed * 100) + '%' : '—'} · profit factor ${T.pf == null ? '—' : T.pf === Infinity ? '∞' : T.pf.toFixed(2)}</div>
+          <div class="btnRow"><button class="btn sm" data-sv="${esc(x.id)}">Show ledger</button><button class="btn sm" data-sr="${esc(x.id)}">Rename</button><button class="btn sm" data-ss="${esc(x.id)}">Starting balance</button>${strats().length > 1 ? `<button class="btn sm danger" data-sd="${esc(x.id)}">Delete</button>` : ''}</div>
+        </div>`; }).join('')}</div>
+      <div class="btnRow"><button class="btn primary" id="stNew">+ New strategy</button></div>`);
+    body.onclick = async e => {
+      const b = e.target.closest('button'); if (!b) return;
+      if (b.id === 'stNew') return newStrategy(false);
+      const id = b.dataset.sv || b.dataset.sr || b.dataset.ss || b.dataset.sd, x = strats().find(s => s.id === id); if (!x) return;
+      if (b.dataset.sv) { view = id; store.set('trView', view); closeSheet(); ctx.showTrades(); return render(); }
+      if (b.dataset.sr) {
+        const name = (await ctx.askText('Rename strategy', x.name, 'Strategy name') || '').trim();
+        if (name && !strats().some(s => s !== x && s.name.toLowerCase() === name.toLowerCase())) { x.name = name; saveAcct(); }
+        return manage();
+      }
+      if (b.dataset.ss) { await setStart(id); return manage(); }
+      if (b.dataset.sd) {
+        const mine = trades.filter(t => stratOf(t) === id);
+        if (mine.some(t => isOpen(t) || isPend(t))) { toast('Close its open positions and cancel its orders first'); return manage(); }
+        if (!(await confirmBox(`Delete the strategy "${x.name}"${mine.length ? ` and its ${mine.length} closed trade record${mine.length > 1 ? 's' : ''}` : ''} on all synced devices?`, 'Delete'))) return manage();
+        trades = trades.filter(t => stratOf(t) !== id); acct.strats = acct.strats.filter(s => s !== x);
+        if (view === id) { view = 'all'; store.set('trView', view); }
+        saveAcct(); save(); refresh(); return manage();
+      }
+    };
+  }
+
   function csv() {
     const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
     const iso = ms => ms ? new Date(ms).toISOString() : '';
-    const rows = [['Symbol', 'Side', 'Qty', 'Order type', 'Order price', 'Order placed', 'Entry', 'Invested', 'Entry time', 'Stop', 'Target', 'P/L at target', 'P/L at stop', 'Reward/risk', 'Exit', 'Exit time', 'Exit reason', 'P/L', 'P/L %', 'Status', 'Idea setup', 'Idea score', 'Idea scan date']];
-    for (const t of [...trades].sort((a, b) => placedAt(a) - placedAt(b))) {
+    const rows = [['Strategy', 'Symbol', 'Side', 'Qty', 'Order type', 'Order price', 'Order placed', 'Entry', 'Invested', 'Entry time', 'Stop', 'Target', 'P/L at target', 'P/L at stop', 'Reward/risk', 'Exit', 'Exit time', 'Exit reason', 'P/L', 'P/L %', 'Status', 'Idea setup', 'Idea score', 'Idea scan date']];
+    for (const t of trades.filter(t => view === 'all' || stratOf(t) === view).sort((a, b) => placedAt(a) - placedAt(b))) {
       const filled = !t.pending && !t.void;
       const p = filled && t.exit == null ? priceOf(t.sym) : null;
       const pl = !filled ? '' : t.exit == null ? (p ? pnl(t, p.p) : '') : t.pl;
       const status = isPend(t) ? 'pending' : t.void ? t.reason : t.exit == null ? 'open' : 'closed';
-      rows.push([t.sym, t.side, t.qty, t.order?.type || 'market', t.order?.px ?? '', iso(t.order?.placedT), t.entry ?? '', filled ? (t.entry * t.qty).toFixed(2) : '', iso(t.entryT), t.sl ?? '', t.tp ?? '', ...(P => [P.win?.toFixed(2) ?? '', P.loss?.toFixed(2) ?? '', P.rr?.toFixed(2) ?? ''])(plan(t)), t.exit ?? (p ? p.p : ''), iso(t.exitT), REASON[t.reason] || '', pl === '' ? '' : pl.toFixed(2), pl === '' ? '' : (pl / (t.entry * t.qty) * 100).toFixed(2), status, t.idea?.setupName || '', t.idea?.score ?? '', t.idea?.asOf || '']);
+      rows.push([stratName(stratOf(t)), t.sym, t.side, t.qty, t.order?.type || 'market', t.order?.px ?? '', iso(t.order?.placedT), t.entry ?? '', filled ? (t.entry * t.qty).toFixed(2) : '', iso(t.entryT), t.sl ?? '', t.tp ?? '', ...(P => [P.win?.toFixed(2) ?? '', P.loss?.toFixed(2) ?? '', P.rr?.toFixed(2) ?? ''])(plan(t)), t.exit ?? (p ? p.p : ''), iso(t.exitT), REASON[t.reason] || '', pl === '' ? '' : pl.toFixed(2), pl === '' ? '' : (pl / (t.entry * t.qty) * 100).toFixed(2), status, t.idea?.setupName || '', t.idea?.score ?? '', t.idea?.asOf || '']);
     }
     const blob = new Blob([rows.map(r => r.map(q).join(',')).join('\n')], { type: 'text/csv' });
     const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob); a.download = `paper-trades-${new Date().toLocaleDateString('en-CA')}.csv`;
+    a.href = URL.createObjectURL(blob); a.download = `paper-trades-${view === 'all' ? 'all' : stratName(view).replace(/[^\w-]+/g, '_')}-${new Date().toLocaleDateString('en-CA')}.csv`;
     document.body.appendChild(a); a.click(); a.remove();
     setTimeout(() => URL.revokeObjectURL(a.href), 4000);
   }
@@ -507,8 +582,8 @@ export function initTrading(ctx) {
   return {
     setPx, checkBars, render, drawChart, ticket, refresh,
     openSymbols: () => [...new Set([...open(), ...pending()].map(t => t.sym))],
-    equity: () => totals().equity,
-    account: () => ({ start: acct.start, equity: totals().equity }),
+    equity: () => totals(view !== 'all' ? view : lastStrat()).equity,
+    account: () => { const T = totals('all'); return { start: T.start, equity: T.equity }; },
     // results of trades opened from scanner ideas, grouped by setup (same shape as the scanner's stats)
     ideaStats: () => {
       const by = new Map();
@@ -538,7 +613,7 @@ export function initTrading(ctx) {
     syncSet: (map, a) => {
       trades = Object.values(map).filter(t => !t.del).map(({ t: _t, del, ...tr }) => tr).sort((x, y) => placedAt(x) - placedAt(y));
       store.set('trades', trades);
-      if (a) { acct = a; store.set('acct', acct); }
+      if (a) { acct = fixAcct(a); store.set('acct', acct); if (view !== 'all' && !strats().some(x => x.id === view)) view = 'all'; }
       refresh();
     },
   };

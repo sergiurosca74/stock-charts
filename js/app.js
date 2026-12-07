@@ -868,6 +868,7 @@ const trading = initTrading({
   nyOff: () => nyOff,
   onChange: () => liveSubs(),
   openChart: sym => { show('chart'); if (sym !== S.sym) setSymbol(sym); },
+  showTrades: () => show('trades'),
   fetchPx: sym => { if (!S.fh || ds.demo) return; ds.quote(sym).then(q => { if (q && q.price) trading.setPx(sym, q.price, q.t ? q.t * 1000 : Date.now(), 'quote'); }).catch(() => {}); },
 });
 const ideas = initIdeas({ $, esc, store, toast, openSheet, trading, openChart: sym => { show('chart'); if (sym !== S.sym) setSymbol(sym); } });
