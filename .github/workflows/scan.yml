@@ -1,0 +1,59 @@
+# Nightly stock scan for the CandleDesk Ideas screen.
+# Runs after each US trading day and publishes results to the "agent-data" branch,
+# which the app reads. Results are published as soon as the scan finishes.
+name: Nightly scan
+
+on:
+  schedule:
+    # 07:23 UTC, Tuesday to Saturday = 2:23 AM (winter) / 3:23 AM (summer) New York time,
+    # after each Monday-to-Friday session. GitHub may start scheduled runs late,
+    # so this leaves hours of margin before the 9:30 AM open.
+    - cron: '23 7 * * 2-6'
+  workflow_dispatch: {}   # "Run workflow" button on the Actions page
+
+permissions:
+  contents: write
+
+concurrency:
+  group: nightly-scan
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Load previous results (waiting list memory)
+        run: |
+          if git ls-remote --exit-code origin agent-data >/dev/null 2>&1; then
+            git fetch --depth=1 origin agent-data
+            mkdir -p out && git archive FETCH_HEAD | tar -x -C out
+          else
+            mkdir -p out
+          fi
+          rm -f out/error.txt
+
+      - name: Scan
+        env:
+          ALPACA_KEY: ${{ secrets.ALPACA_KEY }}
+          ALPACA_SECRET: ${{ secrets.ALPACA_SECRET }}
+          FINNHUB_KEY: ${{ secrets.FINNHUB_KEY }}
+        run: node scanner/scan.mjs --out out
+
+      - name: Publish to the agent-data branch
+        if: always()
+        run: |
+          cd out
+          [ -f latest.json ] || exit 0
+          git init -q -b agent-data
+          git config user.name "candledesk-scanner"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -qm "Scan $(date -u +%F)"
+          git push -qf "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" agent-data

@@ -11,3 +11,11 @@ Stock charts for US stocks in the browser, built for both phones and desktops.
 Data comes from free plans: Twelve Data for candles and Finnhub for quotes and search. Add your own keys in Settings. Without keys the app shows demo data.
 
 Charts use [Lightweight Charts](https://github.com/tradingview/lightweight-charts) (Apache 2.0, license in `js/vendor`).
+
+## Trade ideas (nightly scanner)
+
+A scanner runs every night on GitHub Actions (`.github/workflows/scan.yml`, code in `scanner/`). It checks the S&P 500, Nasdaq 100 and S&P MidCap 400 on daily candles and publishes up to 100 long and short swing-trade ideas, plus a waiting list of stocks close to a setup, to the `agent-data` branch. The app's **Ideas** screen reads them; each idea can be charted with its levels, traded now, or placed as a pending limit / stop order that expires after 3 trading days. The files (ideas, waiting list, prices, AI prompt) can be downloaded for review with any AI chat.
+
+Setup: create a free Alpaca paper account, then add the repository secrets `ALPACA_KEY`, `ALPACA_SECRET` and (for earnings dates) `FINNHUB_KEY`, and run the workflow once from the Actions tab. Test without keys: `node scanner/scan.mjs --mock --out /tmp/scan`.
+
+Ideas are produced by simple rules for paper trading and learning; they are not financial advice.

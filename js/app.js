@@ -2,6 +2,7 @@ import { DataSource, TFS, tfById, marketOpen, nyOffset } from './data.js';
 import { LiveFeed } from './live.js';
 import { GistSync } from './sync.js';
 import { initTrading } from './trading.js';
+import { initIdeas } from './ideas.js';
 import { sma, ema, bollinger, rsi, macd, vwap, IND_TYPES } from './indicators.js';
 import { VolumeProfile, Drawings, DrawController } from './primitives.js';
 
@@ -52,6 +53,7 @@ const IC = {
   expand: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
   shrink: '<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>',
   trade: '<circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.6 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v2M12 16v2"/>',
+  bulb: '<path d="M9 18h6M10 21h4M12 3a6 6 0 00-3.5 10.9c.6.5 1 1.2 1 2V17h5v-1.1c0-.8.4-1.5 1-2A6 6 0 0012 3z"/>',
   moon: '<path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/>',
 };
 const icon = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
@@ -346,8 +348,8 @@ function applyBars(bars, reset) {
   updateIndicators();
   updateHeader();
   drLayer.redraw();
-  trading.setPx(S.sym, bars[bars.length - 1].close, Date.now(), 'chart');
   trading.checkBars(S.sym, bars, tf.sec);
+  trading.setPx(S.sym, bars[bars.length - 1].close, Date.now(), 'chart');
   trading.drawChart();
 }
 
@@ -790,7 +792,10 @@ function show(s) {
   $('#chartScreen').hidden = s !== 'chart';
   $('#wlScreen').hidden = s !== 'wl';
   $('#trScreen').hidden = s !== 'trades';
+  $('#idScreen').hidden = s !== 'ideas';
   $('#trBtn span').textContent = s === 'trades' ? 'Back to chart' : 'Trades';
+  $('#idBtn span').textContent = s === 'ideas' ? 'Back to chart' : 'Ideas';
+  if (s === 'ideas') ideas.show();
   if (s === 'trades') { trading.render(); pollPositions(true); }
   $('#wlBtn span').textContent = s === 'wl' ? 'Back to chart' : 'Watchlists';
   $('#wlBtn').title = s === 'wl' ? 'Back to chart' : 'Watchlists';
@@ -802,6 +807,7 @@ function show(s) {
 }
 $('#wlBtn').onclick = () => show(screen === 'wl' ? 'chart' : 'wl');
 $('#trBtn').onclick = () => show(screen === 'trades' ? 'chart' : 'trades');
+$('#idBtn').onclick = () => show(screen === 'ideas' ? 'chart' : 'ideas');
 $('#tradeFab').onclick = () => trading.ticket('long');
 $('#bottom').onclick = e => {
   const b = e.target.closest('[data-nav]'); if (!b) return;
@@ -809,6 +815,7 @@ $('#bottom').onclick = e => {
   if (n === 'chart') { $('#chartScreen').classList.remove('drawing'); setTool(null); show('chart'); }
   if (n === 'wl') show('wl');
   if (n === 'trades') show('trades');
+  if (n === 'ideas') show('ideas');
   if (n === 'ind') openIndicators();
   if (n === 'set') openSettings();
   if (n === 'draw') { const on = !$('#chartScreen').classList.contains('drawing') || screen !== 'chart'; $('#chartScreen').classList.toggle('drawing', on); if (!on) setTool(null); show('chart'); }
@@ -861,7 +868,9 @@ const trading = initTrading({
   nyOff: () => nyOff,
   onChange: () => liveSubs(),
   openChart: sym => { show('chart'); if (sym !== S.sym) setSymbol(sym); },
+  fetchPx: sym => { if (!S.fh || ds.demo) return; ds.quote(sym).then(q => { if (q && q.price) trading.setPx(sym, q.price, q.t ? q.t * 1000 : Date.now(), 'quote'); }).catch(() => {}); },
 });
+const ideas = initIdeas({ $, esc, store, toast, openSheet, trading, openChart: sym => { show('chart'); if (sym !== S.sym) setSymbol(sym); } });
 // prices for open positions that are not on the chart (stop loss / take profit need them)
 let lastPosPoll = 0;
 async function pollPositions(force) {
