@@ -16,7 +16,7 @@ const cleanSym = s => s.toUpperCase().replace(/\s/g, '').replace(/[^A-Z0-9.\-]/g
 export function parseTable(html) {
   let best = [];
   for (const tm of html.matchAll(/<table[\s\S]*?<\/table>/gi)) {
-    const rows = [...tm[0].matchAll(/<tr[\s\S]*?<\/tr>/gi)].map(r => [...r[0].matchAll(/<t([hd])[^>]*>([\s\S]*?)<\/t[hd]>/gi)].map(c => ({ th: c[1].toLowerCase() === 'h', text: decode(c[2]) })));
+    const rows = [...tm[0].matchAll(/<tr[\s\S]*?<\/tr>/gi)].map(r => [...r[0].matchAll(/<t([hd])(?=[\s>])[^>]*>([\s\S]*?)<\/t[hd]>/gi)].map(c => ({ th: c[1].toLowerCase() === 'h', text: decode(c[2]) })));
     const hi = rows.findIndex(r => r.length > 1 && r.every(c => c.th));
     if (hi < 0) continue;
     const head = rows[hi].map(c => c.text.toLowerCase());
@@ -63,10 +63,17 @@ export async function loadUniverse(prev, log) {
   const problems = [];
   for (const p of PAGES) {
     let list = [];
-    try { list = parseTable(await get('https://en.wikipedia.org/api/rest_v1/page/html/' + encodeURIComponent(p.page))); }
+    let html = '';
+    try { html = await get('https://en.wikipedia.org/api/rest_v1/page/html/' + encodeURIComponent(p.page)); list = parseTable(html); }
     catch (e) { problems.push(`${p.idx}: ${e.message}`); }
     if (list.length < p.min && p.idx === 'S&P 500') {
       try { const alt = parseCsv500(await get(SP500_CSV)); if (alt.length >= p.min) { list = alt; log(`S&P 500 list from the backup CSV (${alt.length})`); } } catch (e) { problems.push('S&P 500 backup: ' + e.message); }
+    }
+    if (list.length < p.min && html) {
+      // help diagnose a changed page layout: the first header row of each big table
+      const heads = [...html.matchAll(/<table[\s\S]*?<\/table>/gi)].filter(t => (t[0].match(/<tr/gi) || []).length > 20)
+        .map(t => decode((t[0].match(/<tr[\s\S]*?<\/tr>/i) || [''])[0]).slice(0, 80));
+      problems.push(`${p.idx} page: ${html.length} chars, big tables: ${heads.join(' | ') || 'none'}`);
     }
     if (list.length < p.min) {
       const old = (prev?.list || []).filter(x => x.idx.includes(p.idx));
