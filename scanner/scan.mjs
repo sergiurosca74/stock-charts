@@ -263,6 +263,8 @@ async function main() {
 
   // autopilot: new orders for the next session from the best ideas
   const apNew = [];
+  // a rerun of the same night replaces that night's orders (no session has seen them yet)
+  ap.trades = ap.trades.filter(t => !(t.status === 'pending' && t.placed === asOf && !t.sessions));
   {
     const eq = apEquity();
     const active = ap.trades.filter(live);
@@ -275,8 +277,9 @@ async function main() {
       if (active.some(t => t.sym === i.sym) || ap.trades.some(t => t.id === asOf + ':' + i.sym)) continue;
       if ((perSector[i.sector] || 0) >= AP.maxPerSector) continue;
       const risk = Math.abs(i.entry - i.stop);
-      const qty = Math.min(Math.floor(eq * AP.riskPct / 100 / risk), Math.floor(eq * AP.maxPosPct / 100 / i.entry), Math.floor((eq * AP.maxGrossPct / 100 - gross) / i.entry));
-      if (!(qty >= 1)) continue;
+      const want = Math.min(Math.floor(eq * AP.riskPct / 100 / risk), Math.floor(eq * AP.maxPosPct / 100 / i.entry));
+      const qty = Math.min(want, Math.floor((eq * AP.maxGrossPct / 100 - gross) / i.entry));
+      if (!(qty >= 1) || qty < want * AP.minSizePct / 100) continue;
       const t = { id: asOf + ':' + i.sym, sym: i.sym, name: i.name, sector: i.sector, cap: capGroup(i.index), side: i.side, setup: i.setup, setupName: i.setupName, score: i.score, order: i.order, entry: i.entry, stop: i.stop, target: i.target, qty, placed: asOf, regime, status: 'pending', sessions: 0 };
       ap.trades.push(t); active.push(t); apNew.push(t);
       gross += qty * i.entry; perSector[i.sector] = (perSector[i.sector] || 0) + 1;

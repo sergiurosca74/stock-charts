@@ -6,7 +6,8 @@ export const AP = {
   start: 100000,
   riskPct: 1,           // % of equity risked per trade
   maxPosPct: 25,        // largest position as % of equity
-  maxGrossPct: 100,     // open + pending positions together, as % of equity (no leverage)
+  maxGrossPct: 200,     // open + pending positions together, as % of equity (normal 2:1 margin account)
+  minSizePct: 50,       // skip an order squeezed below half of its normal 1%-risk size
   maxOpen: 10,          // open positions + pending orders
   maxPerSector: 3,
   minScore: 60,
