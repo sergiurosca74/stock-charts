@@ -23,6 +23,7 @@
     <div class="grow"></div>
     <button id="indBtn" class="tb desk lbl" title="Indicators"><i data-ic="fx"></i><span>Indicators</span></button>
     <button id="wlBtn" class="tb desk lbl" title="Watchlists"><i data-ic="list"></i><span>Watchlists</span></button>
+    <button id="trBtn" class="tb desk lbl" title="Paper trades"><i data-ic="trade"></i><span>Trades</span></button>
     <button id="fsBtn" class="tb icon" hidden title="Full screen (landscape on phones)" aria-label="Full screen"></button>
     <button id="themeBtn" class="tb icon" title="Dark / light theme" aria-label="Toggle theme"></button>
     <button id="setBtn" class="tb icon desk" title="Settings" aria-label="Settings"></button>
@@ -37,6 +38,7 @@
       <div id="pending" hidden>Tap the second point</div>
       <div id="status"></div>
       <div id="msg" hidden></div>
+      <button id="tradeFab" class="fab" title="Paper trade at the current price">Trade</button>
     </div>
   </main>
 
@@ -59,9 +61,23 @@
     <div id="wlRows" class="wlRows"></div>
   </section>
 
+  <section id="trScreen" class="screen" hidden>
+    <div id="trSum" class="trSum"></div>
+    <div class="trBar">
+      <button id="trBuy" class="btn buyB"></button>
+      <button id="trSell" class="btn sellB"></button>
+      <div class="grow"></div>
+      <div id="trFilt" class="seg"><button data-f="all">All</button><button data-f="open">Open</button><button data-f="closed">Closed</button></div>
+    </div>
+    <div id="trNote" class="small muted"></div>
+    <div id="trRows"></div>
+    <div class="btnRow trFoot"><button class="btn" id="trCsv">Export CSV</button><button class="btn danger" id="trReset">Delete all trades</button></div>
+  </section>
+
   <footer id="bottom">
     <button data-nav="chart" class="on"><i data-ic="chart"></i><span>Chart</span></button>
-    <button data-nav="wl"><i data-ic="list"></i><span>Watchlists</span></button>
+    <button data-nav="wl"><i data-ic="list"></i><span>Lists</span></button>
+    <button data-nav="trades"><i data-ic="trade"></i><span>Trades</span></button>
     <button data-nav="ind"><i data-ic="fx"></i><span>Indicators</span></button>
     <button data-nav="draw"><i data-ic="pen"></i><span>Draw</span></button>
     <button data-nav="set"><i data-ic="gear"></i><span>Settings</span></button>

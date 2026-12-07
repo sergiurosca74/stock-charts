@@ -36,6 +36,8 @@ export function stamp(local, shadow, now) {
     inds: one(local.inds, shadow?.inds),
     recent: one(local.recent, shadow?.recent),
     drawings: map(local.drawings, shadow?.drawings),
+    trades: map(local.trades || {}, shadow?.trades),
+    acct: one(local.acct, shadow?.acct),
   };
 }
 
@@ -58,6 +60,8 @@ export function merge(a, b, now) {
     inds: one(a.inds, b.inds),
     recent: one(a.recent, b.recent),
     drawings: map(a.drawings, b.drawings),
+    trades: map(a.trades, b.trades),
+    acct: one(a.acct, b.acct),
   };
 }
 

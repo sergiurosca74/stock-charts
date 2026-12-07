@@ -1,6 +1,7 @@
 import { DataSource, TFS, tfById, marketOpen, nyOffset } from './data.js';
 import { LiveFeed } from './live.js';
 import { GistSync } from './sync.js';
+import { initTrading } from './trading.js';
 import { sma, ema, bollinger, rsi, macd, vwap, IND_TYPES } from './indicators.js';
 import { VolumeProfile, Drawings, DrawController } from './primitives.js';
 
@@ -50,6 +51,7 @@ const IC = {
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M5 19l1.4-1.4M17.6 6.4L19 5"/>',
   expand: '<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',
   shrink: '<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>',
+  trade: '<circle cx="12" cy="12" r="9"/><path d="M15 9.5c-.5-1-1.6-1.5-3-1.5-1.7 0-3 .8-3 2s1.3 1.6 3 2 3 .8 3 2-1.3 2-3 2c-1.4 0-2.5-.5-3-1.5M12 6v2M12 16v2"/>',
   moon: '<path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/>',
 };
 const icon = n => `<svg viewBox="0 0 24 24" aria-hidden="true">${IC[n]}</svg>`;
@@ -91,6 +93,7 @@ function applyTheme() {
   });
   candle.applyOptions({ upColor: t.up, downColor: t.down, wickUpColor: t.up, wickDownColor: t.down });
   if (ctrl.bars.length) updateIndicators();
+  trading.drawChart();
 }
 
 // ---------------- indicators on the chart ----------------
@@ -343,6 +346,9 @@ function applyBars(bars, reset) {
   updateIndicators();
   updateHeader();
   drLayer.redraw();
+  trading.setPx(S.sym, bars[bars.length - 1].close, Date.now(), 'chart');
+  trading.checkBars(S.sym, bars, tf.sec);
+  trading.drawChart();
 }
 
 function updateHeader() {
@@ -368,17 +374,17 @@ function updateHeader() {
 async function refreshHeaderQuote() {
   if (!S.fh) { headerQuote = null; return; }
   const sym = S.sym;
-  try { const q = await ds.quote(sym); if (q && !q.missing && sym === S.sym) { headerQuote = { ...q, sym }; updateHeader(); } } catch {}
+  try { const q = await ds.quote(sym); if (q && !q.missing && sym === S.sym) { headerQuote = { ...q, sym }; updateHeader(); trading.setPx(sym, q.price, q.t ? q.t * 1000 : Date.now(), 'quote'); } } catch {}
 }
 
 // ---------------- live trades (Finnhub stream) ----------------
 const live = new LiveFeed({ getKey: () => S.fh, onTrade: (s, p, ms, v) => onTrade(s, p, ms, v), onState: () => renderLive() });
-let nyOff = nyOffset(), chartDirty = false, indDirty = false;
+let nyOff = nyOffset(), chartDirty = false, indDirty = false, markerLen = 0;
 const wlDirty = new Set();
 setInterval(() => { nyOff = nyOffset(); }, 60000);
 
 function liveSubs() {
-  const syms = new Set([S.sym]);
+  const syms = new Set([S.sym, ...trading.openSymbols()]);
   if (screen === 'wl') for (const it of curList().items) syms.add(it.s);
   live.watch(syms);
 }
@@ -413,6 +419,7 @@ function onTrade(sym, p, ms, v) {
   const t = Math.floor(ms / 1000) + nyOff;
   const mins = Math.floor((t % 86400) / 60);
   if (mins < 570 || mins >= 960) return; // regular session only, like the candles
+  trading.setPx(sym, p, ms, 'live');
   if (sym === S.sym) {
     if (headerQuote && headerQuote.sym === sym) headerQuote.price = p;
     if (ctrl.bars.length && applyTrade(t, p, v)) chartDirty = true;
@@ -450,7 +457,7 @@ function applyTrade(t, p, v) {
 
 // draw at most 4 times a second; indicators once a second
 setInterval(() => {
-  if (chartDirty) { chartDirty = false; candle.update(ctrl.bars[ctrl.bars.length - 1]); updateHeader(); baseStatus(); if (hoverIdx == null) renderLegend(); }
+  if (chartDirty) { chartDirty = false; const nb = ctrl.bars.length; if (nb !== markerLen) { markerLen = nb; trading.drawChart(); } candle.update(ctrl.bars[ctrl.bars.length - 1]); updateHeader(); baseStatus(); if (hoverIdx == null) renderLegend(); }
   if (wlDirty.size && screen === 'wl' && !wlEdit) { for (const s of wlDirty) updateWLRow(s); wlDirty.clear(); }
 }, 250);
 setInterval(() => {
@@ -501,7 +508,9 @@ let sheetClose = null;
 function openSheet(title, html, onClose) {
   if (sheetClose) closeSheet();
   $('#sheetTitle').textContent = title;
-  $('#sheetBody').innerHTML = html;
+  const sb = $('#sheetBody');
+  sb.onclick = sb.oninput = sb.onchange = null; // drop the previous dialog's handlers
+  sb.innerHTML = html;
   $('#sheet').hidden = false; $('#sheetBg').hidden = false;
   sheetClose = onClose || (() => {});
   return $('#sheetBody');
@@ -723,7 +732,7 @@ async function refreshQuotes() {
   if (!S.fh && !ds.demo) { renderWL(); return; }
   const L = curList(), syms = L.items.map(i => i.s);
   ds.fhLimit.drop(() => true);
-  await Promise.all(syms.map(s => ds.quote(s).then(q => { if (q) { quotes.set(s, q); if (screen === 'wl' && !wlEdit) renderWL(); } }).catch(() => {})));
+  await Promise.all(syms.map(s => ds.quote(s).then(q => { if (q) { quotes.set(s, q); if (q.price && !q.demo) trading.setPx(s, q.price, q.t ? q.t * 1000 : Date.now(), 'quote'); if (screen === 'wl' && !wlEdit) renderWL(); } }).catch(() => {})));
   if (screen === 'wl') wlTimer = setTimeout(refreshQuotes, !marketOpen() ? 120000 : live.flowing ? 300000 : 30000);
 }
 $('#wlTabs').onclick = e => { const b = e.target.closest('[data-l]'); if (b) { WL.cur = b.dataset.l; saveWL(); renderWL(); refreshQuotes(); liveSubs(); } };
@@ -780,6 +789,9 @@ function show(s) {
   screen = s;
   $('#chartScreen').hidden = s !== 'chart';
   $('#wlScreen').hidden = s !== 'wl';
+  $('#trScreen').hidden = s !== 'trades';
+  $('#trBtn span').textContent = s === 'trades' ? 'Back to chart' : 'Trades';
+  if (s === 'trades') { trading.render(); pollPositions(true); }
   $('#wlBtn span').textContent = s === 'wl' ? 'Back to chart' : 'Watchlists';
   $('#wlBtn').title = s === 'wl' ? 'Back to chart' : 'Watchlists';
   document.querySelectorAll('#bottom [data-nav]').forEach(b => b.classList.toggle('on', b.dataset.nav === s || (b.dataset.nav === 'draw' && s === 'chart' && $('#chartScreen').classList.contains('drawing'))));
@@ -789,11 +801,14 @@ function show(s) {
   else { clearTimeout(wlTimer); if (ctrl.bars.length && Date.now() - lastLoad > 60000 && !ds.demo) load(false); }
 }
 $('#wlBtn').onclick = () => show(screen === 'wl' ? 'chart' : 'wl');
+$('#trBtn').onclick = () => show(screen === 'trades' ? 'chart' : 'trades');
+$('#tradeFab').onclick = () => trading.ticket('long');
 $('#bottom').onclick = e => {
   const b = e.target.closest('[data-nav]'); if (!b) return;
   const n = b.dataset.nav;
   if (n === 'chart') { $('#chartScreen').classList.remove('drawing'); setTool(null); show('chart'); }
   if (n === 'wl') show('wl');
+  if (n === 'trades') show('trades');
   if (n === 'ind') openIndicators();
   if (n === 'set') openSettings();
   if (n === 'draw') { const on = !$('#chartScreen').classList.contains('drawing') || screen !== 'chart'; $('#chartScreen').classList.toggle('drawing', on); if (!on) setTool(null); show('chart'); }
@@ -836,6 +851,39 @@ document.addEventListener('keydown', e => {
   document.addEventListener('webkitfullscreenchange', paint);
 }
 
+// ---------------- paper trading ----------------
+const trading = initTrading({
+  $, esc, store, openSheet, closeSheet, confirmBox, toast, askText, LC, candle,
+  syncSoon: () => syncSoon(),
+  getSym: () => S.sym,
+  getBars: () => ctrl.bars,
+  theme: () => ctrl.theme,
+  nyOff: () => nyOff,
+  onChange: () => liveSubs(),
+  openChart: sym => { show('chart'); if (sym !== S.sym) setSymbol(sym); },
+});
+// prices for open positions that are not on the chart (stop loss / take profit need them)
+let lastPosPoll = 0;
+async function pollPositions(force) {
+  if (!S.fh || ds.demo || document.hidden) return;
+  const every = !marketOpen() ? 600e3 : live.flowing ? 300e3 : 30e3;
+  if (!force && Date.now() - lastPosPoll < every) return;
+  lastPosPoll = Date.now();
+  for (const sym of trading.openSymbols()) {
+    try { const q = await ds.quote(sym); if (q && q.price) trading.setPx(sym, q.price, q.t ? q.t * 1000 : Date.now(), 'quote'); } catch {}
+  }
+  trading.render();
+}
+setInterval(() => pollPositions(false), 15000);
+// once per start: check stops against 5-minute candles for positions not on the chart,
+// so a stop or target hit while the app was closed is recorded
+async function catchUpStops() {
+  if (ds.demo) return;
+  for (const sym of trading.openSymbols().filter(s => s !== S.sym).slice(0, 5)) {
+    try { const bars = await ds.candles(sym, tfById('5m')); trading.checkBars(sym, bars, 300); } catch {}
+  }
+}
+
 // ---------------- sync between devices (GitHub Gist) ----------------
 const sync = new GistSync({
   getToken: () => S.gh,
@@ -850,6 +898,7 @@ const sync = new GistSync({
       inds: INDS,
       recent: S.recent,
       drawings,
+      ...trading.syncGet(),
     };
   },
   applyLocal: m => {
@@ -878,6 +927,7 @@ const sync = new GistSync({
       onSelect(drLayer.selected);
       drLayer.redraw();
     }
+    trading.syncSet(m.trades || {}, m.acct && m.acct.v);
     if (screen === 'wl') renderWL();
     liveSubs();
     toast('Updated from your other device');
@@ -950,3 +1000,4 @@ loadDrawings();
 updateHeader();
 load(true);
 if (sync.on) sync.sync();
+setTimeout(() => { catchUpStops(); pollPositions(true); }, 4000);
