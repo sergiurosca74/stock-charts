@@ -4,7 +4,7 @@
 const UA = 'CandleDesk-scanner/1.0 (GitHub Actions; personal paper-trading tool)';
 const PAGES = [
   { idx: 'S&P 500', page: 'List_of_S&P_500_companies', min: 450 },
-  { idx: 'Nasdaq 100', page: 'Nasdaq-100', min: 90 },
+  { idx: 'Nasdaq 100', page: ['Nasdaq-100', 'List_of_Nasdaq-100_companies'], min: 90 },
   { idx: 'S&P 400', page: 'List_of_S&P_400_companies', min: 350 },
 ];
 const SP500_CSV = 'https://raw.githubusercontent.com/datasets/s-and-p-500-companies/main/data/constituents.csv';
@@ -64,8 +64,20 @@ export async function loadUniverse(prev, log) {
   for (const p of PAGES) {
     let list = [];
     let html = '';
-    try { html = await get('https://en.wikipedia.org/api/rest_v1/page/html/' + encodeURIComponent(p.page)); list = parseTable(html); }
-    catch (e) { problems.push(`${p.idx}: ${e.message}`); }
+    for (const page of [].concat(p.page)) {
+      if (list.length >= p.min) break;
+      try { html = await get('https://en.wikipedia.org/api/rest_v1/page/html/' + encodeURIComponent(page)); list = parseTable(html); }
+      catch (e) { problems.push(`${p.idx} (${page}): ${e.message}`); }
+    }
+    if (list.length < p.min && p.idx === 'Nasdaq 100') {
+      try {
+        const j = JSON.parse(await get('https://api.nasdaq.com/api/quote/list-type/nasdaq100'));
+        const rows = j?.data?.data?.rows || [];
+        const alt = rows.map(r => ({ sym: cleanSym(String(r.symbol || '').replace('/', '.')), name: decode(String(r.companyName || '')), sector: '' })).filter(x => x.sym);
+        if (alt.length >= p.min) { list = alt; html = ''; log(`Nasdaq 100 list from nasdaq.com (${alt.length})`); }
+        else problems.push(`Nasdaq 100 from nasdaq.com: ${alt.length} names`);
+      } catch (e) { problems.push('Nasdaq 100 from nasdaq.com: ' + e.message); }
+    }
     if (list.length < p.min && p.idx === 'S&P 500') {
       try { const alt = parseCsv500(await get(SP500_CSV)); if (alt.length >= p.min) { list = alt; log(`S&P 500 list from the backup CSV (${alt.length})`); } } catch (e) { problems.push('S&P 500 backup: ' + e.message); }
     }
