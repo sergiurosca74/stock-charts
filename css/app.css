@@ -341,3 +341,6 @@ table.tr .stratTag { display: table; margin-top: 3px; }
 .strat .l1 { display: flex; justify-content: space-between; gap: 8px; }
 .strat .btnRow { margin-top: 4px; }
 @media (max-width: 760px) { .trTop select { flex: 1; } }
+
+.seg.four { display: grid; grid-template-columns: repeat(4, 1fr); width: 100%; margin: 4px 0; }
+.seg.four button { padding: 8px 2px; }

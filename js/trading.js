@@ -216,7 +216,7 @@ export function initTrading(ctx) {
       const pct = pl == null ? null : pl / (t.entry * t.qty) * 100;
       const acts = pend ? `<button class="btn sm" data-cx="${t.id}">Cancel order</button>`
         : isOpen ? `<button class="btn sm" data-ed="${t.id}">Edit</button><button class="btn sm primary" data-cl="${t.id}">Close</button>` : `<button class="btn sm ghost" data-del="${t.id}" aria-label="Delete record">✕</button>`;
-      const entryTxt = pend || (t.void && t.order) ? `<small class="muted">${t.order.type}</small> ${pxf(t.order.px)}` : pxf(t.entry) + (t.order ? ` <small class="muted" title="${t.order.type} order at ${pxf(t.order.px)}">${t.order.type}</small>` : '');
+      const entryTxt = pend || (t.void && t.order) ? `<small class="muted">${t.order.type}</small> ${pxf(t.order.px)}` : pxf(t.entry) + (t.order ? ` <small class="muted" title="${t.order.type} order at ${pxf(t.order.px)}">${t.order.type}</small>` : t.own ? ' <small class="muted" title="Entered at your own price">own</small>' : '');
       const enteredTxt = pend || t.void ? `<span class="muted">placed</span> ${when(t.order?.placedT)}` : when(t.entryT);
       const exitedTxt = pend ? `<span class="pendTag">Pending</span><small class="muted"> · expires ${nyWhen(t.order.exp)}</small>`
         : t.void ? `<span class="muted">${REASON[t.reason] || ''}</span>`
@@ -322,7 +322,7 @@ export function initTrading(ctx) {
         <div class="tkPx"><b id="tkPx" class="num">—</b><span id="tkSrc" class="muted small"></span></div>
         <div class="seg two" id="tkSide"><button data-s="long" class="buy">Buy (long)</button><button data-s="short" class="sell">Sell (short)</button></div>
         <div class="field"><label>Order</label>
-          <div class="seg three" id="tkKind"><button data-k="market">Now (market)</button><button data-k="limit">Limit</button><button data-k="stop">Stop entry</button></div>
+          <div class="seg four" id="tkKind"><button data-k="market">Market</button><button data-k="own">Own price</button><button data-k="limit">Limit</button><button data-k="stop">Stop entry</button></div>
           <div id="tkEntBox"><input id="tkEnt" type="number" inputmode="decimal" step="any" placeholder="Order price">
           <div class="small muted" id="tkKindHelp"></div></div></div>
         <div class="field"><label>Size</label>
@@ -351,20 +351,25 @@ export function initTrading(ctx) {
       body.querySelectorAll('#tkMode button').forEach(b => b.classList.toggle('on', b.dataset.m === mode));
       body.querySelectorAll('#tkKind button').forEach(b => b.classList.toggle('on', b.dataset.k === kind));
       $b('#tkEntBox').hidden = kind === 'market';
-      $b('#tkKindHelp').textContent = kind === 'limit' ? `${long ? 'Buys' : 'Shorts'} only at this price or better (${long ? 'at or below' : 'at or above'} it).`
+      $b('#tkKindHelp').textContent = kind === 'own' ? `Records the trade now at the price you enter, e.g. a fill you got elsewhere. Stop loss and take profit are watched from now on.`
+        : kind === 'limit' ? `${long ? 'Buys' : 'Shorts'} only at this price or better (${long ? 'at or below' : 'at or above'} it).`
         : kind === 'stop' ? `${long ? 'Buys' : 'Shorts'} when the price ${long ? 'rises to' : 'falls to'} this level (breakout entry).` : '';
       const v = num($b('#tkSize'));
       let qty = null, err = '';
-      if (!px) err = kind === 'market' ? 'No current price for ' + sym + ' yet. Wait a moment, or use a limit / stop order.' : 'Enter the order price.';
+      if (!px) err = kind === 'market' ? 'No current price for ' + sym + ' yet. Wait a moment, or use a limit / stop order.' : kind === 'own' ? 'Enter your entry price.' : 'Enter the order price.';
       else if (!v) err = 'Enter a size.';
       else if (mode === 'shares') qty = Math.round(v * 10000) / 10000;
       else { qty = Math.floor(v / px); if (qty < 1) err = 'That amount buys less than one share.'; }
       $b('#tkCalc').textContent = px && qty ? (mode === 'shares' ? `≈ ${money(qty * px)}` : `= ${qty} shares ≈ ${money(qty * px)}`) : '';
       const sl = num($b('#tkSl')), tp = num($b('#tkTp'));
-      const what = kind === 'market' ? 'the current price' : 'the order price';
+      const what = kind === 'market' ? 'the current price' : kind === 'own' ? 'your entry price' : 'the order price';
       if (!err && sl != null && (long ? sl >= px : sl <= px)) err = `Stop loss must be ${long ? 'below' : 'above'} ${what} for a ${long ? 'buy' : 'short'}.`;
       if (!err && tp != null && (long ? tp <= px : tp >= px)) err = `Take profit must be ${long ? 'above' : 'below'} ${what} for a ${long ? 'buy' : 'short'}.`;
-      if (!err && kind !== 'market' && cur) {
+      if (!err && kind === 'own' && cur) {
+        const hit = sl != null && (long ? cur <= sl : cur >= sl) ? 'stop loss' : tp != null && (long ? cur >= tp : cur <= tp) ? 'take profit' : '';
+        if (hit) $b('#tkKindHelp').textContent += ` Note: the current price (${pxf(cur)}) is already past your ${hit}, so the trade will close at the next price update.`;
+      }
+      if (!err && (kind === 'limit' || kind === 'stop') && cur) {
         const now = kind === 'limit' ? (long ? cur <= px : cur >= px) : (long ? cur >= px : cur <= px);
         if (now) $b('#tkKindHelp').textContent += ` The price is already there, so it will probably fill right away.`;
       }
@@ -376,10 +381,11 @@ export function initTrading(ctx) {
       go.disabled = !!err;
       go.className = 'btn big ' + (long ? 'buyB' : 'sellB');
       const verb = long ? 'Buy' : 'Sell short';
-      go.textContent = !(qty && px) ? verb : kind === 'market' ? `${verb} ${qty} ${sym} at ${pxf(px)}` : `Place ${long ? 'buy' : 'short'} ${kind} · ${qty} ${sym} at ${pxf(px)}`;
+      go.textContent = !(qty && px) ? verb : kind === 'market' ? `${verb} ${qty} ${sym} at ${pxf(px)}` : kind === 'own' ? `${verb} ${qty} ${sym} at ${pxf(px)} (own price)` : `Place ${long ? 'buy' : 'short'} ${kind} · ${qty} ${sym} at ${pxf(px)}`;
       if (qty && px) go.textContent += ` · ${stratName(strat)}`;
       $b('#tkFoot').textContent = kind === 'market'
         ? 'Paper trade: filled instantly at the price shown, no fees. Stops are checked while the app is open, and when it reopens from the candles.'
+        : kind === 'own' ? 'Paper trade: recorded now at your price, no fees. Stop loss and take profit are checked from now on, while the app is open and from the candles when it reopens.'
         : `Pending order: fills when the price reaches ${pxf(px)} during market hours. Cancelled if not filled by ${nyWhen(expiryFrom(Date.now()))}. Checked while the app is open, and from the candles when it reopens.`;
       return { px, qty, sl, tp, err };
     };
@@ -425,11 +431,11 @@ export function initTrading(ctx) {
         const tr = { id: uid(), sym, side, qty: o.qty, entry: null, entryT: null, sl: o.sl, tp: o.tp, exit: null, exitT: null, reason: null, pl: null, strat };
         store.set('tkStrat', strat);
         if (idea) tr.idea = idea;
-        if (kind === 'market') { tr.entry = o.px; tr.entryT = now; chk[tr.id] = now; }
+        if (kind === 'market' || kind === 'own') { tr.entry = o.px; tr.entryT = now; chk[tr.id] = now; if (kind === 'own') tr.own = true; }
         else { tr.pending = true; tr.order = { type: kind, px: o.px, placedT: now, exp: expiryFrom(now) }; chk[tr.id] = now; }
         trades.push(tr); saveChk(); save();
         closeSheet();
-        toast(kind === 'market' ? `Paper ${side === 'long' ? 'buy' : 'short'}: ${tr.qty} ${sym} at ${pxf(tr.entry)}` : `Order placed: ${side === 'long' ? 'buy' : 'short'} ${kind} ${tr.qty} ${sym} at ${pxf(o.px)}`);
+        toast(kind === 'market' || kind === 'own' ? `Paper ${side === 'long' ? 'buy' : 'short'}: ${tr.qty} ${sym} at ${pxf(tr.entry)}` : `Order placed: ${side === 'long' ? 'buy' : 'short'} ${kind} ${tr.qty} ${sym} at ${pxf(o.px)}`);
         refresh();
         if (kind !== 'market' && ctx.fetchPx) ctx.fetchPx(sym);
         return;
@@ -567,7 +573,7 @@ export function initTrading(ctx) {
       const p = filled && t.exit == null ? priceOf(t.sym) : null;
       const pl = !filled ? '' : t.exit == null ? (p ? pnl(t, p.p) : '') : t.pl;
       const status = isPend(t) ? 'pending' : t.void ? t.reason : t.exit == null ? 'open' : 'closed';
-      rows.push([stratName(stratOf(t)), t.sym, t.side, t.qty, t.order?.type || 'market', t.order?.px ?? '', iso(t.order?.placedT), t.entry ?? '', filled ? (t.entry * t.qty).toFixed(2) : '', iso(t.entryT), t.sl ?? '', t.tp ?? '', ...(P => [P.win?.toFixed(2) ?? '', P.loss?.toFixed(2) ?? '', P.rr?.toFixed(2) ?? ''])(plan(t)), t.exit ?? (p ? p.p : ''), iso(t.exitT), REASON[t.reason] || '', pl === '' ? '' : pl.toFixed(2), pl === '' ? '' : (pl / (t.entry * t.qty) * 100).toFixed(2), status, t.idea?.setupName || '', t.idea?.score ?? '', t.idea?.asOf || '']);
+      rows.push([stratName(stratOf(t)), t.sym, t.side, t.qty, t.order?.type || (t.own ? 'own price' : 'market'), t.order?.px ?? '', iso(t.order?.placedT), t.entry ?? '', filled ? (t.entry * t.qty).toFixed(2) : '', iso(t.entryT), t.sl ?? '', t.tp ?? '', ...(P => [P.win?.toFixed(2) ?? '', P.loss?.toFixed(2) ?? '', P.rr?.toFixed(2) ?? ''])(plan(t)), t.exit ?? (p ? p.p : ''), iso(t.exitT), REASON[t.reason] || '', pl === '' ? '' : pl.toFixed(2), pl === '' ? '' : (pl / (t.entry * t.qty) * 100).toFixed(2), status, t.idea?.setupName || '', t.idea?.score ?? '', t.idea?.asOf || '']);
     }
     const blob = new Blob([rows.map(r => r.map(q).join(',')).join('\n')], { type: 'text/csv' });
     const a = document.createElement('a');
