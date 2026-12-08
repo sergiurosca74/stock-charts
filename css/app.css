@@ -344,3 +344,7 @@ table.tr .stratTag { display: table; margin-top: 3px; }
 
 .seg.four { display: grid; grid-template-columns: repeat(4, 1fr); width: 100%; margin: 4px 0; }
 .seg.four button { padding: 8px 2px; }
+
+.fitBtn { position: absolute; z-index: 4; right: 78px; bottom: 34px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 99px; padding: 4px 12px; min-height: 30px; font-size: 13px; font-weight: 600; box-shadow: var(--shadow); opacity: .9; }
+.fitBtn:hover { background: var(--panel2); opacity: 1; }
+@media (max-width: 760px) { .fitBtn { right: 66px; } #chartScreen.drawing .fitBtn { display: none; } }

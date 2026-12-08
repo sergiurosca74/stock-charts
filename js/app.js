@@ -339,8 +339,7 @@ function applyBars(bars, reset) {
   if (reset) {
     candle.setData(bars);
     chart.timeScale().applyOptions({ timeVisible: tf.intra });
-    const n = bars.length;
-    chart.timeScale().setVisibleLogicalRange({ from: Math.max(0, n - (chartEl.clientWidth < 600 ? 90 : 160)), to: n + 6 });
+    resetView();
   } else {
     const from = Math.min(ds.mergeFrom ?? prevLast, prevLast);
     for (const b of bars) if (b.time >= from) candle.update(b, b.time < prevLast);
@@ -352,6 +351,17 @@ function applyBars(bars, reset) {
   trading.setPx(S.sym, bars[bars.length - 1].close, Date.now(), 'chart');
   trading.drawChart();
 }
+
+// Show the latest candles with every price scale fitted to them again.
+// (Dragging the chart up or down switches automatic price scaling off; it stays off until reset here.)
+function resetView() {
+  const n = ctrl.bars.length;
+  if (!n) return;
+  try { for (const p of chart.panes()) for (const id of ['right', 'left']) try { p.priceScale(id).applyOptions({ autoScale: true }); } catch {} } catch {}
+  try { candle.priceScale().applyOptions({ autoScale: true }); } catch {}
+  chart.timeScale().setVisibleLogicalRange({ from: Math.max(0, n - (chartEl.clientWidth < 600 ? 90 : 160)), to: n + 6 });
+}
+$('#fitBtn').onclick = () => resetView();
 
 function updateHeader() {
   $('#symName').textContent = S.sym;
