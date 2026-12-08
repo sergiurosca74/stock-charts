@@ -198,7 +198,7 @@ export function initTrading(ctx) {
       <div><span>Equity</span><b class="num">${money(T.equity)}</b></div>
       <div><span>Open P/L</span><b class="num ${cls(T.unreal)}">${signed(T.unreal)}</b></div>
       <div><span>Closed P/L</span><b class="num ${cls(T.real)}">${signed(T.real)}</b></div>
-      <div title="Open positions at their entry cost, longs and shorts both counted as positive"><span>Invested</span><b class="num">${money(T.inv)}</b><small class="num">long ${money(T.invL)} · short ${money(T.invS)}</small></div>
+      <div title="Open positions at their entry cost, longs and shorts both counted as positive"><span>Invested</span><b class="num">${money(T.inv)}</b><small class="num"><span class="up">long ${money(T.invL)}</span> · <span class="down">short ${money(T.invS)}</span></small></div>
       <div><span>Win rate</span><b class="num">${T.closed ? Math.round(T.wins / T.closed * 100) + '%' : '—'}</b><small>${T.closed} closed</small></div>
       <div><span>Profit factor</span><b class="num">${T.pf == null ? '—' : T.pf === Infinity ? '∞' : T.pf.toFixed(2)}</b><small>gross profit ÷ gross loss</small></div>
       <div><span>Start balance${view === 'all' ? ' (all)' : ''}</span><button class="linkb num" id="trStart">${money(T.start)}</button></div>`;
