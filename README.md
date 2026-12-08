@@ -21,3 +21,7 @@ A scanner runs every night on GitHub Actions (`.github/workflows/scan.yml`, code
 Setup: create a free Alpaca paper account, then add the repository secrets `ALPACA_KEY`, `ALPACA_SECRET` and (for earnings dates) `FINNHUB_KEY`, and run the workflow once from the Actions tab. Test without keys: `node scanner/scan.mjs --mock --out /tmp/scan`.
 
 Ideas are produced by simple rules for paper trading and learning; they are not financial advice.
+
+## Updating the site
+
+Run `tools/bump-version.sh` before each commit that changes files in `css/` or `js/`. It gives those files a new version stamp in `index.html`, so browsers load the new code on a normal refresh instead of a stale copy.
