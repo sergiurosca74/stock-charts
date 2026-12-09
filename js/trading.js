@@ -199,6 +199,7 @@ export function initTrading(ctx) {
     const live = t => isOpen(t) || isPend(t);
     $('#trLedger').innerHTML = `<option value="all">All strategies (${strats().length})</option>` + strats().map(x => `<option value="${esc(x.id)}">${esc(x.name)}</option>`).join('');
     $('#trLedger').value = view;
+    $('#trRen').hidden = view === 'all';
     const list = trades.filter(t => (view === 'all' || stratOf(t) === view) && (filter === 'all' || (filter === 'open' ? live(t) : !live(t))))
       .sort((a, b) => live(b) - live(a) || isPend(b) - isPend(a) || (b.exitT || placedAt(b)) - (a.exitT || placedAt(a)));
     $('#trSum').innerHTML = `
@@ -501,6 +502,7 @@ export function initTrading(ctx) {
   // ---- screen events ----
   $('#trBuy').onclick = () => ticket('long');
   $('#trSell').onclick = () => ticket('short');
+  $('#trRen').onclick = () => { if (view !== 'all') rename(view); };
   $('#trLedger').onchange = e => { view = e.target.value; store.set('trView', view); render(); drawChart(); };
   $('#trFilt').onclick = e => { const b = e.target.closest('[data-f]'); if (b) { filter = b.dataset.f; render(); } };
   $('#trScreen').addEventListener('click', async e => {
@@ -533,6 +535,14 @@ export function initTrading(ctx) {
     if (!fromTicket) manage();
     return id;
   }
+  async function rename(id) {
+    const x = strats().find(x => x.id === id); if (!x) return;
+    const name = (await ctx.askText('Rename strategy', x.name, 'Strategy name') || '').trim().slice(0, 40);
+    if (!name || name === x.name && !x.auto) return;
+    if (strats().some(s => s !== x && s.name.toLowerCase() === name.toLowerCase())) return toast('Another strategy already has this name');
+    x.name = name; x.ed = Date.now(); delete x.auto; saveAcct(); render();
+    toast(`Renamed to "${name}"`);
+  }
   async function setStart(id) {
     const x = strats().find(x => x.id === id); if (!x) return;
     const n = parseMoney(await ctx.askText('Starting balance', String(x.start), `Starting balance for "${x.name}" ($)`));
@@ -555,12 +565,7 @@ export function initTrading(ctx) {
       if (b.id === 'stNew') return newStrategy(false);
       const id = b.dataset.sv || b.dataset.sr || b.dataset.ss || b.dataset.sd, x = strats().find(s => s.id === id); if (!x) return;
       if (b.dataset.sv) { view = id; store.set('trView', view); closeSheet(); ctx.showTrades(); return render(); }
-      if (b.dataset.sr) {
-        const name = (await ctx.askText('Rename strategy', x.name, 'Strategy name') || '').trim();
-        if (name && !strats().some(s => s !== x && s.name.toLowerCase() === name.toLowerCase())) { x.name = name; x.ed = Date.now(); delete x.auto; saveAcct(); }
-        else if (name) toast('Another strategy already has this name');
-        return manage();
-      }
+      if (b.dataset.sr) { await rename(id); return manage(); }
       if (b.dataset.ss) { await setStart(id); return manage(); }
       if (b.dataset.sd) {
         const mine = trades.filter(t => stratOf(t) === id);
