@@ -45,12 +45,14 @@ export function stamp(local, shadow, now) {
 }
 
 // Newer wins; on a tie the online copy (b) wins.
+const isAuto = x => !!x.auto || x.name === 'Restored strategy';
 export function merge(a, b, now) {
-  const map = (x = {}, y = {}) => {
+  // pick(p, q): which of two live copies wins; by default the newer one
+  const map = (x = {}, y = {}, pick = (p, q) => p.t > q.t ? p : q) => {
     const out = {};
     for (const id of new Set([...Object.keys(x), ...Object.keys(y)])) {
       const p = x[id], q = y[id];
-      const w = !p ? q : !q ? p : p.t > q.t ? p : q;
+      const w = !p ? q : !q ? p : p.del || q.del ? (p.t > q.t ? p : q) : pick(p, q);
       if (w.del && now - w.t > TOMB_DAYS * 86400e3) continue; // forget old deletions
       out[id] = w;
     }
@@ -65,7 +67,8 @@ export function merge(a, b, now) {
     drawings: map(a.drawings, b.drawings),
     trades: map(a.trades, b.trades),
     acct: one(a.acct, b.acct),
-    strats: map(a.strats, b.strats),
+    // a strategy rebuilt from trades (auto) never replaces one with its real name
+    strats: map(a.strats, b.strats, (p, q) => isAuto(p) !== isAuto(q) ? (isAuto(p) ? q : p) : p.t > q.t ? p : q),
   };
 }
 

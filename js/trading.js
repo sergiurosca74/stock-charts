@@ -25,8 +25,9 @@ export function initTrading(ctx) {
   const fixAcct = a => { if (!a.strats || !a.strats.length) a.strats = [{ id: 'main', name: 'General', start: a.start || 100000 }]; return a; };
   // a trade whose strategy is missing (lost in an older sync) brings its strategy back
   const restore = () => {
+    for (const x of acct.strats) if (x.name === 'Restored strategy') x.auto = true;
     for (const t of trades) if (t.strat && t.strat !== 'main' && !acct.strats.some(x => x.id === t.strat))
-      acct.strats.push({ id: t.strat, name: t.stratName || 'Restored strategy', start: 100000 });
+      acct.strats.push({ id: t.strat, name: t.stratName || 'Restored strategy', start: 100000, auto: true });
   };
   acct = fixAcct(acct);
   { const n = acct.strats.length; restore(); if (acct.strats.length !== n) store.set('acct', acct); }
@@ -535,7 +536,7 @@ export function initTrading(ctx) {
   async function setStart(id) {
     const x = strats().find(x => x.id === id); if (!x) return;
     const n = parseMoney(await ctx.askText('Starting balance', String(x.start), `Starting balance for "${x.name}" ($)`));
-    if (n) { x.start = n; saveAcct(); }
+    if (n) { x.start = n; delete x.auto; saveAcct(); }
     render();
   }
   function manage() {
@@ -556,7 +557,8 @@ export function initTrading(ctx) {
       if (b.dataset.sv) { view = id; store.set('trView', view); closeSheet(); ctx.showTrades(); return render(); }
       if (b.dataset.sr) {
         const name = (await ctx.askText('Rename strategy', x.name, 'Strategy name') || '').trim();
-        if (name && !strats().some(s => s !== x && s.name.toLowerCase() === name.toLowerCase())) { x.name = name; saveAcct(); }
+        if (name && !strats().some(s => s !== x && s.name.toLowerCase() === name.toLowerCase())) { x.name = name; delete x.auto; saveAcct(); }
+        else if (name) toast('Another strategy already has this name');
         return manage();
       }
       if (b.dataset.ss) { await setStart(id); return manage(); }
@@ -626,14 +628,18 @@ export function initTrading(ctx) {
     syncGet: () => ({
       trades: Object.fromEntries(trades.map(t => [t.id, t])),
       acct,
-      strats: Object.fromEntries(strats().map((x, i) => [x.id, { name: x.name, start: x.start, ord: i }])),
+      strats: Object.fromEntries(strats().map((x, i) => [x.id, { name: x.name, start: x.start, ord: i, ...(x.auto ? { auto: true } : {}) }])),
     }),
     syncSet: (map, a, sm) => {
       trades = Object.values(map).filter(t => !t.del).map(({ t: _t, del, ...tr }) => tr).sort((x, y) => placedAt(x) - placedAt(y));
       store.set('trades', trades);
       const live = Object.entries(sm || {}).filter(([, x]) => !x.del).sort((p, q) => p[1].ord - q[1].ord || p[1].t - q[1].t);
-      const list = live.length ? live.map(([id, x]) => ({ id, name: x.name, start: x.start }))
-        : a && a.strats && a.strats.length ? a.strats : strats();
+      const legacy = (a && a.strats || []).filter(x => !x.auto);
+      const list = live.length ? live.map(([id, x]) => {
+        if (!x.auto) return { id, name: x.name, start: x.start };
+        const real = legacy.find(y => y.id === id); // the real name may still be in the older account block
+        return real ? { id, name: real.name, start: real.start } : { id, name: x.name, start: x.start, auto: true };
+      }) : a && a.strats && a.strats.length ? a.strats : strats();
       acct = fixAcct({ ...(a || acct), strats: list.map(x => ({ ...x })) });
       restore();
       store.set('acct', acct);
