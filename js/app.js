@@ -24,6 +24,7 @@ const DEF_INDS = () => [
   { id: uid(), type: 'sma', p: { length: 50 }, color: '#f59e0b' },
   { id: uid(), type: 'rsi', p: { length: 14, ob: 70, os: 30 }, color: '#8b5cf6' },
 ];
+const APP_VERSION = (new URL(import.meta.url).searchParams.get('v') || 'old').replace(/^(\d{4})(\d\d)(\d\d)(\d\d)(\d\d).*/, '$1-$2-$3 $4:$5');
 const S = Object.assign({ drawW: 2, theme: 'dark', td: '', fh: '', sym: 'AAPL', tf: '1D', magnet: false, poll: 60, recent: [] }, store.get('settings', {}));
 let INDS = store.get('inds', null) || DEF_INDS();
 let WL = store.get('wl', null) || { cur: 'a', lists: [{ id: 'a', name: 'My list', items: [['AAPL', 'Apple Inc'], ['MSFT', 'Microsoft Corp'], ['NVDA', 'NVIDIA Corp'], ['AMZN', 'Amazon.com Inc'], ['GOOGL', 'Alphabet Inc Class A'], ['META', 'Meta Platforms Inc'], ['TSLA', 'Tesla Inc'], ['SPY', 'SPDR S&P 500 ETF'], ['QQQ', 'Invesco QQQ Trust']].map(([s, n]) => ({ s, n })) }] };
@@ -654,6 +655,7 @@ function openSettings() {
     <label class="switch"><input type="checkbox" id="magS" ${S.magnet ? 'checked' : ''}> Magnet: drawing points snap to candle prices</label>
     <label class="switch"><input type="checkbox" id="thS" ${S.theme === 'light' ? 'checked' : ''}> Light theme</label>
     <h3>Sync between devices</h3>
+    <p class="small muted">App version ${esc(APP_VERSION)}: should be the same on all your devices.</p>
     <div id="syncBox"></div>
     <h3>Backup</h3>
     <p class="small muted">Watchlists, indicators, drawings and settings live in this browser only. Save a backup file here and restore it on your other device. Keys are not included.</p>

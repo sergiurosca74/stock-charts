@@ -632,7 +632,7 @@ export function initTrading(ctx) {
     // strategies sync one by one, so a device that has not seen a new strategy cannot overwrite it
     syncGet: () => ({
       trades: Object.fromEntries(trades.map(t => [t.id, t])),
-      acct,
+      acct: (({ strats: _s, ...rest }) => rest)(acct), // strategies travel only one by one, below
       strats: Object.fromEntries(strats().map((x, i) => [x.id, { name: x.name, start: x.start, ord: i, ...(x.ed ? { ed: x.ed } : {}), ...(x.auto ? { auto: true } : {}) }])),
     }),
     syncSet: (map, a, sm) => {
