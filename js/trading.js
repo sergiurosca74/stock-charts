@@ -44,9 +44,9 @@ export function initTrading(ctx) {
   let day = ''; // 'YYYY-MM-DD': show only trades entered (or ordered) on that day, in this device's time zone
   const dayOf = ms => { const d = new Date(ms); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
   // ledger sort (this device only): key + direction; 'def' keeps open trades on top, newest first
-  const SORTS = { date: 'Date', rr: 'Reward/risk', win: 'At target', loss: 'At stop' };
+  const SORTS = { sym: 'Symbol', date: 'Date', rr: 'Reward/risk', win: 'At target', loss: 'At stop' };
   let sortBy = store.get('trSort', { k: 'def', d: -1 });
-  const sortVal = (t, k) => { if (k === 'date') return placedAt(t); const P = plan(t); return k === 'rr' ? P.rr : k === 'win' ? P.win : P.loss == null ? null : -P.loss; };
+  const sortVal = (t, k) => { if (k === 'sym') return t.sym; if (k === 'date') return placedAt(t); const P = plan(t); return k === 'rr' ? P.rr : k === 'win' ? P.win : P.loss == null ? null : -P.loss; };
   const setSort = (k, d) => { sortBy = { k, d }; store.set('trSort', sortBy); render(); };
   let lines = [], markers = null, gen = 0; // gen: which dialog is current
   let ideaView = null; // { sym, side, entry, stop, target, order } levels of a scanner idea shown on the chart
@@ -212,12 +212,12 @@ export function initTrading(ctx) {
         if (sortBy.k !== 'def') {
           const x = sortVal(a, sortBy.k), y = sortVal(b, sortBy.k);
           if (x == null || y == null) { if (x != y) return x == null ? 1 : -1; } // empty values last
-          else if (x !== y) return (x - y) * sortBy.d;
+          else if (x !== y) return (typeof x === 'string' ? x.localeCompare(y) : x - y) * sortBy.d;
         }
         return live(b) - live(a) || isPend(b) - isPend(a) || (b.exitT || placedAt(b)) - (a.exitT || placedAt(a));
       });
     const so = [['def,-1', 'Sort: open first, newest']];
-    for (const [k, n] of Object.entries(SORTS)) so.push([k + ',-1', `${n}: ${k === 'date' ? 'newest' : k === 'loss' ? 'biggest loss' : 'highest'} first`], [k + ',1', `${n}: ${k === 'date' ? 'oldest' : k === 'loss' ? 'smallest loss' : 'lowest'} first`]);
+    for (const [k, n] of Object.entries(SORTS)) if (k === 'sym') so.push([k + ',1', 'Symbol: A → Z'], [k + ',-1', 'Symbol: Z → A']); else so.push([k + ',-1', `${n}: ${k === 'date' ? 'newest' : k === 'loss' ? 'biggest loss' : 'highest'} first`], [k + ',1', `${n}: ${k === 'date' ? 'oldest' : k === 'loss' ? 'smallest loss' : 'lowest'} first`]);
     $('#trSort').innerHTML = so.map(([v, n]) => `<option value="${v}">${n}</option>`).join('');
     $('#trSort').value = sortBy.k + ',' + (sortBy.k === 'def' ? -1 : sortBy.d);
     $('#trSum').innerHTML = `
@@ -236,7 +236,7 @@ export function initTrading(ctx) {
     $('#trDay').value = day; $('#trDayX').hidden = !day;
     if (!list.length) { $('#trRows').innerHTML = `<div class="empty">${trades.length ? (day ? 'No trades entered on this day with this ledger and filter.' : 'Nothing here with this ledger and filter.') : 'No paper trades yet. Use Buy or Sell to open one at the current price.'}</div>`; return; }
     const sh = (k, txt, c = '', tip = '') => `<th class="sortable ${c}${sortBy.k === k ? ' sorted' : ''}" data-sort="${k}" title="${tip ? tip + '. ' : ''}Click to sort">${txt}${sortBy.k === k ? (sortBy.d < 0 ? ' ▼' : ' ▲') : ''}</th>`;
-    const head = '<tr><th>Symbol</th><th>Side</th><th class="r">Qty</th><th class="r">Entry</th><th class="r">Invested</th>' + sh('date', 'Entered') + '<th class="r">Stop</th><th class="r">Target</th>' + sh('win', 'At target', 'r', 'Profit if the take profit is hit') + sh('loss', 'At stop', 'r', 'Loss if the stop loss is hit') + sh('rr', 'Reward/risk', 'r', 'Planned profit ÷ planned loss') + '<th class="r">Exit / now</th><th>Exited</th><th class="r">P/L</th><th class="r">%</th><th></th></tr>';
+    const head = '<tr>' + sh('sym', 'Symbol') + '<th>Side</th><th class="r">Qty</th><th class="r">Entry</th><th class="r">Invested</th>' + sh('date', 'Entered') + '<th class="r">Stop</th><th class="r">Target</th>' + sh('win', 'At target', 'r', 'Profit if the take profit is hit') + sh('loss', 'At stop', 'r', 'Loss if the stop loss is hit') + sh('rr', 'Reward/risk', 'r', 'Planned profit ÷ planned loss') + '<th class="r">Exit / now</th><th>Exited</th><th class="r">P/L</th><th class="r">%</th><th></th></tr>';
     const row = t => {
       const pend = isPend(t), isOpen = pend || t.exit == null && !t.void, q = isOpen ? priceOf(t.sym) : null;
       const now = isOpen ? q && q.p : t.exit;
@@ -530,7 +530,8 @@ export function initTrading(ctx) {
   $('#trRows').addEventListener('click', e => {
     const th = e.target.closest('th[data-sort]'); if (!th) return;
     const k = th.dataset.sort;
-    if (sortBy.k !== k) setSort(k, -1); else if (sortBy.d < 0) setSort(k, 1); else setSort('def', -1);
+    const first = k === 'sym' ? 1 : -1; // symbols start A → Z, numbers and dates biggest first
+    if (sortBy.k !== k) setSort(k, first); else if (sortBy.d === first) setSort(k, -first); else setSort('def', -1);
   });
   $('#trLedger').onchange = e => { view = e.target.value; store.set('trView', view); render(); drawChart(); };
   $('#trFilt').onclick = e => { const b = e.target.closest('[data-f]'); if (b) { filter = b.dataset.f; render(); } };
