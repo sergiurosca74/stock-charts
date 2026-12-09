@@ -262,6 +262,8 @@ table.tr .acts { display: flex; gap: 4px; justify-content: flex-end; }
   .trBar .grow { display: none; }
   .trBar .seg { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); }
   #trSort { width: 100%; }
+  .trDay { width: 100%; }
+  .trDay input { flex: 1; }
   .fab { right: 66px; }
 }
 @media (orientation: landscape) and (max-height: 520px) { .trWide { display: block; } .trCards { display: none; } }
@@ -356,3 +358,5 @@ table.tr .stratTag { display: table; margin-top: 3px; }
 table.tr th.sortable { cursor: pointer; user-select: none; }
 table.tr th.sortable:hover { color: var(--ink); }
 table.tr th.sorted { color: var(--accent); }
+.trDay { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
+.trDay input { padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); font: inherit; color-scheme: inherit; }
