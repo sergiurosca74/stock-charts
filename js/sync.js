@@ -41,6 +41,7 @@ export function stamp(local, shadow, now) {
     trades: map(local.trades || {}, shadow?.trades),
     acct: one(local.acct, shadow?.acct),
     strats: map(local.strats || {}, shadow?.strats),
+    wlItems: map(local.wlItems || {}, shadow?.wlItems),
   };
 }
 
@@ -68,6 +69,7 @@ export function merge(a, b, now) {
     trades: map(a.trades, b.trades),
     acct: one(a.acct, b.acct),
     // a strategy rebuilt from trades (auto) never replaces one with its real name
+    wlItems: map(a.wlItems, b.wlItems),
     strats: map(a.strats, b.strats, (p, q) => isAuto(p) !== isAuto(q) ? (isAuto(p) ? q : p) : p.t > q.t ? p : q),
   };
 }

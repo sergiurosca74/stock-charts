@@ -915,7 +915,9 @@ const sync = new GistSync({
     const drawings = {};
     for (const k of store.keys()) if (k.startsWith('dr.')) for (const d of store.get(k, [])) if (d && d.id) drawings[d.id] = { sym: k.slice(3), d };
     return {
-      lists: Object.fromEntries(WL.lists.map(l => [l.id, { name: l.name, items: l.items }])),
+      // each list's name, and each symbol in it, sync on their own, so changes on two devices both survive
+      lists: Object.fromEntries(WL.lists.map(l => [l.id, { name: l.name }])),
+      wlItems: Object.fromEntries(WL.lists.flatMap(l => l.items.map((it, o) => [l.id + '|' + it.s, { n: it.n || '', o }]))),
       listOrder: WL.lists.map(l => l.id),
       inds: INDS,
       recent: S.recent,
@@ -928,7 +930,12 @@ const sync = new GistSync({
     const alive = Object.entries(m.lists).filter(([, l]) => !l.del);
     const order = (m.listOrder?.v || []).filter(id => m.lists[id] && !m.lists[id].del);
     const rest = alive.map(([id]) => id).filter(id => !order.includes(id)).sort((a, b) => m.lists[a].t - m.lists[b].t);
-    WL.lists = [...order, ...rest].map(id => ({ id, name: m.lists[id].name, items: m.lists[id].items || [] }));
+    const byList = {};
+    for (const [k, x] of Object.entries(m.wlItems || {})) if (!x.del) { const i = k.indexOf('|'); (byList[k.slice(0, i)] ||= []).push({ s: k.slice(i + 1), n: x.n, o: x.o }); }
+    // older data kept the symbols inside the list itself
+    const itemsOf = id => byList[id] ? byList[id].sort((a, b) => a.o - b.o || a.s.localeCompare(b.s)).map(({ s, n }) => ({ s, n }))
+      : m.lists[id].items && !Object.keys(m.wlItems || {}).some(k => k.startsWith(id + '|')) ? m.lists[id].items : [];
+    WL.lists = [...order, ...rest].map(id => ({ id, name: m.lists[id].name, items: itemsOf(id) }));
     if (!WL.lists.length) WL.lists = [{ id: uid(), name: 'My list', items: [] }];
     if (!WL.lists.some(l => l.id === WL.cur)) WL.cur = WL.lists[0].id;
     store.set('wl', WL);
