@@ -1030,3 +1030,23 @@ updateHeader();
 load(true);
 if (sync.on) sync.sync();
 setTimeout(() => { catchUpStops(); pollPositions(true); }, 4000);
+
+// ---------------- updates ----------------
+// Installed apps and browsers can keep running an old copy of the code for a long time.
+// Check the published page now and then; when it has a newer version, switch to it while nothing is being edited.
+const MY_V = new URL(import.meta.url).searchParams.get('v');
+async function checkUpdate() {
+  if (!MY_V || document.hidden) return;
+  try {
+    const html = await (await fetch('index.html?check=' + Date.now(), { cache: 'no-store' })).text();
+    const v = (html.match(/js\/app\.js\?v=(\w+)/) || [])[1];
+    if (!v || v === MY_V || sessionStorage.getItem('cd.upd') === v) return;
+    if (!$('#sheet').hidden || dc.act) return setTimeout(checkUpdate, 60000); // wait until the person is done
+    sessionStorage.setItem('cd.upd', v); // try each version once per session, so it can never loop
+    if (sync.on) await sync.sync().catch(() => {});
+    location.replace(location.pathname + '?v=' + v + location.hash);
+  } catch {}
+}
+setTimeout(checkUpdate, 3000);
+setInterval(checkUpdate, 30 * 60e3);
+document.addEventListener('visibilitychange', () => { if (!document.hidden) checkUpdate(); });
