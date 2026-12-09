@@ -947,7 +947,7 @@ const sync = new GistSync({
       onSelect(drLayer.selected);
       drLayer.redraw();
     }
-    trading.syncSet(m.trades || {}, m.acct && m.acct.v);
+    trading.syncSet(m.trades || {}, m.acct && m.acct.v, m.strats);
     if (screen === 'wl') renderWL();
     liveSubs();
     toast('Updated from your other device');

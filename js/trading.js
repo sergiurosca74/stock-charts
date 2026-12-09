@@ -23,7 +23,13 @@ export function initTrading(ctx) {
   let acct = store.get('acct', { start: 100000 });
   // strategies: each has its own ledger and starting balance. Older data becomes the "General" ledger.
   const fixAcct = a => { if (!a.strats || !a.strats.length) a.strats = [{ id: 'main', name: 'General', start: a.start || 100000 }]; return a; };
+  // a trade whose strategy is missing (lost in an older sync) brings its strategy back
+  const restore = () => {
+    for (const t of trades) if (t.strat && t.strat !== 'main' && !acct.strats.some(x => x.id === t.strat))
+      acct.strats.push({ id: t.strat, name: t.stratName || 'Restored strategy', start: 100000 });
+  };
   acct = fixAcct(acct);
+  { const n = acct.strats.length; restore(); if (acct.strats.length !== n) store.set('acct', acct); }
   const strats = () => acct.strats;
   const stratOf = t => t.strat && strats().some(x => x.id === t.strat) ? t.strat : strats()[0].id;
   const stratName = id => (strats().find(x => x.id === id) || strats()[0]).name;
@@ -429,7 +435,7 @@ export function initTrading(ctx) {
         const o = calc(); if (o.err) return;
         if (!pre.qty) { sz[mode] = num($b('#tkSize')); store.set('tkSize', sz); store.set('tkMode', mode); }
         const now = Date.now();
-        const tr = { id: uid(), sym, side, qty: o.qty, entry: null, entryT: null, sl: o.sl, tp: o.tp, exit: null, exitT: null, reason: null, pl: null, strat };
+        const tr = { id: uid(), sym, side, qty: o.qty, entry: null, entryT: null, sl: o.sl, tp: o.tp, exit: null, exitT: null, reason: null, pl: null, strat, stratName: stratName(strat) };
         store.set('tkStrat', strat);
         if (idea) tr.idea = idea;
         if (kind === 'market' || kind === 'own') { tr.entry = o.px; tr.entryT = now; chk[tr.id] = now; if (kind === 'own') tr.own = true; }
@@ -616,11 +622,22 @@ export function initTrading(ctx) {
     setIdea: v => { ideaView = v; drawChart(); },
     hasOpen: () => open().length > 0,
     // sync
-    syncGet: () => ({ trades: Object.fromEntries(trades.map(t => [t.id, t])), acct }),
-    syncSet: (map, a) => {
+    // strategies sync one by one, so a device that has not seen a new strategy cannot overwrite it
+    syncGet: () => ({
+      trades: Object.fromEntries(trades.map(t => [t.id, t])),
+      acct,
+      strats: Object.fromEntries(strats().map((x, i) => [x.id, { name: x.name, start: x.start, ord: i }])),
+    }),
+    syncSet: (map, a, sm) => {
       trades = Object.values(map).filter(t => !t.del).map(({ t: _t, del, ...tr }) => tr).sort((x, y) => placedAt(x) - placedAt(y));
       store.set('trades', trades);
-      if (a) { acct = fixAcct(a); store.set('acct', acct); if (view !== 'all' && !strats().some(x => x.id === view)) view = 'all'; }
+      const live = Object.entries(sm || {}).filter(([, x]) => !x.del).sort((p, q) => p[1].ord - q[1].ord || p[1].t - q[1].t);
+      const list = live.length ? live.map(([id, x]) => ({ id, name: x.name, start: x.start }))
+        : a && a.strats && a.strats.length ? a.strats : strats();
+      acct = fixAcct({ ...(a || acct), strats: list.map(x => ({ ...x })) });
+      restore();
+      store.set('acct', acct);
+      if (view !== 'all' && !strats().some(x => x.id === view)) view = 'all';
       refresh();
     },
   };

@@ -19,12 +19,14 @@ const strip = ({ t, del, ...c }) => c;
 // shadow: the merged document from the last sync (null on the first sync of this device)
 export function stamp(local, shadow, now) {
   const first = !shadow;
-  const map = (cur, old = {}) => {
+  // fresh: a group this device has never synced before counts as old, so it never overrides other devices
+  const map = (cur, old, fresh = first || !old) => {
+    old = old || {};
     const out = {};
     for (const [id, c] of Object.entries(cur)) {
       const o = old[id];
       const same = o && !o.del && stable(strip(o)) === stable(c);
-      out[id] = { ...c, t: first ? 0 : same ? o.t : now };
+      out[id] = { ...c, t: fresh ? 0 : same ? o.t : now };
     }
     for (const [id, o] of Object.entries(old)) if (!(id in cur)) out[id] = o.del ? o : { t: now, del: true };
     return out;
@@ -38,6 +40,7 @@ export function stamp(local, shadow, now) {
     drawings: map(local.drawings, shadow?.drawings),
     trades: map(local.trades || {}, shadow?.trades),
     acct: one(local.acct, shadow?.acct),
+    strats: map(local.strats || {}, shadow?.strats),
   };
 }
 
@@ -62,6 +65,7 @@ export function merge(a, b, now) {
     drawings: map(a.drawings, b.drawings),
     trades: map(a.trades, b.trades),
     acct: one(a.acct, b.acct),
+    strats: map(a.strats, b.strats),
   };
 }
 
