@@ -41,6 +41,11 @@ export function initTrading(ctx) {
   const chk = store.get('trchk', {}); // id -> last time (ms) prices were checked for stops (local only)
   const lastPx = new Map();           // sym -> { p, ms, src }
   let filter = 'all';
+  // ledger sort (this device only): key + direction; 'def' keeps open trades on top, newest first
+  const SORTS = { date: 'Date', rr: 'Reward/risk', win: 'At target', loss: 'At stop' };
+  let sortBy = store.get('trSort', { k: 'def', d: -1 });
+  const sortVal = (t, k) => { if (k === 'date') return placedAt(t); const P = plan(t); return k === 'rr' ? P.rr : k === 'win' ? P.win : P.loss == null ? null : -P.loss; };
+  const setSort = (k, d) => { sortBy = { k, d }; store.set('trSort', sortBy); render(); };
   let lines = [], markers = null, gen = 0; // gen: which dialog is current
   let ideaView = null; // { sym, side, entry, stop, target, order } levels of a scanner idea shown on the chart
 
@@ -201,7 +206,18 @@ export function initTrading(ctx) {
     $('#trLedger').value = view;
     $('#trRen').hidden = view === 'all';
     const list = trades.filter(t => (view === 'all' || stratOf(t) === view) && (filter === 'all' || (filter === 'open' ? live(t) : !live(t))))
-      .sort((a, b) => live(b) - live(a) || isPend(b) - isPend(a) || (b.exitT || placedAt(b)) - (a.exitT || placedAt(a)));
+      .sort((a, b) => {
+        if (sortBy.k !== 'def') {
+          const x = sortVal(a, sortBy.k), y = sortVal(b, sortBy.k);
+          if (x == null || y == null) { if (x != y) return x == null ? 1 : -1; } // empty values last
+          else if (x !== y) return (x - y) * sortBy.d;
+        }
+        return live(b) - live(a) || isPend(b) - isPend(a) || (b.exitT || placedAt(b)) - (a.exitT || placedAt(a));
+      });
+    const so = [['def,-1', 'Sort: open first, newest']];
+    for (const [k, n] of Object.entries(SORTS)) so.push([k + ',-1', `${n}: ${k === 'date' ? 'newest' : k === 'loss' ? 'biggest loss' : 'highest'} first`], [k + ',1', `${n}: ${k === 'date' ? 'oldest' : k === 'loss' ? 'smallest loss' : 'lowest'} first`]);
+    $('#trSort').innerHTML = so.map(([v, n]) => `<option value="${v}">${n}</option>`).join('');
+    $('#trSort').value = sortBy.k + ',' + (sortBy.k === 'def' ? -1 : sortBy.d);
     $('#trSum').innerHTML = `
       <div><span>Equity</span><b class="num">${money(T.equity)}</b></div>
       <div><span>Open P/L</span><b class="num ${cls(T.unreal)}">${signed(T.unreal)}</b></div>
@@ -216,7 +232,8 @@ export function initTrading(ctx) {
     const np = pending().length;
     $('#trNote').textContent = (np ? `${np} pending order${np > 1 ? 's' : ''}: filled when the price reaches the order price, cancelled after ${EXPIRY_DAYS} trading days. ` : '') + (T.missing ? 'Some open positions have no current price yet. Add a Finnhub key in Settings for prices of symbols that are not on the chart.' : '');
     if (!list.length) { $('#trRows').innerHTML = `<div class="empty">${trades.length ? 'Nothing here with this ledger and filter.' : 'No paper trades yet. Use Buy or Sell to open one at the current price.'}</div>`; return; }
-    const head = '<tr><th>Symbol</th><th>Side</th><th class="r">Qty</th><th class="r">Entry</th><th class="r">Invested</th><th>Entered</th><th class="r">Stop</th><th class="r">Target</th><th class="r" title="Profit if the take profit is hit">At target</th><th class="r" title="Loss if the stop loss is hit">At stop</th><th class="r" title="Planned profit ÷ planned loss">Reward/risk</th><th class="r">Exit / now</th><th>Exited</th><th class="r">P/L</th><th class="r">%</th><th></th></tr>';
+    const sh = (k, txt, c = '', tip = '') => `<th class="sortable ${c}${sortBy.k === k ? ' sorted' : ''}" data-sort="${k}" title="${tip ? tip + '. ' : ''}Click to sort">${txt}${sortBy.k === k ? (sortBy.d < 0 ? ' ▼' : ' ▲') : ''}</th>`;
+    const head = '<tr><th>Symbol</th><th>Side</th><th class="r">Qty</th><th class="r">Entry</th><th class="r">Invested</th>' + sh('date', 'Entered') + '<th class="r">Stop</th><th class="r">Target</th>' + sh('win', 'At target', 'r', 'Profit if the take profit is hit') + sh('loss', 'At stop', 'r', 'Loss if the stop loss is hit') + sh('rr', 'Reward/risk', 'r', 'Planned profit ÷ planned loss') + '<th class="r">Exit / now</th><th>Exited</th><th class="r">P/L</th><th class="r">%</th><th></th></tr>';
     const row = t => {
       const pend = isPend(t), isOpen = pend || t.exit == null && !t.void, q = isOpen ? priceOf(t.sym) : null;
       const now = isOpen ? q && q.p : t.exit;
@@ -503,6 +520,13 @@ export function initTrading(ctx) {
   $('#trBuy').onclick = () => ticket('long');
   $('#trSell').onclick = () => ticket('short');
   $('#trRen').onclick = () => { if (view !== 'all') rename(view); };
+  $('#trSort').onchange = e => { const [k, d] = e.target.value.split(','); setSort(k, +d); };
+  // click a column title: sort by it (biggest first), click again to flip, a third time back to the usual order
+  $('#trRows').addEventListener('click', e => {
+    const th = e.target.closest('th[data-sort]'); if (!th) return;
+    const k = th.dataset.sort;
+    if (sortBy.k !== k) setSort(k, -1); else if (sortBy.d < 0) setSort(k, 1); else setSort('def', -1);
+  });
   $('#trLedger').onchange = e => { view = e.target.value; store.set('trView', view); render(); drawChart(); };
   $('#trFilt').onclick = e => { const b = e.target.closest('[data-f]'); if (b) { filter = b.dataset.f; render(); } };
   $('#trScreen').addEventListener('click', async e => {

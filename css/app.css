@@ -261,6 +261,7 @@ table.tr .acts { display: flex; gap: 4px; justify-content: flex-end; }
   .trBar .btn { flex: 1; }
   .trBar .grow { display: none; }
   .trBar .seg { width: 100%; display: grid; grid-template-columns: repeat(3, 1fr); }
+  #trSort { width: 100%; }
   .fab { right: 66px; }
 }
 @media (orientation: landscape) and (max-height: 520px) { .trWide { display: block; } .trCards { display: none; } }
@@ -349,3 +350,9 @@ table.tr .stratTag { display: table; margin-top: 3px; }
 .fitBtn { position: absolute; z-index: 4; right: 78px; bottom: 34px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); border-radius: 99px; padding: 4px 12px; min-height: 30px; font-size: 13px; font-weight: 600; box-shadow: var(--shadow); opacity: .9; }
 .fitBtn:hover { background: var(--panel2); opacity: 1; }
 @media (max-width: 760px) { .fitBtn { right: 66px; } #chartScreen.drawing .fitBtn { display: none; } }
+
+/* ledger sorting */
+#trSort { padding: 6px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); font: inherit; font-size: 13px; }
+table.tr th.sortable { cursor: pointer; user-select: none; }
+table.tr th.sortable:hover { color: var(--ink); }
+table.tr th.sorted { color: var(--accent); }
