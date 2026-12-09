@@ -538,7 +538,7 @@ export function initTrading(ctx) {
   async function rename(id) {
     const x = strats().find(x => x.id === id); if (!x) return;
     const name = (await ctx.askText('Rename strategy', x.name, 'Strategy name') || '').trim().slice(0, 40);
-    if (!name || name === x.name && !x.auto) return;
+    if (!name) return;
     if (strats().some(s => s !== x && s.name.toLowerCase() === name.toLowerCase())) return toast('Another strategy already has this name');
     x.name = name; x.ed = Date.now(); delete x.auto; saveAcct(); render();
     toast(`Renamed to "${name}"`);
