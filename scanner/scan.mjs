@@ -7,7 +7,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { RULES, SETUPS, metrics, evaluate, r2, addBusinessDays, businessDaysBetween } from './lib.mjs';
+import { RULES, SETUPS, metrics, evaluate, r2, sma, ema, addBusinessDays, businessDaysBetween } from './lib.mjs';
 import { loadUniverse } from './universe.mjs';
 import { AP, simDay, unreal, summarize, groupStats, scoreBucket, capGroup } from './sim.mjs';
 
@@ -97,8 +97,8 @@ function mockData() {
     const sym = 'T' + String.fromCharCode(65 + (i % 26)) + String.fromCharCode(65 + Math.floor(i / 26) % 26) + (i >= 676 ? i : '');
     list.push({ sym, name: `Test Company ${i}`, sector: sectors[i % sectors.length], idx: [i < 180 ? 'S&P 500' : 'S&P 400', ...(i % 5 === 0 ? ['Nasdaq 100'] : [])] });
   }
-  const days = []; const d = new Date('2025-08-01T12:00:00Z');
-  while (days.length < 300) { const w = d.getUTCDay(); if (w > 0 && w < 6) days.push(d.toISOString().slice(0, 10)); d.setUTCDate(d.getUTCDate() + 1); }
+  const days = []; const d = new Date("2025-05-01T12:00:00Z");
+  while (days.length < 360) { const w = d.getUTCDay(); if (w > 0 && w < 6) days.push(d.toISOString().slice(0, 10)); d.setUTCDate(d.getUTCDate() + 1); }
   const bars = {};
   for (const s of [...list.map(x => x.sym), 'SPY']) {
     let p = 20 + rnd() * 300, drift = (rnd() - 0.45) * 0.004, vol = 0.01 + rnd() * 0.02, base = 1e6 + rnd() * 2e7;
@@ -140,7 +140,7 @@ async function main() {
     if (list.length < 300) throw new Error(`Stock list too small (${list.length}); stopping so a bad list doesn't replace good results`);
     state.universe = { date: new Date().toISOString().slice(0, 10), list };
     try { assets = await alpacaAssets(); log(`Alpaca assets: ${assets.size}`); } catch (e) { problems.push('Short availability not checked: ' + e.message); }
-    const start = new Date(Date.now() - 420 * 864e5).toISOString().slice(0, 10);
+    const start = new Date(Date.now() - 520 * 864e5).toISOString().slice(0, 10);
     bars = await alpacaBars([...new Set([...list.map(x => x.sym), ...extraSyms, 'SPY'])], start);
   }
 
@@ -162,7 +162,7 @@ async function main() {
 
   // ---- evaluate every stock ----
   const ideas = [], watchAll = [], stats = { universe: list.length, noData: 0, stale: 0, illiquid: 0, scanned: 0, skippedEarnings: [], skippedShort: 0 };
-  const lastBars = {};
+  const lastBars = {}, fullBars = {};
   for (const x of list) {
     const b = bars[x.sym];
     if (!b || b.length < RULES.minBars) { stats.noData++; continue; }
@@ -188,7 +188,7 @@ async function main() {
     for (const i of res.ideas) if (!best || i.score > best.score) best = i;
     if (best) {
       if (earnDays != null && earnDays <= RULES.earningsSkipDays) stats.skippedEarnings.push(x.sym);
-      else { ideas.push({ ...info, ...best, m: mm }); lastBars[x.sym] = b.slice(-60); }
+      else { ideas.push({ ...info, ...best, m: mm }); lastBars[x.sym] = b.slice(-60); fullBars[x.sym] = b; }
     }
     if (!best || (earnDays != null && earnDays <= RULES.earningsSkipDays)) {
       for (const w of res.watch) watchAll.push({ ...info, ...w, m: pick(mm) });
@@ -320,6 +320,7 @@ async function main() {
   write('ideas.csv', ideasCsv(topIdeas, asOf));
   write('watchlist.csv', watchCsv(topWatch, asOf));
   write('prices.csv', pricesCsv(topIdeas, lastBars));
+  write('charts.json', JSON.stringify(chartData(topIdeas, fullBars, asOf)));
   write('prompt.md', prompt(latest, perf));
   write('autopilot.json', JSON.stringify({ app: 'candledesk-autopilot', asOf, start: ap.start, lastDate: ap.lastDate, rules: AP, summary: apSummary, equity: ap.equity, trades: ap.trades }));
   write('stats.json', JSON.stringify(perf));
@@ -367,6 +368,22 @@ function watchCsv(w, asOf) {
     ['Next earnings', r => r.earnings], ['Warnings', r => r.warnings.join('; ')],
   ], w);
 }
+// Still charts for the Ideas screen: the last ~6 months of daily candles with EMA 20, SMA 50 and SMA 200.
+// The averages are worked out on the whole daily history, so the SMA 200 is right from the first candle shown.
+const CHART_BARS = 126;
+function chartData(ideas, fullBars, asOf) {
+  const charts = {};
+  for (const i of ideas) {
+    const b = fullBars[i.sym]; if (!b) continue;
+    const c = b.map(x => x.c), e20 = ema(c, 20), s50 = sma(c, 50), s200 = sma(c, 200), k = Math.max(0, b.length - CHART_BARS);
+    const cut = (a, f = r2) => a.slice(k).map(v => v == null ? null : f(v));
+    const bs = b.slice(k);
+    charts[i.sym] = { d: bs.map(x => x.d), o: bs.map(x => r2(x.o)), h: bs.map(x => r2(x.h)), l: bs.map(x => r2(x.l)), c: bs.map(x => r2(x.c)), v: bs.map(x => Math.round(x.v)),
+      e20: cut(e20), s50: cut(s50), s200: cut(s200) };
+  }
+  return { app: 'candledesk-charts', v: 1, asOf, bars: CHART_BARS, charts };
+}
+
 function pricesCsv(ideas, lastBars) {
   const rows = [];
   for (const i of ideas) for (const b of lastBars[i.sym] || []) rows.push([i.sym, b.d, r2(b.o), r2(b.h), r2(b.l), r2(b.c), b.v]);

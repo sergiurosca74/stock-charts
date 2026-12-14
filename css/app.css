@@ -322,8 +322,9 @@ table.tr .ideaTag { display: block; white-space: nowrap; margin-top: 2px; }
 @media (max-width: 400px) { #bottom button { font-size: 10px; } #bottom svg { width: 19px; height: 19px; } }
 
 /* ---- autopilot and stats ---- */
-.idTabs { display: grid; grid-template-columns: repeat(4, 1fr); width: 100%; }
-.idTabs button { padding: 8px 4px; }
+.idTabs { display: grid; grid-template-columns: repeat(5, 1fr); width: 100%; }
+.idTabs button { padding: 8px 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 480px) { .idTabs button { font-size: 13px; } .idTabs small { display: block; margin: 0; } }
 .idTabs small { font-size: 11px; opacity: .8; margin-left: 2px; }
 .apChart { height: 220px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); overflow: hidden; }
 h3.idH { font-size: 15px; margin: 6px 0 0; }
@@ -360,3 +361,14 @@ table.tr th.sortable:hover { color: var(--ink); }
 table.tr th.sorted { color: var(--accent); }
 .trDay { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--muted); }
 .trDay input { padding: 5px 8px; border-radius: 8px; border: 1px solid var(--line); background: var(--panel); color: var(--ink); font: inherit; color-scheme: inherit; }
+
+/* Ideas: Charts tab */
+.chList { display: grid; grid-template-columns: 1fr; gap: 12px; }
+@media (min-width: 1100px) { .chList { grid-template-columns: 1fr 1fr; } }
+.chcard .ichart { height: 320px; margin: 8px -4px 4px; }
+.chcard .why { margin: 6px 0; padding-left: 18px; }
+.chcard .why li { margin: 2px 0; }
+.chLegend { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; color: var(--muted); margin: 4px 0 8px; }
+.chLegend span { display: inline-flex; align-items: center; gap: 6px; }
+.chLegend i { display: inline-block; width: 18px; border-radius: 2px; }
+.chLegend i.dash { height: 0; border-top: 2px dashed; background: none; }

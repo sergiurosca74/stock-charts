@@ -14,6 +14,7 @@ export function initIdeas(ctx) {
   let data = store.get('agent.latest', null);
   let loadedAt = store.get('agent.loadedAt', 0);
   let extra = { auto: null, stats: null, at: 0, gen: null, err: '' }, apChart = null, statBy = 'bySetup';
+  let charts = { gen: null, data: null, err: '', loading: false }, live = [], seen = null; // Charts tab
   let tab = 'ideas', side = 'all', setup = 'all', query = '', open = new Set(), loading = false, err = '';
 
   // where the scanner publishes: https://raw.githubusercontent.com/<owner>/<repo>/agent-data/
@@ -65,7 +66,7 @@ export function initIdeas(ctx) {
   }
 
   function filtered() {
-    const list = (tab === 'ideas' ? data.ideas : data.watch) || [];
+    const list = (tab === 'watch' ? data.watch : data.ideas) || [];
     const q = query.trim().toUpperCase();
     return list.filter(x => (side === 'all' || x.side === side) && (setup === 'all' || x.setup === setup)
       && (!q || x.sym.includes(q) || (x.name || '').toUpperCase().includes(q) || (x.sector || '').toUpperCase().includes(q)));
@@ -91,6 +92,7 @@ export function initIdeas(ctx) {
     ].filter(Boolean);
     const A = D.autopilot;
     if (apChart) { apChart.remove(); apChart = null; }
+    dropCharts();
     box.innerHTML = `
       <div class="idHead">
         <div class="idTitle"><b>Scan of ${fmtDate(D.asOf)} close</b>${D.mock ? ' <span class="pendTag">TEST DATA</span>' : ''}
@@ -99,21 +101,22 @@ export function initIdeas(ctx) {
       </div>
       ${D.problems?.length ? `<div class="idNote warn small">${D.problems.map(esc).join('<br>')}</div>` : ''}
       ${D.feed === 'iex' ? '<div class="idNote warn small">Volumes come from IEX only (a small part of the market), so volume rules are less reliable.</div>' : ''}
-      <div class="seg idTabs" id="idTab"><button data-t="ideas">Ideas <small>${D.ideas.length}</small></button><button data-t="watch">Waiting <small>${D.watch.length}</small></button><button data-t="auto">Autopilot${A ? ` <small class="${A.returnPct >= 0 ? 'up' : 'down'}">${A.returnPct >= 0 ? '+' : ''}${A.returnPct}%</small>` : ''}</button><button data-t="stats">Stats</button></div>
-      ${tab === 'ideas' || tab === 'watch' ? `
+      <div class="seg idTabs" id="idTab"><button data-t="ideas">Ideas <small>${D.ideas.length}</small></button><button data-t="charts">Charts</button><button data-t="watch">Waiting <small>${D.watch.length}</small></button><button data-t="auto">Autopilot${A ? ` <small class="${A.returnPct >= 0 ? 'up' : 'down'}">${A.returnPct >= 0 ? '+' : ''}${A.returnPct}%</small>` : ''}</button><button data-t="stats">Stats</button></div>
+      ${tab === 'ideas' || tab === 'watch' || tab === 'charts' ? `
       ${chg.length ? `<div class="idNote small">${chg.join(' · ')}</div>` : ''}
       <div class="idBar">
         <div class="seg" id="idSide"><button data-sd="all">All</button><button data-sd="long">Long</button><button data-sd="short">Short</button></div>
         <select id="idSetup" aria-label="Setup"><option value="all">All setups</option>${setups.map(([k, s]) => `<option value="${k}">${esc(s.name)}</option>`).join('')}</select>
         <input id="idQ" type="search" placeholder="Symbol, name or sector" value="${esc(query)}" autocomplete="off">
       </div>
-      <div id="idRows" class="icards">${list.length ? list.map(tab === 'ideas' ? ideaCard : watchCard).join('') : '<div class="empty">Nothing matches these filters.</div>'}</div>
+      ${tab === 'charts' ? chartsHtml(list) : `<div id="idRows" class="icards">${list.length ? list.map(tab === 'ideas' ? ideaCard : watchCard).join('') : '<div class="empty">Nothing matches these filters.</div>'}</div>`}
       <p class="small muted">Ideas come from simple rules on daily candles, not advice. Sizes risk 1% of your paper equity (${money(trading.equity())}), at most 25% of equity per position. Orders from ideas expire after 3 trading days.</p>`
       : tab === 'auto' ? autoHtml() : statsHtml()}`;
     box.querySelectorAll('#idTab button').forEach(b => b.classList.toggle('on', b.dataset.t === tab));
-    if (tab === 'ideas' || tab === 'watch') {
+    if (tab === 'ideas' || tab === 'watch' || tab === 'charts') {
       box.querySelectorAll('#idSide button').forEach(b => b.classList.toggle('on', b.dataset.sd === side));
       box.querySelector('#idSetup').value = setup;
+      if (tab === 'charts') { loadCharts(); watchCharts(box); }
     } else {
       loadExtra();
       if (tab === 'auto') drawEquity();
@@ -243,6 +246,90 @@ export function initIdeas(ctx) {
     </div>`;
   }
 
+  // ---- Charts tab: a still chart of every idea, the reasoning below it (charts.json from the scanner) ----
+  const MA = [['e20', 'EMA 20', '#3b82f6', 1.5], ['s50', 'SMA 50', '#f59e0b', 1.5], ['s200', 'SMA 200', '#a855f7', 3]];
+  async function loadCharts(force) {
+    if (charts.loading || (!force && charts.gen === data.generated && (charts.data || charts.err))) return;
+    charts.loading = true;
+    try {
+      const r = await fetch(base() + 'charts.json?t=' + Date.now(), { cache: 'no-store' });
+      if (r.status === 404) throw new Error('none');
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      const j = await r.json();
+      charts = { gen: data.generated, data: j.asOf === data.asOf ? j.charts : null, err: j.asOf === data.asOf ? '' : 'none' };
+    } catch (e) { charts = { gen: data.generated, data: null, err: e.message }; }
+    charts.loading = false;
+    if (tab === 'charts') render();
+  }
+  function chartsHtml(list) {
+    if (!charts.data) return charts.err === 'none' ? '<div class="empty">Charts come with the next scan: the scanner starts saving them tonight.</div>'
+      : charts.err ? `<div class="empty">Couldn't load the charts (${esc(charts.err)}). <button class="btn sm" data-a="refresh">Try again</button></div>` : '<div class="empty">Loading charts…</div>';
+    const legend = `<div class="chLegend small">${MA.map(([, n, c, w]) => `<span><i style="background:${c};height:${w + 1}px"></i>${n}</span>`).join('')}<span><i class="dash" style="border-color:var(--accent)"></i>Entry</span><span><i class="dash" style="border-color:var(--down)"></i>Stop</span><span><i class="dash" style="border-color:var(--up)"></i>Target</span></div>`;
+    return `${legend}<div class="chList">${list.length ? list.map(chartCard).join('') : '<div class="empty">Nothing matches these filters.</div>'}</div>
+      <p class="small muted">Daily candles of the last ~6 months. The averages are worked out on the full daily history.</p>`;
+  }
+  function chartCard(i) {
+    const m = i.m || {}, n = sizeFor(i), risk = Math.abs(i.entry - i.stop), rwd = Math.abs(i.target - i.entry);
+    return `<div class="icard chcard" data-k="${esc('i:' + i.sym)}">
+      <div class="l1"><button class="linkb isym" data-go="${esc(i.sym)}">${esc(i.sym)}</button>${sideTag(i.side)}<span class="setup">${esc(i.setupName)}</span><span class="score" title="Scanner score 0-100">${i.score}</span></div>
+      <div class="small muted ell">${esc(i.name)}${i.sector ? ' · ' + esc(i.sector) : ''} · close <b class="num">${px(m.close)}</b> <span class="${m.chgPct >= 0 ? 'up' : 'down'}">${m.chgPct >= 0 ? '+' : ''}${px(m.chgPct)}%</span></div>
+      ${charts.data[i.sym] ? `<div class="ichart" data-sym="${esc(i.sym)}"></div>` : '<div class="empty small">No chart data for this symbol.</div>'}
+      <div class="lv"><span>${orderTxt(i)} <b class="num">${px(i.entry)}</b></span><span>Stop <b class="num down">${px(i.stop)}</b></span><span>Target <b class="num up">${px(i.target)}</b></span><span>R/R <b class="num">${risk > 0 ? (rwd / risk).toFixed(1) : '—'}</b></span><span class="muted">${n} sh ≈ ${money(n * i.entry)}</span></div>
+      ${i.warnings?.length ? `<div class="warns">${i.warnings.map(w => `<span>${esc(w)}</span>`).join('')}</div>` : ''}
+      <ul class="small why">${(i.reasons || []).map(r => `<li>${esc(r)}</li>`).join('')}</ul>
+      <div class="kv small"><span>RSI <b class="num">${px(m.rsi)}</b></span><span>ATR <b class="num">${px(m.atrPct)}%</b></span><span>Volume <b class="num">${px(m.relVol)}×</b> avg</span><span>3 months <b class="num">${px(m.ret3m)}%</b> (vs SPY ${m.rs3m >= 0 ? '+' : ''}${px(m.rs3m)}%)</span><span>Earnings <b>${i.earnings ? fmtDate(i.earnings) : '—'}</b></span></div>
+      <div class="btnRow">
+        <button class="btn sm" data-a="chart">Open in chart</button>
+        <button class="btn sm ${i.side === 'long' ? 'buyB' : 'sellB'}" data-a="order">Place ${i.order} order at ${px(i.entry)}</button>
+        <button class="btn sm" data-a="now">${i.side === 'long' ? 'Buy' : 'Short'} now</button>
+      </div>
+    </div>`;
+  }
+  // draw a chart only when its card scrolls near the screen; free the ones far away
+  function watchCharts(box) {
+    if (!charts.data || !window.LightweightCharts) return;
+    seen = new IntersectionObserver(es => {
+      for (const e of es) {
+        const el = e.target, has = live.find(x => x.el === el);
+        if (e.isIntersecting && !has) { const c = drawIdeaChart(el); if (c) live.push({ el, c }); }
+        else if (!e.isIntersecting && has) { has.c.remove(); live = live.filter(x => x !== has); }
+      }
+    }, { rootMargin: '600px 0px' });
+    box.querySelectorAll('.ichart').forEach(el => seen.observe(el));
+  }
+  function dropCharts() {
+    if (seen) { seen.disconnect(); seen = null; }
+    for (const x of live) x.c.remove();
+    live = [];
+  }
+  function drawIdeaChart(el) {
+    const sym = el.dataset.sym, d = charts.data[sym], i = data.ideas.find(x => x.sym === sym);
+    if (!d || !i) return null;
+    const LC = window.LightweightCharts, css = getComputedStyle(document.documentElement), v = k => css.getPropertyValue(k).trim();
+    const c = LC.createChart(el, {
+      autoSize: true, handleScroll: false, handleScale: false,
+      layout: { background: { color: 'transparent' }, textColor: v('--muted') || '#888', attributionLogo: false, fontSize: 11 },
+      grid: { vertLines: { visible: false }, horzLines: { color: v('--line') || '#333' } },
+      rightPriceScale: { borderVisible: false, scaleMargins: { top: 0.08, bottom: 0.2 } },
+      timeScale: { borderVisible: false, rightOffset: 2, fixLeftEdge: true, fixRightEdge: true },
+      crosshair: { mode: LC.CrosshairMode.Magnet },
+    });
+    const t = d.d;
+    const vol = c.addSeries(LC.HistogramSeries, { priceScaleId: 'vol', priceFormat: { type: 'volume' }, lastValueVisible: false, priceLineVisible: false });
+    c.priceScale('vol').applyOptions({ scaleMargins: { top: 0.84, bottom: 0 } });
+    vol.setData(t.map((time, k) => ({ time, value: d.v[k], color: d.c[k] >= d.o[k] ? 'rgba(22,163,74,.35)' : 'rgba(220,38,38,.35)' })));
+    const cs = c.addSeries(LC.CandlestickSeries, { upColor: '#16a34a', downColor: '#dc2626', borderVisible: false, wickUpColor: '#16a34a', wickDownColor: '#dc2626', priceLineVisible: false, lastValueVisible: false });
+    cs.setData(t.map((time, k) => ({ time, open: d.o[k], high: d.h[k], low: d.l[k], close: d.c[k] })));
+    for (const [key, , color, w] of MA) {
+      const s = c.addSeries(LC.LineSeries, { color, lineWidth: w, priceLineVisible: false, lastValueVisible: false, crosshairMarkerVisible: false });
+      s.setData(t.map((time, k) => d[key][k] == null ? { time } : { time, value: d[key][k] }));
+    }
+    const line = (price, color, title) => cs.createPriceLine({ price, color, lineWidth: 1, lineStyle: LC.LineStyle.Dashed, axisLabelVisible: true, title });
+    line(i.entry, v('--accent') || '#4c8dff', i.order); line(i.stop, '#dc2626', 'stop'); line(i.target, '#16a34a', 'target');
+    c.timeScale().fitContent();
+    return c;
+  }
+
   function watchCard(w) {
     const m = w.m || {};
     return `<div class="icard watch" data-k="${esc('w:' + w.sym)}">
@@ -303,7 +390,7 @@ export function initIdeas(ctx) {
     if (b.dataset.go) return ctx.openChart(b.dataset.go);
     if (b.dataset.sd) { side = b.dataset.sd; return render(); }
     const a = b.dataset.a; if (!a) return;
-    if (a === 'refresh') { if (tab === 'auto' || tab === 'stats') loadExtra(true); return load(true); }
+    if (a === 'refresh') { if (tab === 'auto' || tab === 'stats') loadExtra(true); if (tab === 'charts') loadCharts(true); return load(true); }
     if (a === 'files') return files();
     if (a === 'setup') return setupGuide();
     const card = b.closest('[data-k]'); if (!card) return;
