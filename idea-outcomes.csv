@@ -1,0 +1,1037 @@
+Scan date,Symbol,Sector,Size group,Side,Setup,Score,Market at signal,Order type,Order price,Stop,Target,Status,Fill date,Fill price,Exit date,Exit price,Exit reason,Days held,Result (R),Last close
+2026-12-18,CSCO,Information Technology,Large cap,long,Breakout,86,mixed,stop,132.57,124.43,148.85,pending,,,,,,,,
+2026-12-18,CBT,Materials,Mid cap,short,Breakdown,82,mixed,stop,62.26,64.84,57.08,pending,,,,,,,,
+2026-12-18,LEN,Consumer Discretionary,Large cap,short,Breakdown,79,mixed,stop,63.05,67.4,54.36,pending,,,,,,,,
+2026-12-18,SNPS,Information Technology,Large cap,long,Breakout,79,mixed,stop,486.13,466.04,526.3,pending,,,,,,,,
+2026-12-18,TLN,Utilities,Mid cap,long,Breakout,79,mixed,stop,411.94,385.29,465.25,pending,,,,,,,,
+2026-12-18,AVGO,Information Technology,Large cap,long,Breakout,78,mixed,stop,395.95,377.04,433.76,pending,,,,,,,,
+2026-12-18,GIS,Consumer Staples,Large cap,short,Breakdown,78,mixed,stop,29.88,31.21,27.21,pending,,,,,,,,
+2026-12-18,ANET,Information Technology,Large cap,long,Breakout,77,mixed,stop,230.28,214.4,262.05,pending,,,,,,,,
+2026-12-18,CART,Consumer Staples,Mid cap,long,Uptrend pullback,76,mixed,limit,56.33,55.35,58.28,pending,,,,,,,,
+2026-12-18,CHDN,Consumer Discretionary,Mid cap,long,Uptrend pullback,76,mixed,limit,93.21,87.48,104.68,pending,,,,,,,,
+2026-12-18,DOCU,Information Technology,Mid cap,long,Uptrend pullback,76,mixed,limit,80.64,76.78,88.36,pending,,,,,,,,
+2026-12-18,FCN,Industrials,Mid cap,long,Uptrend pullback,76,mixed,limit,206.57,201.28,217.14,pending,,,,,,,,
+2026-12-18,MRSH,Financials,Large cap,long,Uptrend pullback,76,mixed,limit,207.49,202.02,218.43,pending,,,,,,,,
+2026-12-18,MSCI,Financials,Large cap,long,Uptrend pullback,76,mixed,limit,635.79,616.01,675.35,pending,,,,,,,,
+2026-12-18,PFGC,Consumer Staples,Mid cap,long,Uptrend pullback,76,mixed,limit,111.59,108.77,117.24,pending,,,,,,,,
+2026-12-18,SAIC,Industrials,Mid cap,long,Uptrend pullback,76,mixed,limit,152.44,141.67,173.97,pending,,,,,,,,
+2026-12-18,SIRI,Communication Services,Mid cap,long,Uptrend pullback,76,mixed,limit,31.64,30.38,34.16,pending,,,,,,,,
+2026-12-18,SPGI,Financials,Large cap,long,Uptrend pullback,76,mixed,limit,461.33,433.54,516.9,pending,,,,,,,,
+2026-12-18,TYL,Information Technology,Large cap,long,Uptrend pullback,76,mixed,limit,407.79,381.22,460.92,pending,,,,,,,,
+2026-12-18,UPS,Industrials,Large cap,long,Uptrend pullback,76,mixed,limit,109.9,105.67,118.36,pending,,,,,,,,
+2026-12-18,VLTO,Industrials,Large cap,long,Uptrend pullback,76,mixed,limit,115.45,112.19,121.97,pending,,,,,,,,
+2026-12-18,VZ,Communication Services,Large cap,long,Breakout,76,mixed,stop,50.16,48.28,53.94,pending,,,,,,,,
+2026-12-18,APP,Communication Services,Large cap,long,Breakout,75,mixed,stop,497.92,440.37,613.01,pending,,,,,,,,
+2026-12-18,BAX,Health Care,Large cap,long,Uptrend pullback,75,mixed,limit,25.75,24.92,27.4,pending,,,,,,,,
+2026-12-18,BRO,Financials,Large cap,long,Uptrend pullback,75,mixed,limit,72.68,69.61,78.82,pending,,,,,,,,
+2026-12-18,CCI,Real Estate,Large cap,long,Breakout,75,mixed,stop,90.9,87.71,97.28,pending,,,,,,,,
+2026-12-18,CCL,Consumer Discretionary,Large cap,long,Breakout,75,mixed,stop,31.83,29.68,36.11,pending,,,,,,,,
+2026-12-18,CASY,Consumer Staples,Large cap,long,Breakout,74,mixed,stop,786.9,749.7,861.3,pending,,,,,,,,
+2026-12-18,HUM,Health Care,Large cap,long,Uptrend pullback,74,mixed,limit,431.75,395.55,504.15,pending,,,,,,,,
+2026-12-18,TXRH,Consumer Discretionary,Mid cap,long,Uptrend pullback,74,mixed,limit,182.68,175.55,196.95,pending,,,,,,,,
+2026-12-18,GLW,Information Technology,Large cap,short,Downtrend rally,73,mixed,limit,111.62,118.31,98.25,pending,,,,,,,,
+2026-12-18,NKE,Consumer Discretionary,Large cap,short,Breakdown,73,mixed,stop,31.65,33.77,27.41,pending,,,,,,,,
+2026-12-18,P,Information Technology,Large cap,long,Breakout,73,mixed,stop,134.74,124.59,155.05,pending,,,,,,,,
+2026-12-18,PLTR,Information Technology,Large cap,long,Breakout,73,mixed,stop,206.77,191.89,236.53,pending,,,,,,,,
+2026-12-18,TPL,Energy,Large cap,short,Downtrend rally,73,mixed,limit,272.98,286.4,246.14,pending,,,,,,,,
+2026-12-18,TSN,Consumer Staples,Large cap,long,Uptrend pullback,73,mixed,limit,62.48,60.98,65.47,pending,,,,,,,,
+2026-12-18,VRSK,Industrials,Large cap,long,Uptrend pullback,73,mixed,limit,206.91,200.48,219.76,pending,,,,,,,,
+2026-12-18,WTRG,Utilities,Mid cap,long,Uptrend pullback,73,mixed,limit,46.52,45.53,48.5,pending,,,,,,,,
+2026-12-18,EAT,Consumer Discretionary,Mid cap,long,Uptrend pullback,72,mixed,limit,212.43,196.3,244.69,pending,,,,,,,,
+2026-12-18,ENS,Industrials,Mid cap,short,Downtrend rally,72,mixed,limit,135.14,140.45,124.51,pending,,,,,,,,
+2026-12-18,VICR,Industrials,Mid cap,short,Downtrend rally,72,mixed,limit,145.01,157.45,120.13,pending,,,,,,,,
+2026-12-18,AFG,Financials,Mid cap,long,Oversold bounce,71,mixed,limit,144.05,141.34,149.47,pending,,,,,,,,
+2026-12-18,GXO,Industrials,Mid cap,long,Uptrend pullback,71,mixed,limit,56,53.12,61.76,pending,,,,,,,,
+2026-12-18,IR,Industrials,Large cap,long,Uptrend pullback,71,mixed,limit,83.48,79.7,91.04,pending,,,,,,,,
+2026-12-18,NXST,Communication Services,Mid cap,long,Uptrend pullback,71,mixed,limit,204.68,191.67,230.69,pending,,,,,,,,
+2026-12-18,RTX,Industrials,Large cap,long,Uptrend pullback,71,mixed,limit,201.7,193.22,218.67,pending,,,,,,,,
+2026-12-18,VVV,Consumer Discretionary,Mid cap,long,Uptrend pullback,71,mixed,limit,36.78,35.53,39.28,pending,,,,,,,,
+2026-12-18,WING,Consumer Discretionary,Mid cap,long,Uptrend pullback,71,mixed,limit,157.33,146.43,179.12,pending,,,,,,,,
+2026-12-18,ADP,Industrials,Large cap,long,Uptrend pullback,70,mixed,limit,311.02,293.71,345.65,pending,,,,,,,,
+2026-12-18,AJG,Financials,Large cap,long,Uptrend pullback,70,mixed,limit,280.49,266.64,308.18,pending,,,,,,,,
+2026-12-18,AMGN,Health Care,Large cap,long,Uptrend pullback,70,mixed,limit,475.54,456.52,513.58,pending,,,,,,,,
+2026-12-18,APG,Industrials,Mid cap,long,Uptrend pullback,70,mixed,limit,45.46,42.7,50.98,pending,,,,,,,,
+2026-12-18,ARES,Financials,Large cap,long,Uptrend pullback,70,mixed,limit,128.29,118.17,148.53,pending,,,,,,,,
+2026-12-18,BDX,Health Care,Large cap,long,Uptrend pullback,70,mixed,limit,207.93,199.28,225.23,pending,,,,,,,,
+2026-12-18,BRK.B,Financials,Large cap,long,Uptrend pullback,70,mixed,limit,576.17,553.55,621.41,pending,,,,,,,,
+2026-12-18,BTSG,Health Care,Mid cap,long,Uptrend pullback,70,mixed,limit,69.54,64.04,80.53,pending,,,,,,,,
+2026-12-18,CAH,Health Care,Large cap,long,Uptrend pullback,70,mixed,limit,268.2,258.81,286.98,pending,,,,,,,,
+2026-12-18,CBOE,Financials,Large cap,long,Uptrend pullback,70,mixed,limit,370.69,357.35,397.36,pending,,,,,,,,
+2026-12-18,CHD,Consumer Staples,Large cap,long,Uptrend pullback,70,mixed,limit,110.41,106.98,117.26,pending,,,,,,,,
+2026-12-18,CME,Financials,Large cap,long,Uptrend pullback,70,mixed,limit,312.28,302.86,331.13,pending,,,,,,,,
+2026-12-18,CRL,Health Care,Large cap,long,Uptrend pullback,70,mixed,limit,345.66,319.38,398.23,pending,,,,,,,,
+2026-12-18,CSL,Industrials,Mid cap,long,Uptrend pullback,70,mixed,limit,400.72,384.76,432.65,pending,,,,,,,,
+2026-12-18,DD,Industrials,Large cap,long,Uptrend pullback,70,mixed,limit,154.17,146.3,169.91,pending,,,,,,,,
+2026-12-18,EXEL,Health Care,Mid cap,long,Uptrend pullback,70,mixed,limit,68.42,65.19,74.88,pending,,,,,,,,
+2026-12-18,EXLS,Industrials,Mid cap,long,Uptrend pullback,70,mixed,limit,44.59,41.62,50.54,pending,,,,,,,,
+2026-12-18,EXR,Real Estate,Large cap,long,Uptrend pullback,70,mixed,limit,155.89,149.56,168.54,pending,,,,,,,,
+2026-12-18,FTV,Industrials,Large cap,long,Uptrend pullback,70,mixed,limit,64.46,61.13,71.11,pending,,,,,,,,
+2026-12-18,G,Industrials,Mid cap,long,Uptrend pullback,70,mixed,limit,42.88,40.39,47.86,pending,,,,,,,,
+2026-12-18,ICE,Financials,Large cap,long,Uptrend pullback,70,mixed,limit,176.31,171.76,185.4,pending,,,,,,,,
+2026-12-18,IDXX,Health Care,Large cap,long,Uptrend pullback,70,mixed,limit,710.73,679.37,773.46,pending,,,,,,,,
+2026-12-18,KR,Consumer Staples,Large cap,long,Uptrend pullback,70,mixed,limit,68.76,64.82,76.65,pending,,,,,,,,
+2026-12-18,LMT,Industrials,Large cap,long,Uptrend pullback,70,mixed,limit,601.16,566.41,670.66,pending,,,,,,,,
+2026-12-18,MA,Financials,Large cap,long,Uptrend pullback,70,mixed,limit,654.8,627.97,708.46,pending,,,,,,,,
+2026-12-18,MCK,Health Care,Large cap,long,Uptrend pullback,70,mixed,limit,1058.97,1007.17,1162.56,pending,,,,,,,,
+2026-12-18,MIDD,Industrials,Mid cap,long,Uptrend pullback,70,mixed,limit,131.12,121.79,149.78,pending,,,,,,,,
+2026-12-18,NTAP,Information Technology,Large cap,long,Breakout,70,mixed,stop,199.28,188.06,221.74,pending,,,,,,,,
+2026-12-18,PCTY,Industrials,Mid cap,long,Uptrend pullback,70,mixed,limit,175.16,165.2,195.08,pending,,,,,,,,
+2026-12-18,PVH,Consumer Discretionary,Mid cap,long,Uptrend pullback,70,mixed,limit,93.35,86.36,107.32,pending,,,,,,,,
+2026-12-18,RCL,Consumer Discretionary,Large cap,long,Uptrend pullback,70,mixed,limit,325.23,299.05,377.6,pending,,,,,,,,
+2026-12-18,RL,Consumer Discretionary,Large cap,long,Uptrend pullback,70,mixed,limit,391.35,368.34,437.36,pending,,,,,,,,
+2026-12-18,SIGI,Financials,Mid cap,long,Uptrend pullback,70,mixed,limit,100.34,97.12,106.79,pending,,,,,,,,
+2026-12-18,TNL,Consumer Discretionary,Mid cap,long,Uptrend pullback,70,mixed,limit,79.36,76.1,85.88,pending,,,,,,,,
+2026-12-18,USFD,Consumer Staples,Mid cap,long,Uptrend pullback,70,mixed,limit,110.25,105.37,120.02,pending,,,,,,,,
+2026-12-18,V,Financials,Large cap,long,Uptrend pullback,70,mixed,limit,428.21,410.48,463.68,pending,,,,,,,,
+2026-12-18,VNT,Information Technology,Mid cap,long,Uptrend pullback,70,mixed,limit,43.38,40.71,48.73,pending,,,,,,,,
+2026-12-18,VTRS,Health Care,Large cap,long,Uptrend pullback,70,mixed,limit,19.74,18.43,22.35,pending,,,,,,,,
+2026-12-18,WPC,Real Estate,Mid cap,short,Breakdown,70,mixed,stop,63.64,64.73,61.44,pending,,,,,,,,
+2026-12-18,CMI,Industrials,Large cap,short,Downtrend rally,69,mixed,limit,433.24,447.14,405.44,pending,,,,,,,,
+2026-12-18,DOC,Real Estate,Large cap,long,Uptrend pullback,69,mixed,limit,20.27,19.31,22.19,pending,,,,,,,,
+2026-12-18,ECL,Materials,Large cap,long,Uptrend pullback,69,mixed,limit,302.02,285.9,334.26,pending,,,,,,,,
+2026-12-18,FOX,Communication Services,Large cap,long,Uptrend pullback,69,mixed,limit,61.15,59.4,64.64,pending,,,,,,,,
+2026-12-18,GWW,Industrials,Large cap,long,Uptrend pullback,69,mixed,limit,1427.24,1367.01,1547.71,pending,,,,,,,,
+2026-12-18,IPGP,Information Technology,Mid cap,short,Downtrend rally,69,mixed,limit,69,72.36,62.28,pending,,,,,,,,
+2026-12-18,MMM,Industrials,Large cap,long,Uptrend pullback,69,mixed,limit,185.43,174.57,207.15,pending,,,,,,,,
+2026-12-18,MO,Consumer Staples,Large cap,long,Uptrend pullback,69,mixed,limit,76.39,72.25,84.66,pending,,,,,,,,
+2026-12-18,SBAC,Real Estate,Large cap,long,Breakout,69,mixed,stop,189.99,183.14,203.7,pending,,,,,,,,
+2026-12-18,THG,Financials,Mid cap,long,Oversold bounce,69,mixed,limit,224.45,218.95,235.45,pending,,,,,,,,
+2026-12-18,WTW,Financials,Large cap,long,Uptrend pullback,69,mixed,limit,345.12,322.79,389.79,pending,,,,,,,,
+2026-12-18,ABNB,Consumer Discretionary,Large cap,long,Uptrend pullback,68,mixed,limit,184.37,176.5,200.11,pending,,,,,,,,
+2026-12-18,CEG,Utilities,Large cap,long,Breakout,68,mixed,stop,275.97,263.99,299.94,pending,,,,,,,,
+2026-12-17,APG,Industrials,Mid cap,long,Uptrend pullback,80,mixed,limit,44.97,42.59,49.72,open,2026-12-18,44.97,,,,0,,45.46
+2026-12-17,EXEL,Health Care,Mid cap,long,Uptrend pullback,80,mixed,limit,68,65.18,73.63,open,2026-12-18,68,,,,0,,68.42
+2026-12-17,KR,Consumer Staples,Large cap,long,Uptrend pullback,79,mixed,limit,67.38,64.81,72.52,pending,,,,,,,,68.76
+2026-12-17,AXTA,Materials,Mid cap,long,Uptrend pullback,77,mixed,limit,36.87,35.85,38.91,open,2026-12-18,36.87,,,,0,,36.74
+2026-12-17,CBOE,Financials,Large cap,long,Uptrend pullback,77,mixed,limit,364.22,353.46,385.75,pending,,,,,,,,370.69
+2026-12-17,DIS,Communication Services,Large cap,long,Uptrend pullback,77,mixed,limit,126.37,122.9,133.31,open,2026-12-18,126.37,,,,0,,129.12
+2026-12-17,WTRG,Utilities,Mid cap,long,Uptrend pullback,77,mixed,limit,46.48,45.53,48.38,open,2026-12-18,46.48,,,,0,,46.52
+2026-12-17,H,Consumer Discretionary,Mid cap,long,Uptrend pullback,76,mixed,limit,184.97,178.9,197.11,open,2026-12-18,184.74,,,,0,,184.67
+2026-12-17,HAE,Health Care,Mid cap,long,Breakout,76,mixed,stop,134.66,129.9,144.18,open,2026-12-18,134.66,,,,0,,133.04
+2026-12-17,KD,Information Technology,Mid cap,long,Uptrend pullback,76,mixed,limit,16.61,14.91,20.01,open,2026-12-18,16.61,,,,0,,17.39
+2026-12-17,MIDD,Industrials,Mid cap,long,Uptrend pullback,76,mixed,limit,130.55,121.75,148.15,open,2026-12-18,130.55,,,,0,,131.12
+2026-12-17,NDAQ,Financials,Large cap,long,Uptrend pullback,76,mixed,limit,110.45,107.29,116.78,pending,,,,,,,,112.26
+2026-12-17,ABNB,Consumer Discretionary,Large cap,long,Uptrend pullback,75,mixed,limit,182.45,176.49,194.38,open,2026-12-18,181.88,,,,0,,184.37
+2026-12-17,AFG,Financials,Mid cap,long,Oversold bounce,75,mixed,limit,143.93,141.15,149.5,open,2026-12-18,143.93,,,,0,,144.05
+2026-12-17,CUZ,Real Estate,Mid cap,long,Uptrend pullback,75,mixed,limit,29.29,28.43,31.01,open,2026-12-18,29.17,,,,0,,28.98
+2026-12-17,NBIX,Health Care,Mid cap,long,Uptrend pullback,75,mixed,limit,162,156.03,173.94,open,2026-12-18,161.91,,,,0,,161.34
+2026-12-17,NXST,Communication Services,Mid cap,long,Uptrend pullback,75,mixed,limit,199.9,191.27,217.16,pending,,,,,,,,204.68
+2026-12-17,OGS,Utilities,Mid cap,long,Uptrend pullback,75,mixed,limit,82.86,80.65,87.29,open,2026-12-18,82.54,,,,0,,82.52
+2026-12-17,SPGI,Financials,Large cap,long,Uptrend pullback,75,mixed,limit,453.98,429.87,502.2,open,2026-12-18,453.96,,,,0,,461.33
+2026-12-17,WING,Consumer Discretionary,Mid cap,long,Uptrend pullback,75,mixed,limit,150.9,142.13,168.45,open,2026-12-18,150.9,,,,0,,157.33
+2026-12-17,BTSG,Health Care,Mid cap,long,Uptrend pullback,74,mixed,limit,67.84,64.02,75.47,pending,,,,,,,,69.54
+2026-12-17,CRL,Health Care,Large cap,long,Uptrend pullback,74,mixed,limit,341.09,314.19,394.89,open,2026-12-18,338.52,,,,0,,345.66
+2026-12-17,DD,Industrials,Large cap,long,Uptrend pullback,74,mixed,limit,152.11,146.29,163.75,open,2026-12-18,152.11,,,,0,,154.17
+2026-12-17,DLTR,Consumer Staples,Large cap,long,Uptrend pullback,74,mixed,limit,147.5,139.13,164.24,pending,,,,,,,,151.14
+2026-12-17,FCFS,Financials,Mid cap,short,Downtrend rally,74,mixed,limit,173.3,182.21,155.49,open,2026-12-18,173.3,,,,0,,176.98
+2026-12-17,HCA,Health Care,Large cap,long,Uptrend pullback,74,mixed,limit,483.7,456.65,537.79,open,2026-12-18,483.7,,,,0,,490.26
+2026-12-17,IDXX,Health Care,Large cap,long,Uptrend pullback,74,mixed,limit,706.9,679.37,761.96,open,2026-12-18,706.9,,,,0,,710.73
+2026-12-17,NXPI,Information Technology,Large cap,long,Uptrend pullback,74,mixed,limit,272.76,238.58,341.13,open,2026-12-18,270.2,,,,0,,273.59
+2026-12-17,TSCO,Consumer Discretionary,Large cap,long,Uptrend pullback,74,mixed,limit,35.7,33.29,40.52,open,2026-12-18,35.7,,,,0,,35.46
+2026-12-17,V,Financials,Large cap,long,Uptrend pullback,74,mixed,limit,423.64,410.47,449.98,pending,,,,,,,,428.21
+2026-12-17,CHYM,Financials,Mid cap,long,Uptrend pullback,73,mixed,limit,34.21,32.37,37.88,open,2026-12-18,34.21,,,,0,,33.98
+2026-12-17,CR,Industrials,Mid cap,long,Uptrend pullback,73,mixed,limit,222.64,212.42,243.09,open,2026-12-18,221.95,,,,0,,224.84
+2026-12-17,FFIN,Financials,Mid cap,short,Breakdown,73,mixed,stop,24.99,25.81,23.35,pending,,,,,,,,25.23
+2026-12-17,PFGC,Consumer Staples,Mid cap,long,Uptrend pullback,73,mixed,limit,111.01,108.47,116.09,open,2026-12-18,111.01,,,,0,,111.59
+2026-12-17,COKE,Consumer Staples,Mid cap,long,Uptrend pullback,72,mixed,limit,213.44,201.41,237.5,pending,,,,,,,,223.96
+2026-12-17,CSCO,Information Technology,Large cap,long,Breakout,72,mixed,stop,126.38,119.03,141.09,open,2026-12-18,126.38,,,,0,,130.97
+2026-12-17,DOC,Real Estate,Large cap,long,Uptrend pullback,72,mixed,limit,19.82,19.31,20.83,open,2026-12-18,19.76,,,,0,,20.27
+2026-12-17,EAT,Consumer Discretionary,Mid cap,long,Uptrend pullback,72,mixed,limit,206.44,196.32,226.69,open,2026-12-18,206.44,,,,0,,212.43
+2026-12-17,HR,Real Estate,Mid cap,long,Uptrend pullback,72,mixed,limit,20.22,19.71,21.24,open,2026-12-18,20.22,,,,0,,20.14
+2026-12-17,HUM,Health Care,Large cap,long,Uptrend pullback,72,mixed,limit,429.11,395.38,496.58,open,2026-12-18,429.11,,,,0,,431.75
+2026-12-17,ITT,Industrials,Mid cap,long,Uptrend pullback,72,mixed,limit,224.51,215.58,242.36,open,2026-12-18,224.51,,,,0,,228.48
+2026-12-17,OHI,Real Estate,Mid cap,long,Uptrend pullback,72,mixed,limit,48,46.98,50.04,open,2026-12-18,48,,,,0,,47.75
+2026-12-17,OLLI,Consumer Discretionary,Mid cap,long,Uptrend pullback,72,mixed,limit,95.65,91.4,104.15,open,2026-12-18,95.315,,,,0,,98.55
+2026-12-17,AMG,Financials,Mid cap,long,Uptrend pullback,71,mixed,limit,385.46,355.78,444.82,open,2026-12-18,378,,,,0,,384.82
+2026-12-17,AWK,Utilities,Large cap,long,Uptrend pullback,71,mixed,limit,153.58,149.87,161.01,open,2026-12-18,153.54,,,,0,,153.86
+2026-12-17,BMRN,Health Care,Mid cap,long,Uptrend pullback,71,mixed,limit,65.34,63.18,69.67,open,2026-12-18,65.34,,,,0,,65.35
+2026-12-17,GXO,Industrials,Mid cap,long,Uptrend pullback,71,mixed,limit,55.19,53.12,59.33,open,2026-12-18,55.19,,,,0,,56
+2026-12-17,IR,Industrials,Large cap,long,Uptrend pullback,71,mixed,limit,82.73,79.69,88.81,open,2026-12-18,82.61,,,,0,,83.48
+2026-12-17,VTR,Real Estate,Large cap,long,Uptrend pullback,71,mixed,limit,89.64,85.12,98.67,open,2026-12-18,89.64,,,,0,,89.71
+2026-12-17,ADP,Industrials,Large cap,long,Uptrend pullback,70,mixed,limit,306.51,292.81,333.9,pending,,,,,,,,311.02
+2026-12-17,AMGN,Health Care,Large cap,long,Uptrend pullback,70,mixed,limit,471.95,456.54,502.77,open,2026-12-18,471.95,,,,0,,475.54
+2026-12-17,CTAS,Industrials,Large cap,long,Uptrend pullback,70,mixed,limit,225.39,212.57,251.02,open,2026-12-18,225.39,,,,0,,224.49
+2026-12-17,EXR,Real Estate,Large cap,long,Uptrend pullback,70,mixed,limit,155.23,149.55,166.59,open,2026-12-18,155.23,,,,0,,155.89
+2026-12-17,KRYS,Health Care,Mid cap,long,Uptrend pullback,70,mixed,limit,357.51,333.68,405.18,open,2026-12-18,356.95,,,,0,,346.5
+2026-12-17,VTRS,Health Care,Large cap,long,Uptrend pullback,70,mixed,limit,19.6,18.43,21.94,open,2026-12-18,19.6,,,,0,,19.74
+2026-12-17,ARMK,Consumer Discretionary,Mid cap,long,Uptrend pullback,69,mixed,limit,58.94,56.81,63.2,pending,,,,,,,,59.47
+2026-12-17,BXP,Real Estate,Large cap,long,Uptrend pullback,69,mixed,limit,62.83,59.85,68.79,open,2026-12-18,62.51,,,,0,,62.75
+2026-12-17,CACI,Industrials,Mid cap,long,Uptrend pullback,69,mixed,limit,696.85,671.07,748.41,pending,,,,,,,,720.67
+2026-12-17,EXPD,Industrials,Large cap,long,Uptrend pullback,69,mixed,limit,199.37,191.85,214.4,open,2026-12-18,199.37,,,,0,,199.45
+2026-12-17,GEN,Information Technology,Large cap,long,Uptrend pullback,69,mixed,limit,30.85,29.76,33.03,pending,,,,,,,,32
+2026-12-17,KNSL,Financials,Mid cap,long,Uptrend pullback,69,mixed,limit,403.56,379.93,450.82,pending,,,,,,,,406.17
+2026-12-17,BCO,Industrials,Mid cap,long,Uptrend pullback,68,mixed,limit,123.63,119.6,131.68,open,2026-12-18,123.15,,,,0,,128.66
+2026-12-17,BRK.B,Financials,Large cap,long,Uptrend pullback,68,mixed,limit,566.62,547.39,605.09,pending,,,,,,,,576.17
+2026-12-17,PAG,Consumer Discretionary,Mid cap,long,Uptrend pullback,68,mixed,limit,212.37,211.54,214.04,open,2026-12-18,212.37,,,,0,,212
+2026-12-17,PK,Real Estate,Mid cap,long,Uptrend pullback,68,mixed,limit,16.34,15.55,17.91,open,2026-12-18,16.23,,,,0,,16.11
+2026-12-17,QLYS,Information Technology,Mid cap,long,Uptrend pullback,68,mixed,limit,225.8,211.07,255.26,pending,,,,,,,,240.47
+2026-12-17,THG,Financials,Mid cap,long,Oversold bounce,68,mixed,limit,224.09,218.98,234.31,open,2026-12-18,224.09,,,,0,,224.45
+2026-12-17,TRGP,Energy,Large cap,long,Uptrend pullback,68,mixed,limit,298.92,285.78,325.21,pending,,,,,,,,305.66
+2026-12-17,WTW,Financials,Large cap,long,Uptrend pullback,68,mixed,limit,342.2,322.73,381.14,pending,,,,,,,,345.12
+2026-12-17,MO,Consumer Staples,Large cap,long,Uptrend pullback,67,mixed,limit,75.76,72.24,82.8,open,2026-12-18,75.76,,,,0,,76.39
+2026-12-17,JBL,Information Technology,Large cap,long,Breakout,66,mixed,stop,312.18,284.17,368.22,open,2026-12-18,312.18,,,,0,,312.96
+2026-12-17,MSA,Industrials,Mid cap,long,Uptrend pullback,66,mixed,limit,181.83,176.79,191.92,pending,,,,,,,,182.02
+2026-12-17,RGLD,Materials,Mid cap,long,Uptrend pullback,66,mixed,limit,254.63,242.85,278.19,open,2026-12-18,251.04,,,,0,,256.37
+2026-12-17,MRNA,Health Care,Large cap,long,Uptrend pullback,65,mixed,limit,242.05,203.55,319.06,open,2026-12-18,241.88,,,,0,,240.76
+2026-12-17,AMZN,Consumer Discretionary,Large cap,long,Uptrend pullback,64,mixed,limit,259.43,243.45,291.4,open,2026-12-18,259.43,,,,0,,264.38
+2026-12-17,LDOS,Industrials,Large cap,long,Uptrend pullback,64,mixed,limit,134.74,129.76,144.69,pending,,,,,,,,139.03
+2026-12-17,FLS,Industrials,Mid cap,long,Uptrend pullback,63,mixed,limit,81.52,75.65,93.27,open,2026-12-18,81.52,,,,0,,83.01
+2026-12-17,GL,Financials,Large cap,short,Breakdown,63,mixed,stop,138.18,143.12,128.3,open,2026-12-18,138.18,,,,0,,138.4
+2026-12-17,TDY,Information Technology,Large cap,long,Uptrend pullback,62,mixed,limit,658.51,631.04,713.44,open,2026-12-18,654.83,,,,0,,665.99
+2026-12-17,VIAV,Information Technology,Mid cap,long,Breakout,58,mixed,stop,37.19,33.86,43.85,open,2026-12-18,37.19,,,,0,,36.18
+2026-12-16,APG,Industrials,Mid cap,long,Uptrend pullback,80,mixed,limit,44.47,42.58,48.24,pending,,,,,,,,45.46
+2026-12-16,DUOL,Consumer Discretionary,Mid cap,long,Uptrend pullback,80,mixed,limit,164.4,152.2,188.8,pending,,,,,,,,176.68
+2026-12-16,NXPI,Information Technology,Large cap,long,Uptrend pullback,80,mixed,limit,252.66,237.02,283.94,pending,,,,,,,,273.59
+2026-12-16,TLN,Utilities,Mid cap,long,Uptrend pullback,80,mixed,limit,375.3,356.34,413.22,pending,,,,,,,,409.15
+2026-12-16,HAE,Health Care,Mid cap,long,Breakout,79,mixed,stop,132.1,126.06,144.17,open,2026-12-17,133.23,,,,1,,133.04
+2026-12-16,LYB,Materials,Large cap,short,Breakdown,79,mixed,stop,44.29,47.06,38.74,pending,,,,,,,,46.99
+2026-12-16,DOCU,Information Technology,Mid cap,long,Uptrend pullback,77,mixed,limit,80.9,76.74,89.21,open,2026-12-17,80,,,,1,,80.64
+2026-12-16,MSI,Information Technology,Large cap,long,Uptrend pullback,77,mixed,limit,542.24,530.05,566.62,open,2026-12-17,542,,,,1,,558.38
+2026-12-16,VVV,Consumer Discretionary,Mid cap,long,Uptrend pullback,77,mixed,limit,36.71,35.4,39.34,open,2026-12-17,36.19,,,,1,,36.78
+2026-12-16,WLK,Materials,Mid cap,short,Breakdown,77,mixed,stop,55.47,57.73,50.93,open,2026-12-17,55.47,,,,1,,56.88
+2026-12-16,ABNB,Consumer Discretionary,Large cap,long,Uptrend pullback,76,mixed,limit,182.21,176.07,194.5,open,2026-12-17,180.675,,,,1,,184.37
+2026-12-16,CART,Consumer Staples,Mid cap,long,Uptrend pullback,76,mixed,limit,56.81,55.34,59.75,open,2026-12-17,56.81,,,,1,,56.33
+2026-12-16,CHYM,Financials,Mid cap,long,Uptrend pullback,76,mixed,limit,33.84,32.36,36.79,open,2026-12-17,33.84,,,,1,,33.98
+2026-12-16,EXEL,Health Care,Mid cap,long,Uptrend pullback,76,mixed,limit,67.67,65.17,72.67,open,2026-12-17,67.67,,,,1,,68.42
+2026-12-16,KD,Information Technology,Mid cap,long,Uptrend pullback,76,mixed,limit,16.01,14.91,18.21,open,2026-12-17,16.01,,,,1,,17.39
+2026-12-16,KR,Consumer Staples,Large cap,long,Uptrend pullback,76,mixed,limit,67.35,64.8,72.46,open,2026-12-17,66.7,,,,1,,68.76
+2026-12-16,HCA,Health Care,Large cap,long,Uptrend pullback,75,mixed,limit,478.97,456.61,523.7,open,2026-12-17,475.64,,,,1,,490.26
+2026-12-16,BTSG,Health Care,Mid cap,long,Uptrend pullback,74,mixed,limit,67.78,64,75.33,open,2026-12-17,67.78,,,,1,,69.54
+2026-12-16,CR,Industrials,Mid cap,long,Uptrend pullback,74,mixed,limit,218.65,211.49,232.96,open,2026-12-17,218.65,,,,1,,224.84
+2026-12-16,CRL,Health Care,Large cap,long,Uptrend pullback,74,mixed,limit,338.76,314.16,387.96,open,2026-12-17,338.76,,,,1,,345.66
+2026-12-16,DLTR,Consumer Staples,Large cap,long,Uptrend pullback,74,mixed,limit,146.71,139.13,161.88,open,2026-12-17,146.02,,,,1,,151.14
+2026-12-16,IDXX,Health Care,Large cap,long,Uptrend pullback,74,mixed,limit,699.07,679.37,738.48,open,2026-12-17,697.075,,,,1,,710.73
+2026-12-16,KBH,Consumer Discretionary,Mid cap,short,Breakdown,74,mixed,stop,39.75,41.93,35.38,open,2026-12-17,39.33,,,,1,,39.52
+2026-12-16,KTOS,Industrials,Mid cap,short,Downtrend rally,74,mixed,limit,31.53,34.6,25.39,open,2026-12-17,31.77,,,,1,,33.49
+2026-12-16,WAT,Health Care,Large cap,long,Uptrend pullback,74,mixed,limit,480.32,451.16,538.63,open,2026-12-17,480.32,,,,1,,483.29
+2026-12-16,AXTA,Materials,Mid cap,long,Uptrend pullback,73,mixed,limit,36.82,35.76,38.94,open,2026-12-17,36.6,,,,1,,36.74
+2026-12-16,BR,Industrials,Large cap,long,Uptrend pullback,73,mixed,limit,191.15,184.68,204.08,open,2026-12-17,189.86,,,,1,,191.51
+2026-12-16,CSL,Industrials,Mid cap,long,Uptrend pullback,73,mixed,limit,398.12,384.68,425,open,2026-12-17,395.43,,,,1,,400.72
+2026-12-16,NDAQ,Financials,Large cap,long,Uptrend pullback,73,mixed,limit,109.27,106.65,114.52,pending,,,,,,,,112.26
+2026-12-16,THC,Health Care,Mid cap,long,Uptrend pullback,73,mixed,limit,287.87,273.62,316.38,open,2026-12-17,286.79,,,,1,,297.24
+2026-12-16,TNL,Consumer Discretionary,Mid cap,long,Uptrend pullback,73,mixed,limit,79.08,76.08,85.08,open,2026-12-17,78.78,,,,1,,79.36
+2026-12-16,VRSN,Information Technology,Large cap,long,Uptrend pullback,73,mixed,limit,327.73,317.83,347.52,open,2026-12-17,326.48,,,,1,,330.67
+2026-12-16,ACI,Consumer Staples,Mid cap,short,Breakdown,72,mixed,stop,10.08,10.79,8.67,open,2026-12-17,10.01,,,,1,,10.64
+2026-12-16,COKE,Consumer Staples,Mid cap,long,Uptrend pullback,72,mixed,limit,211.89,201.34,232.98,open,2026-12-17,210,,,,1,,223.96
+2026-12-16,HRB,Consumer Discretionary,Mid cap,long,Uptrend pullback,72,mixed,limit,48.46,45.49,54.39,open,2026-12-17,47.99,,,,1,,47.57
+2026-12-16,ITT,Industrials,Mid cap,long,Uptrend pullback,72,mixed,limit,219.98,213.32,233.3,open,2026-12-17,219.98,,,,1,,228.48
+2026-12-16,ACGL,Financials,Large cap,long,Oversold bounce,71,mixed,limit,99.07,96.91,103.4,open,2026-12-17,98.62,,,,1,,100.19
+2026-12-16,AMT,Real Estate,Large cap,long,Breakout,71,mixed,stop,197.06,188.9,213.38,open,2026-12-18,197.14,,,,0,,198.26
+2026-12-16,DG,Consumer Staples,Large cap,long,Uptrend pullback,71,mixed,limit,137.27,132.73,146.35,open,2026-12-17,137.26,,,,1,,141.21
+2026-12-16,A,Health Care,Large cap,long,Uptrend pullback,70,mixed,limit,183.41,172.3,205.63,open,2026-12-17,183.41,,,,1,,184.58
+2026-12-16,CDW,Information Technology,Large cap,long,Uptrend pullback,70,mixed,limit,173.81,163.11,195.21,pending,,,,,,,,186.1
+2026-12-16,CPAY,Financials,Large cap,long,Uptrend pullback,70,mixed,limit,450.02,424.86,500.34,open,2026-12-17,449.97,,,,1,,471.49
+2026-12-16,CVLT,Information Technology,Mid cap,long,Uptrend pullback,70,mixed,limit,173.18,158.56,202.41,open,2026-12-17,173.18,,,,1,,179.37
+2026-12-16,EXE,Energy,Large cap,short,Breakdown,70,mixed,stop,79.54,81.86,74.89,pending,,,,,,,,83
+2026-12-16,EXR,Real Estate,Large cap,long,Uptrend pullback,70,mixed,limit,155.11,149.58,166.17,open,2026-12-17,153.51,,,,1,,155.89
+2026-12-16,HAS,Consumer Discretionary,Large cap,long,Uptrend pullback,70,mixed,limit,117.9,113.32,127.05,closed,2026-12-17,117.54,2026-12-18,112.22,stop (gap),1,-1.26,112.37
+2026-12-16,HUM,Health Care,Large cap,long,Uptrend pullback,70,mixed,limit,425.89,395.33,487,open,2026-12-17,421.03,,,,1,,431.75
+2026-12-16,LVS,Consumer Discretionary,Large cap,short,Breakdown,70,mixed,stop,34.07,36.63,28.94,open,2026-12-17,34.05,,,,1,,35.28
+2026-12-16,UFPI,Industrials,Mid cap,short,Breakdown,70,mixed,stop,70.55,73.34,64.96,open,2026-12-17,70.18,,,,1,,71.07
+2026-12-16,DBX,Information Technology,Mid cap,long,Uptrend pullback,69,mixed,limit,36.2,34.95,38.71,closed,2026-12-17,36.09,2026-12-18,34.95,stop,1,-1,35.41
+2026-12-16,DHR,Health Care,Large cap,long,Uptrend pullback,69,mixed,limit,231.24,218.7,256.31,open,2026-12-17,231.24,,,,1,,233.17
+2026-12-16,RGA,Financials,Mid cap,long,Oversold bounce,69,mixed,limit,241.17,234.81,253.89,pending,,,,,,,,244.77
+2026-12-16,FFIV,Information Technology,Large cap,long,Breakout,68,mixed,stop,448.69,411.36,523.34,open,2026-12-18,448.69,,,,0,,453.9
+2026-12-16,HXL,Industrials,Mid cap,short,Downtrend rally,68,mixed,limit,77.07,79.5,72.21,open,2026-12-17,77.07,,,,1,,77.98
+2026-12-16,IBM,Information Technology,Large cap,long,Uptrend pullback,68,mixed,limit,267.77,258.25,286.82,open,2026-12-17,267.77,,,,1,,276.58
+2026-12-16,MOH,Health Care,Mid cap,long,Uptrend pullback,68,mixed,limit,221.4,201.3,261.6,open,2026-12-17,221.4,,,,1,,217.99
+2026-12-16,OKTA,Information Technology,Large cap,long,Uptrend pullback,68,mixed,limit,209.54,188.32,251.98,pending,,,,,,,,223.88
+2026-12-16,AMGN,Health Care,Large cap,long,Uptrend pullback,67,mixed,limit,466.91,455.27,490.2,open,2026-12-17,464.99,,,,1,,475.54
+2026-12-16,LSCC,Information Technology,Mid cap,long,Breakout,67,mixed,stop,173.61,160.42,200.01,open,2026-12-17,175.83,,,,1,,185.09
+2026-12-16,MSA,Industrials,Mid cap,long,Uptrend pullback,67,mixed,limit,181.7,176.54,192.03,open,2026-12-17,181.21,,,,1,,182.02
+2026-12-16,PG,Consumer Staples,Large cap,long,Uptrend pullback,67,mixed,limit,172.78,168.99,180.35,open,2026-12-17,170.555,,,,1,,174.28
+2026-12-16,RVTY,Health Care,Large cap,long,Uptrend pullback,67,mixed,limit,156.16,143.87,180.73,open,2026-12-17,156.16,,,,1,,158.05
+2026-12-16,TMO,Health Care,Large cap,long,Uptrend pullback,67,mixed,limit,698.45,646.88,801.6,pending,,,,,,,,712.39
+2026-12-16,WMG,Communication Services,Mid cap,long,Uptrend pullback,67,mixed,limit,33.13,32.22,34.94,open,2026-12-17,32.89,,,,1,,32.47
+2026-12-16,JBL,Information Technology,Large cap,long,Breakout,66,mixed,stop,294.24,259.43,363.85,open,2026-12-17,294.24,,,,1,,312.96
+2026-12-16,TDY,Information Technology,Large cap,long,Uptrend pullback,66,mixed,limit,644.15,626.54,679.37,pending,,,,,,,,665.99
+2026-12-16,WTW,Financials,Large cap,long,Uptrend pullback,66,mixed,limit,342,322.66,380.67,open,2026-12-17,339.04,,,,1,,345.12
+2026-12-16,FR,Real Estate,Mid cap,short,Downtrend rally,65,mixed,limit,54.87,56.55,51.51,open,2026-12-17,54.87,,,,1,,55.32
+2026-12-16,HRL,Consumer Staples,Large cap,short,Breakdown,65,mixed,stop,18.07,18.88,16.47,open,2026-12-17,18.07,,,,1,,18.31
+2026-12-16,AAL,Industrials,Mid cap,short,Downtrend rally,63,mixed,limit,12.01,13.19,9.65,open,2026-12-17,12.01,,,,1,,12.35
+2026-12-16,DASH,Consumer Discretionary,Large cap,short,Downtrend rally,63,mixed,limit,166.06,179.83,138.53,open,2026-12-17,166.35,,,,1,,171.67
+2026-12-16,LII,Industrials,Large cap,short,Downtrend rally,62,mixed,limit,342.81,369.46,289.51,open,2026-12-17,342.81,,,,1,,345.82
+2026-12-16,RPM,Materials,Mid cap,short,Breakdown,62,mixed,stop,98.71,101.6,92.93,open,2026-12-17,98.08,,,,1,,100.58
+2026-12-16,RKLB,,Large cap,short,Downtrend rally,61,mixed,limit,53.79,61.82,37.74,open,2026-12-17,55,,,,1,,59.93
+2026-12-16,TXNM,Utilities,Mid cap,long,Uptrend pullback,61,mixed,limit,59.14,58.86,59.7,open,2026-12-17,59.14,,,,1,,58.96
+2026-12-16,UAL,Industrials,Large cap,short,Downtrend rally,61,mixed,limit,104.75,115.25,83.75,open,2026-12-17,104.75,,,,1,,106.82
+2026-12-16,ALK,Industrials,Mid cap,short,Downtrend rally,60,mixed,limit,36.64,40.12,29.69,open,2026-12-17,36.64,,,,1,,36.95
+2026-12-16,EXP,Materials,Mid cap,short,Breakdown,60,mixed,stop,164.94,172.91,149,pending,,,,,,,,168.79
+2026-12-16,SMG,Materials,Mid cap,short,Breakdown,60,mixed,stop,51,53.25,46.51,open,2026-12-17,50.78,,,,1,,51.36
+2026-12-16,AOS,Industrials,Large cap,short,Breakdown,59,mixed,stop,59.2,61.34,54.92,closed,2026-12-17,59,2026-12-18,61.34,stop,1,-1,60.86
+2026-12-16,PM,Consumer Staples,Large cap,short,Breakdown,57,mixed,stop,176.35,181.61,165.83,closed,2026-12-17,176.35,2026-12-18,181.61,stop,1,-1,180.94
+2026-12-16,EOG,Energy,Large cap,short,Breakdown,56,mixed,stop,133.61,137.39,126.06,pending,,,,,,,,141.44
+2026-12-16,PLD,Real Estate,Large cap,short,Downtrend rally,56,mixed,limit,125.66,129.98,117.02,closed,2026-12-17,125.66,2026-12-18,129.98,stop,1,-1,128.86
+2026-12-16,EGP,Real Estate,Mid cap,short,Downtrend rally,55,mixed,limit,195.55,199.61,187.42,open,2026-12-17,195.55,,,,1,,194.98
+2026-12-16,MTN,Consumer Discretionary,Mid cap,short,Breakdown,53,mixed,stop,126.87,132.65,115.32,open,2026-12-17,126.87,,,,1,,126.72
+2026-12-16,AR,Energy,Mid cap,short,Breakdown,52,mixed,stop,31.66,32.93,29.13,pending,,,,,,,,32.71
+2026-12-16,PFE,Health Care,Large cap,short,Breakdown,52,mixed,stop,25.38,26.67,22.81,pending,,,,,,,,25.79
+2026-12-16,SO,Utilities,Large cap,short,Breakdown,50,mixed,stop,90.41,91.9,87.41,pending,,,,,,,,91.78
+2026-12-16,EHC,Health Care,Mid cap,short,Breakdown,48,mixed,stop,123.43,127.49,115.31,pending,,,,,,,,128.04
+2026-12-16,WRB,Financials,Large cap,short,Breakdown,47,mixed,stop,71.42,73.32,67.64,closed,2026-12-17,71.24,2026-12-18,73.32,stop,1,-1,72.42
+2026-12-15,RH,Consumer Discretionary,Mid cap,short,Breakdown,80,mixed,stop,55.97,63.51,40.9,expired,,,2026-12-18,,,,,60.92
+2026-12-15,TLN,Utilities,Mid cap,long,Uptrend pullback,80,mixed,limit,372.35,348.3,420.46,open,2026-12-16,372.35,,,,2,,409.15
+2026-12-15,BAX,Health Care,Large cap,long,Uptrend pullback,79,mixed,limit,25.62,24.73,27.4,open,2026-12-16,25.34,,,,2,,25.75
+2026-12-15,NVT,Industrials,Mid cap,short,Downtrend rally,79,mixed,limit,109.31,116.41,95.11,closed,2026-12-16,113.68,2026-12-16,116.41,stop,0,-1,115.46
+2026-12-15,CCEP,,Large cap,long,Uptrend pullback,77,mixed,limit,117.29,114.8,122.26,open,2026-12-16,116.04,,,,2,,116.08
+2026-12-15,SN,Consumer Discretionary,Large cap,long,Uptrend pullback,77,mixed,limit,243.33,233.91,262.17,open,2026-12-16,243.09,,,,2,,253.02
+2026-12-15,CCI,Real Estate,Large cap,long,Uptrend pullback,76,mixed,limit,85.89,83.53,90.62,closed,2026-12-16,85.4,2026-12-18,90.62,target,2,2.79,90.03
+2026-12-15,FCFS,Financials,Mid cap,short,Downtrend rally,76,mixed,limit,175.34,185.97,154.08,open,2026-12-16,175.46,,,,2,,176.98
+2026-12-15,KTOS,Industrials,Mid cap,short,Downtrend rally,76,mixed,limit,32.49,34.59,28.28,open,2026-12-16,32.49,,,,2,,33.49
+2026-12-15,WAT,Health Care,Large cap,long,Uptrend pullback,76,mixed,limit,460.6,447.24,487.32,expired,,,2026-12-18,,,,,483.29
+2026-12-15,ACI,Consumer Staples,Mid cap,short,Breakdown,75,mixed,stop,10.52,11.75,8.06,open,2026-12-16,10.52,,,,2,,10.64
+2026-12-15,CDE,Materials,Mid cap,short,Downtrend rally,75,mixed,limit,12.37,13.13,10.86,open,2026-12-17,12.37,,,,1,,12.6
+2026-12-15,DGX,Health Care,Large cap,long,Uptrend pullback,75,mixed,limit,262.82,257.43,273.59,closed,2026-12-16,261.44,2026-12-18,273.59,target,2,3.03,271.81
+2026-12-15,STRL,Industrials,Mid cap,short,Downtrend rally,75,mixed,limit,284.35,308.36,236.32,closed,2026-12-16,293.98,2026-12-17,317.32,stop (gap),1,-1.62,318.27
+2026-12-15,BKR,Energy,Large cap,short,Breakdown,74,mixed,stop,43.25,45.5,38.76,expired,,,2026-12-18,,,,,47.2
+2026-12-15,MTZ,Industrials,Mid cap,short,Downtrend rally,74,mixed,limit,165.56,177.02,142.64,closed,2026-12-16,167.24,2026-12-17,180,stop (gap),1,-1.3,186.99
+2026-12-15,CDW,Information Technology,Large cap,long,Uptrend pullback,73,mixed,limit,170.33,162.81,185.37,closed,2026-12-16,170.33,2026-12-18,185.37,target,2,2,186.1
+2026-12-15,DASH,Consumer Discretionary,Large cap,short,Downtrend rally,73,mixed,limit,167.88,179.9,143.84,open,2026-12-16,167.88,,,,2,,171.67
+2026-12-15,EME,Industrials,Large cap,short,Downtrend rally,73,mixed,limit,638.16,663.63,587.22,closed,2026-12-16,653.24,2026-12-17,670.88,stop (gap),1,-1.7,681.35
+2026-12-15,FFIN,Financials,Mid cap,short,Breakdown,73,mixed,stop,25.31,26.08,23.77,open,2026-12-16,25.31,,,,2,,25.23
+2026-12-15,HUBS,Information Technology,Mid cap,short,Breakdown,73,mixed,stop,156.89,174.93,120.81,open,2026-12-18,156.89,,,,0,,160.56
+2026-12-15,MOH,Health Care,Mid cap,long,Uptrend pullback,73,mixed,limit,213.9,201.45,238.8,open,2026-12-16,211.88,,,,2,,217.99
+2026-12-15,BWXT,Industrials,Mid cap,short,Downtrend rally,72,mixed,limit,126.27,131.45,115.9,closed,2026-12-16,127.13,2026-12-17,131.45,stop,1,-1,133.09
+2026-12-15,SAIA,Industrials,Mid cap,short,Breakdown,72,mixed,stop,295.46,319.61,247.15,open,2026-12-16,295.46,,,,2,,312.3
+2026-12-15,SLB,Energy,Large cap,short,Breakdown,72,mixed,stop,41.61,43.28,38.26,expired,,,2026-12-18,,,,,44.82
+2026-12-15,T,Communication Services,Large cap,short,Downtrend rally,72,mixed,limit,22.3,22.95,21,closed,2026-12-16,22.3,2026-12-18,22.95,stop,2,-1,23.62
+2026-12-15,CASY,Consumer Staples,Large cap,long,Breakout,71,mixed,stop,768.03,742.45,819.18,open,2026-12-18,768.03,,,,0,,775.7
+2026-12-15,CBOE,Financials,Large cap,long,Uptrend pullback,71,mixed,limit,373.74,359.95,401.31,open,2026-12-16,369.84,,,,2,,370.69
+2026-12-15,FLR,Industrials,Mid cap,short,Downtrend rally,71,mixed,limit,47.23,50.41,40.86,closed,2026-12-16,47.74,2026-12-18,50.41,stop,2,-1,51.46
+2026-12-15,ALNY,,Large cap,short,Downtrend rally,70,mixed,limit,166.35,178.88,141.29,open,2026-12-16,166.35,,,,2,,172.37
+2026-12-15,CW,Industrials,Mid cap,short,Downtrend rally,70,mixed,limit,474.51,494.34,434.85,closed,2026-12-16,476.57,2026-12-18,494.34,stop,2,-1,492.89
+2026-12-15,GBCI,Financials,Mid cap,short,Breakdown,70,mixed,stop,38.24,40.11,34.51,open,2026-12-16,38.24,,,,2,,39.02
+2026-12-15,MKSI,Information Technology,Mid cap,short,Downtrend rally,70,mixed,limit,192.22,209.83,157.01,closed,2026-12-16,203.44,2026-12-17,214.22,stop (gap),1,-1.69,217.62
+2026-12-15,NOVT,Information Technology,Mid cap,short,Downtrend rally,70,mixed,limit,121.1,127.26,108.78,closed,2026-12-16,124.28,2026-12-16,127.26,stop,0,-1,129.35
+2026-12-15,STX,Information Technology,Large cap,short,Downtrend rally,70,mixed,limit,510.69,555.2,421.67,closed,2026-12-16,549,2026-12-16,555.2,stop,0,-1,567.56
+2026-12-15,TFC,Financials,Large cap,short,Breakdown,70,mixed,stop,40.18,41.53,37.49,closed,2026-12-16,40.18,2026-12-17,41.53,stop,1,-1,41.88
+2026-12-15,CIEN,Information Technology,Large cap,short,Downtrend rally,69,mixed,limit,245.79,267.97,201.44,closed,2026-12-16,258,2026-12-16,267.97,stop,0,-1,279.42
+2026-12-15,TER,Information Technology,Large cap,short,Downtrend rally,69,mixed,limit,217.92,237.13,179.5,closed,2026-12-16,231.86,2026-12-16,237.13,stop,0,-1,237.69
+2026-12-15,EQT,Energy,Large cap,short,Breakdown,68,mixed,stop,46.08,48.73,40.78,open,2026-12-16,46.08,,,,2,,46.93
+2026-12-15,OKTA,Information Technology,Large cap,long,Uptrend pullback,68,mixed,limit,206.54,187.22,245.18,open,2026-12-16,206.54,,,,2,,223.88
+2026-12-15,SITM,Information Technology,Mid cap,short,Downtrend rally,68,mixed,limit,139.23,155.97,105.75,closed,2026-12-16,148.89,2026-12-16,155.97,stop,0,-1,155.24
+2026-12-15,VC,Consumer Discretionary,Mid cap,short,Downtrend rally,68,mixed,limit,81.88,91.06,63.53,open,2026-12-16,81.88,,,,2,,81.84
+2026-12-15,CVLT,Information Technology,Mid cap,long,Uptrend pullback,67,mixed,limit,167.17,158.53,184.45,expired,,,2026-12-18,,,,,179.37
+2026-12-15,F,Consumer Discretionary,Large cap,short,Downtrend rally,67,mixed,limit,11.37,12.02,10.08,open,2026-12-16,11.37,,,,2,,11.86
+2026-12-15,GNTX,Consumer Discretionary,Mid cap,short,Downtrend rally,67,mixed,limit,19.16,20.44,16.59,open,2026-12-16,19.16,,,,2,,19.66
+2026-12-15,NLY,Financials,Mid cap,short,Downtrend rally,67,mixed,limit,17.45,18.13,16.09,open,2026-12-17,17.45,,,,1,,17.52
+2026-12-15,PPL,Utilities,Large cap,short,Breakdown,67,mixed,stop,32.22,33.01,30.63,open,2026-12-16,32.09,,,,2,,32.83
+2026-12-15,SSB,Financials,Mid cap,short,Breakdown,67,mixed,stop,85.1,87.46,80.37,closed,2026-12-16,85,2026-12-18,87.46,stop,2,-1,86.72
+2026-12-15,DOCN,Information Technology,Mid cap,short,Downtrend rally,66,mixed,limit,74.13,82.49,57.4,closed,2026-12-16,77.675,2026-12-17,82.93,stop (gap),1,-1.09,83.75
+2026-12-15,HOMB,Financials,Mid cap,short,Breakdown,65,mixed,stop,25.05,25.92,23.32,open,2026-12-16,25,,,,2,,25.46
+2026-12-15,KNX,Industrials,Mid cap,short,Breakdown,65,mixed,stop,57.02,59.07,52.91,closed,2026-12-16,57.02,2026-12-18,59.07,stop,2,-1,58.51
+2026-12-15,AAL,Industrials,Mid cap,short,Downtrend rally,64,mixed,limit,12.48,13.21,11.01,open,2026-12-18,12.48,,,,0,,12.35
+2026-12-15,APO,Financials,Large cap,short,Breakdown,64,mixed,stop,105.4,109.79,96.62,closed,2026-12-16,105.4,2026-12-17,109.79,stop,1,-1,113.34
+2026-12-15,PWR,Industrials,Large cap,short,Downtrend rally,64,mixed,limit,581.31,616.98,509.98,closed,2026-12-16,593.44,2026-12-17,628.56,stop (gap),1,-1.49,652.51
+2026-12-15,WDC,Information Technology,Large cap,short,Downtrend rally,64,mixed,limit,313.16,337.89,263.7,closed,2026-12-16,331.87,2026-12-16,337.89,stop,0,-1,347.8
+2026-12-15,BKNG,Consumer Discretionary,Large cap,short,Downtrend rally,63,mixed,limit,146.51,160.41,118.72,open,2026-12-16,146.51,,,,2,,153.22
+2026-12-15,IBKR,Financials,Large cap,short,Downtrend rally,63,mixed,limit,75.14,80.62,64.17,closed,2026-12-16,76.24,2026-12-17,80.62,stop,1,-1,80.27
+2026-12-15,SPXC,Industrials,Mid cap,short,Downtrend rally,63,mixed,limit,143.57,149.74,131.22,closed,2026-12-16,145.97,2026-12-17,150,stop (gap),1,-1.07,150.06
+2026-12-15,MTSI,Information Technology,Mid cap,short,Downtrend rally,62,mixed,limit,231.37,249.35,195.41,closed,2026-12-16,240.28,2026-12-16,249.35,stop,0,-1,247.8
+2026-12-15,PH,Industrials,Large cap,short,Downtrend rally,62,mixed,limit,910.72,955.09,821.99,open,2026-12-16,910.72,,,,2,,939.69
+2026-12-15,TKR,Industrials,Mid cap,short,Downtrend rally,62,mixed,limit,103.23,109.95,89.79,open,2026-12-16,104.61,,,,2,,105.39
+2026-12-15,CHRW,Industrials,Large cap,short,Downtrend rally,61,mixed,limit,136.33,146.12,116.76,closed,2026-12-16,136.71,2026-12-18,146.99,stop (gap),2,-1.09,143.14
+2026-12-15,LII,Industrials,Large cap,short,Downtrend rally,61,mixed,limit,351.63,370.08,314.73,open,2026-12-16,351.7,,,,2,,345.82
+2026-12-15,ORA,Utilities,Mid cap,short,Downtrend rally,61,mixed,limit,84,87.3,77.4,closed,2026-12-16,84.73,2026-12-17,87.3,stop,1,-1,88.24
+2026-12-15,PB,Financials,Mid cap,short,Breakdown,61,mixed,stop,61.67,63.11,58.79,open,2026-12-16,61.67,,,,2,,61.9
+2026-12-15,AXP,Financials,Large cap,short,Breakdown,60,mixed,stop,288.88,302.8,261.05,closed,2026-12-16,288.88,2026-12-18,302.8,stop,2,-1,302.22
+2026-12-15,FDX,Industrials,Large cap,short,Breakdown,60,mixed,stop,288.5,298.31,268.87,closed,2026-12-16,288.5,2026-12-17,298.31,stop,1,-1,299.65
+2026-12-15,OVV,Energy,Mid cap,short,Breakdown,60,mixed,stop,52.18,54.84,46.84,expired,,,2026-12-18,,,,,55.53
+2026-12-15,PFE,Health Care,Large cap,short,Breakdown,60,mixed,stop,26.46,27.95,23.48,open,2026-12-16,26.02,,,,2,,25.79
+2026-12-15,ALGM,Information Technology,Mid cap,short,Downtrend rally,59,mixed,limit,27.83,30.92,21.66,closed,2026-12-16,29.4,2026-12-17,31.96,stop (gap),1,-1.68,34.59
+2026-12-15,APPF,Information Technology,Mid cap,short,Breakdown,59,mixed,stop,194.53,205.65,172.29,closed,2026-12-16,194.53,2026-12-18,205.65,stop,2,-1,212.46
+2026-12-15,ELV,Health Care,Large cap,short,Breakdown,59,mixed,stop,354.58,370.05,323.65,closed,2026-12-16,352.37,2026-12-18,370.05,stop,2,-1,370.79
+2026-12-15,EXP,Materials,Mid cap,short,Breakdown,59,mixed,stop,168.16,179.09,146.31,open,2026-12-16,167.11,,,,2,,168.79
+2026-12-15,EGP,Real Estate,Mid cap,short,Downtrend rally,58,mixed,limit,195.77,199.89,187.53,open,2026-12-16,195.77,,,,2,,194.98
+2026-12-15,MET,Financials,Large cap,short,Breakdown,58,mixed,stop,84.97,88.68,77.55,expired,,,2026-12-18,,,,,89.32
+2026-12-15,CNO,Financials,Mid cap,short,Breakdown,57,mixed,stop,49.36,51.24,45.6,closed,2026-12-16,49.36,2026-12-18,51.24,stop,2,-1,50.73
+2026-12-15,JKHY,Financials,Large cap,short,Breakdown,57,mixed,stop,144.46,154.24,124.89,open,2026-12-16,143.15,,,,2,,152.39
+2026-12-15,JPM,Financials,Large cap,short,Breakdown,57,mixed,stop,288.9,296.53,273.63,closed,2026-12-16,288.9,2026-12-17,296.53,stop,1,-1,300.9
+2026-12-15,GLPI,Real Estate,Mid cap,short,Downtrend rally,56,mixed,limit,37.06,37.97,35.24,open,2026-12-16,37.06,,,,2,,37.17
+2026-12-15,OZK,Financials,Mid cap,short,Breakdown,56,mixed,stop,42.4,43.84,39.53,open,2026-12-16,42.4,,,,2,,43.08
+2026-12-15,HGV,Consumer Discretionary,Mid cap,short,Breakdown,55,mixed,stop,38.49,42.54,30.39,open,2026-12-16,38.07,,,,2,,38.14
+2026-12-15,CDNS,Information Technology,Large cap,short,Downtrend rally,53,mixed,limit,302.26,315.93,274.92,closed,2026-12-16,308.63,2026-12-17,318.45,stop (gap),1,-1.35,322.16
+2026-12-15,AR,Energy,Mid cap,short,Breakdown,52,mixed,stop,32,33.58,28.86,open,2026-12-16,32,,,,2,,32.71
+2026-12-15,D,Utilities,Large cap,short,Breakdown,52,mixed,stop,62.76,64.4,59.47,closed,2026-12-16,62.42,2026-12-17,64.4,stop,1,-1,64.58
+2026-12-15,TTC,Industrials,Mid cap,short,Breakdown,52,mixed,stop,97.95,102.19,89.47,open,2026-12-16,96.72,,,,2,,95.19
+2026-12-15,AEE,Utilities,Large cap,short,Breakdown,51,mixed,stop,104.31,107.23,98.47,closed,2026-12-16,104.31,2026-12-18,107.23,stop,2,-1,106.72
+2026-12-15,MPWR,Information Technology,Large cap,short,Downtrend rally,50,mixed,limit,1280.33,1399.68,1041.63,closed,2026-12-16,1347.56,2026-12-16,1399.68,stop,0,-1,1382.66
+2026-12-15,ACGL,Financials,Large cap,short,Breakdown,49,mixed,stop,98.54,101.06,93.51,closed,2026-12-16,98.48,2026-12-18,101.06,stop,2,-1,100.19
+2026-12-15,ULTA,Consumer Discretionary,Large cap,short,Breakdown,49,mixed,stop,595.85,636.86,513.82,closed,2026-12-16,595.66,2026-12-18,636.86,stop,2,-1,635.37
+2026-12-15,MTD,Health Care,Large cap,short,Breakdown,47,mixed,stop,1597.29,1650.68,1490.52,expired,,,2026-12-18,,,,,1666.55
+2026-12-15,COLM,Consumer Discretionary,Mid cap,short,Breakdown,44,mixed,stop,65.75,69.18,58.87,open,2026-12-16,64.92,,,,2,,67.15
+2026-12-15,RRC,Energy,Mid cap,short,Breakdown,44,mixed,stop,45.22,47.75,40.16,open,2026-12-16,45.22,,,,2,,46.01
+2026-12-15,MAS,Industrials,Large cap,short,Breakdown,43,mixed,stop,76.99,81.59,67.8,open,2026-12-16,76.53,,,,2,,77.47
+2026-12-14,BA,Industrials,Large cap,short,Breakdown,86,mixed,stop,149.79,156.93,135.5,open,2026-12-15,149.79,,,,3,,156.34
+2026-12-14,RH,Consumer Discretionary,Mid cap,short,Breakdown,81,mixed,stop,57.09,66.03,39.22,open,2026-12-15,57.09,,,,3,,60.92
+2026-12-14,NBIX,Health Care,Mid cap,long,Uptrend pullback,80,mixed,limit,168.62,161.57,182.72,closed,2026-12-15,168.62,2026-12-16,161.57,stop,1,-1,160.06
+2026-12-14,TLN,Utilities,Mid cap,long,Uptrend pullback,80,mixed,limit,367.98,348.2,407.54,closed,2026-12-16,367.98,2026-12-18,407.54,target,2,2,409.15
+2026-12-14,VLTO,Industrials,Large cap,long,Uptrend pullback,80,mixed,limit,116.52,114.13,121.29,closed,2026-12-15,115.75,2026-12-15,114.13,stop,0,-1,113.61
+2026-12-14,CCI,Real Estate,Large cap,long,Uptrend pullback,77,mixed,limit,84.58,82.24,89.27,closed,2026-12-15,84.58,2026-12-18,89.27,target,3,2,90.03
+2026-12-14,ALNY,,Large cap,short,Downtrend rally,76,mixed,limit,168.07,180.14,143.93,open,2026-12-15,169.33,,,,3,,172.37
+2026-12-14,HIMS,Health Care,Mid cap,short,Breakdown,76,mixed,stop,11.65,13.21,8.54,closed,2026-12-15,11.65,2026-12-18,13.21,stop,3,-1,13.31
+2026-12-14,VTRS,Health Care,Large cap,long,Uptrend pullback,76,mixed,limit,19.61,18.99,20.85,closed,2026-12-15,19.61,2026-12-15,18.99,stop,0,-1,19.01
+2026-12-14,FTI,Energy,Mid cap,short,Breakdown,75,mixed,stop,56.85,58.84,52.87,closed,2026-12-15,55.87,2026-12-16,58.84,stop,1,-1,58.42
+2026-12-14,HQY,Health Care,Mid cap,long,Uptrend pullback,75,mixed,limit,99.54,95.65,107.31,closed,2026-12-15,99.54,2026-12-16,95.15,stop (gap),1,-1.13,97.94
+2026-12-14,KR,Consumer Staples,Large cap,long,Uptrend pullback,75,mixed,limit,68.34,65.95,73.12,closed,2026-12-15,68.16,2026-12-15,65.95,stop,0,-1,66.18
+2026-12-14,TER,Information Technology,Large cap,short,Downtrend rally,75,mixed,limit,220.03,238.8,182.49,closed,2026-12-15,222.725,2026-12-16,238.8,stop,1,-1,237.69
+2026-12-14,TXCP,Financials,Mid cap,short,Breakdown,75,mixed,stop,81.64,90.27,64.38,open,2026-12-15,81.64,,,,3,,83.14
+2026-12-14,VRTX,Health Care,Large cap,long,Uptrend pullback,75,mixed,limit,529.5,512.43,563.64,open,2026-12-15,529.5,,,,3,,524.96
+2026-12-14,ESS,Real Estate,Large cap,long,Uptrend pullback,74,mixed,limit,273.74,265.69,289.83,open,2026-12-15,273.74,,,,3,,270.35
+2026-12-14,NVT,Industrials,Mid cap,short,Downtrend rally,74,mixed,limit,109.32,116.48,95.01,closed,2026-12-15,113.14,2026-12-16,116.48,stop,1,-1,115.46
+2026-12-14,FLR,Industrials,Mid cap,short,Downtrend rally,72,mixed,limit,48.08,51.34,41.57,closed,2026-12-15,48.32,2026-12-18,51.34,stop,3,-1,51.46
+2026-12-14,IPGP,Information Technology,Mid cap,short,Downtrend rally,72,mixed,limit,66.87,70.69,59.22,closed,2026-12-15,67.89,2026-12-17,71.09,stop (gap),2,-1.14,69.12
+2026-12-14,ROIV,Health Care,Mid cap,long,Uptrend pullback,72,mixed,limit,43.94,42.31,47.19,closed,2026-12-15,43.94,2026-12-16,42.31,stop,1,-1,42.48
+2026-12-14,FCFS,Financials,Mid cap,short,Downtrend rally,71,mixed,limit,177.04,186.02,159.08,open,2026-12-15,177.28,,,,3,,176.98
+2026-12-14,MMS,Industrials,Mid cap,long,Uptrend pullback,71,mixed,limit,65.08,62.38,70.49,closed,2026-12-15,65.08,2026-12-15,62.38,stop,0,-1,62.34
+2026-12-14,AEIS,Information Technology,Mid cap,short,Downtrend rally,70,mixed,limit,207.34,221.51,179,closed,2026-12-15,210.23,2026-12-16,221.51,stop,1,-1,219.28
+2026-12-14,BTSG,Health Care,Mid cap,long,Uptrend pullback,70,mixed,limit,68.58,64.15,77.45,open,2026-12-15,68.58,,,,3,,69.54
+2026-12-14,DBX,Information Technology,Mid cap,long,Uptrend pullback,70,mixed,limit,36.66,35.36,39.26,closed,2026-12-15,36.66,2026-12-17,35.36,stop,2,-1,35.34
+2026-12-14,HAL,Energy,Large cap,short,Breakdown,70,mixed,stop,26.72,28.32,23.5,closed,2026-12-15,26.52,2026-12-17,28.32,stop,2,-1,28.66
+2026-12-14,MRVL,Information Technology,Large cap,short,Downtrend rally,70,mixed,limit,147.51,163.25,116.03,closed,2026-12-15,150.065,2026-12-17,165.11,stop (gap),2,-1.14,176.685
+2026-12-14,UTHR,Health Care,Mid cap,long,Uptrend pullback,70,mixed,limit,569.93,533.78,642.24,open,2026-12-15,569.93,,,,3,,561.23
+2026-12-14,VRSN,Information Technology,Large cap,long,Uptrend pullback,70,mixed,limit,328.19,318.01,348.55,open,2026-12-15,328.19,,,,3,,330.67
+2026-12-14,MKSI,Information Technology,Mid cap,short,Downtrend rally,69,mixed,limit,195.06,209.87,165.43,closed,2026-12-15,196.255,2026-12-17,214.22,stop (gap),2,-1.32,217.62
+2026-12-14,TRGP,Energy,Large cap,long,Uptrend pullback,69,mixed,limit,294.98,285.43,314.07,open,2026-12-15,293.26,,,,3,,305.66
+2026-12-14,COKE,Consumer Staples,Mid cap,long,Uptrend pullback,68,mixed,limit,210.89,200.99,230.69,open,2026-12-15,210.625,,,,3,,223.96
+2026-12-14,EG,Financials,Large cap,long,Oversold bounce,68,mixed,limit,388.36,379.18,406.72,open,2026-12-15,388.17,,,,3,,389.61
+2026-12-14,LSTR,Industrials,Mid cap,short,Downtrend rally,68,mixed,limit,148.89,158.62,129.43,open,2026-12-15,148.94,,,,3,,145.32
+2026-12-14,NFLX,Communication Services,Large cap,short,Downtrend rally,68,mixed,limit,59.41,63.24,51.75,open,2026-12-15,59.48,,,,3,,61.53
+2026-12-14,PNC,Financials,Large cap,short,Breakdown,68,mixed,stop,193.21,200.72,178.2,closed,2026-12-15,192.79,2026-12-18,200.72,stop,3,-1,199.09
+2026-12-14,SITM,Information Technology,Mid cap,short,Downtrend rally,68,mixed,limit,141.07,156.06,111.09,closed,2026-12-15,143.41,2026-12-16,156.06,stop,1,-1,155.24
+2026-12-14,AMGN,Health Care,Large cap,long,Uptrend pullback,67,mixed,limit,474.83,463.32,497.86,closed,2026-12-15,474.83,2026-12-15,463.32,stop,0,-1,464.08
+2026-12-14,CHWY,Consumer Discretionary,Mid cap,long,Breakout,67,mixed,stop,28.1,26.37,31.56,closed,2026-12-15,28.1,2026-12-15,26.37,stop,0,-1,26.1
+2026-12-14,CME,Financials,Large cap,long,Uptrend pullback,67,mixed,limit,315.01,309.44,326.16,closed,2026-12-15,314.74,2026-12-16,309.44,stop,1,-1,307.04
+2026-12-14,EAT,Consumer Discretionary,Mid cap,long,Uptrend pullback,67,mixed,limit,216.72,194.3,261.57,open,2026-12-15,216.72,,,,3,,212.43
+2026-12-14,EME,Industrials,Large cap,short,Downtrend rally,67,mixed,limit,638.39,668.82,577.54,closed,2026-12-15,641.63,2026-12-17,670.88,stop (gap),2,-1.08,681.35
+2026-12-14,F,Consumer Discretionary,Large cap,short,Downtrend rally,67,mixed,limit,11.58,12.02,10.7,open,2026-12-15,11.62,,,,3,,11.86
+2026-12-14,LVS,Consumer Discretionary,Large cap,short,Downtrend rally,67,mixed,limit,37.55,38.69,35.28,closed,2026-12-15,37.57,2026-12-16,35.28,target,1,2.04,34.24
+2026-12-14,MTZ,Industrials,Mid cap,short,Downtrend rally,67,mixed,limit,167.91,180.94,141.85,closed,2026-12-15,168.75,2026-12-17,180.94,stop,2,-1,186.99
+2026-12-14,PCAR,Industrials,Large cap,short,Downtrend rally,67,mixed,limit,106.37,110.28,98.56,open,2026-12-15,107.38,,,,3,,103.61
+2026-12-14,PVH,Consumer Discretionary,Mid cap,long,Uptrend pullback,67,mixed,limit,94.24,90.15,102.42,closed,2026-12-15,94.24,2026-12-15,90.15,stop,0,-1,89.86
+2026-12-14,RMD,Health Care,Large cap,long,Uptrend pullback,67,mixed,limit,239.58,229.45,259.85,open,2026-12-15,239.58,,,,3,,240.82
+2026-12-14,APO,Financials,Large cap,short,Breakdown,66,mixed,stop,105.98,112.58,92.8,closed,2026-12-15,105.98,2026-12-17,112.58,stop,2,-1,113.34
+2026-12-14,BKNG,Consumer Discretionary,Large cap,short,Downtrend rally,66,mixed,limit,151.4,160.31,133.58,open,2026-12-15,154.99,,,,3,,153.22
+2026-12-14,GNTX,Consumer Discretionary,Mid cap,short,Downtrend rally,66,mixed,limit,19.67,20.44,18.12,open,2026-12-15,19.67,,,,3,,19.66
+2026-12-14,PR,Energy,Mid cap,short,Breakdown,66,mixed,stop,19.01,20,17.03,open,2026-12-15,18.83,,,,3,,19.68
+2026-12-14,RGA,Financials,Mid cap,long,Oversold bounce,66,mixed,limit,245.57,238.47,259.78,open,2026-12-15,244.73,,,,3,,244.77
+2026-12-14,EWBC,Financials,Mid cap,short,Breakdown,65,mixed,stop,110.14,113.34,103.76,closed,2026-12-15,110.14,2026-12-17,113.34,stop,2,-1,113.12
+2026-12-14,KLAC,Information Technology,Large cap,short,Downtrend rally,65,mixed,limit,135.3,146.47,112.97,closed,2026-12-15,136.895,2026-12-17,148.47,stop (gap),2,-1.21,151.3
+2026-12-14,KNSL,Financials,Mid cap,long,Uptrend pullback,65,mixed,limit,398.26,375.67,443.44,open,2026-12-15,396.24,,,,3,,406.17
+2026-12-14,LFUS,Information Technology,Mid cap,short,Downtrend rally,65,mixed,limit,362,387.86,310.28,closed,2026-12-15,363.53,2026-12-17,387.86,stop,2,-1,392.71
+2026-12-14,THG,Financials,Mid cap,long,Oversold bounce,65,mixed,limit,224.52,219.13,235.29,open,2026-12-15,224.44,,,,3,,224.45
+2026-12-14,WMS,Industrials,Mid cap,short,Downtrend rally,64,mixed,limit,116.14,122.67,103.08,open,2026-12-15,116.39,,,,3,,114.81
+2026-12-14,ZION,Financials,Mid cap,short,Breakdown,64,mixed,stop,54.38,56.78,49.6,open,2026-12-15,54.38,,,,3,,55.6
+2026-12-14,ALGM,Information Technology,Mid cap,short,Downtrend rally,63,mixed,limit,28.26,30.92,22.93,closed,2026-12-15,28.73,2026-12-17,31.96,stop (gap),2,-1.47,34.59
+2026-12-14,DRI,Consumer Discretionary,Large cap,long,Uptrend pullback,63,mixed,limit,232.57,226.96,243.8,closed,2026-12-15,232.57,2026-12-16,225,stop (gap),1,-1.35,228.08
+2026-12-14,FN,Information Technology,Mid cap,short,Downtrend rally,63,mixed,limit,315.9,353.84,240.01,closed,2026-12-15,320.64,2026-12-16,353.84,stop,1,-1,361.38
+2026-12-14,PPL,Utilities,Large cap,short,Breakdown,63,mixed,stop,32.52,33.19,31.18,open,2026-12-15,32.52,,,,3,,32.83
+2026-12-14,PWR,Industrials,Large cap,short,Downtrend rally,63,mixed,limit,589.16,643.77,479.95,closed,2026-12-15,591.1,2026-12-17,643.77,stop,2,-1,652.51
+2026-12-14,RMBS,Information Technology,Mid cap,short,Downtrend rally,63,mixed,limit,80.15,87.43,65.58,closed,2026-12-15,81.255,2026-12-16,87.43,stop,1,-1,87.92
+2026-12-14,EQIX,Real Estate,Large cap,short,Downtrend rally,62,mixed,limit,978.43,1027.44,880.4,closed,2026-12-15,999.449,2026-12-16,1027.44,stop,1,-1,1034.4
+2026-12-14,HUBB,Industrials,Large cap,short,Downtrend rally,62,mixed,limit,423.76,441.2,388.88,open,2026-12-15,424.42,,,,3,,435.4
+2026-12-14,OVV,Energy,Mid cap,short,Breakdown,62,mixed,stop,54.23,57.23,48.21,open,2026-12-15,53.09,,,,3,,55.53
+2026-12-14,PH,Industrials,Large cap,short,Downtrend rally,62,mixed,limit,933.47,964.05,872.32,open,2026-12-15,935.86,,,,3,,939.69
+2026-12-14,SANM,Information Technology,Mid cap,short,Downtrend rally,62,mixed,limit,154.4,167.84,127.52,closed,2026-12-15,154.4,2026-12-16,172.56,stop (gap),1,-1.35,172.57
+2026-12-14,BDC,Information Technology,Mid cap,short,Downtrend rally,61,mixed,limit,100.14,107.73,84.97,open,2026-12-15,100.75,,,,3,,103.5
+2026-12-14,SSB,Financials,Mid cap,short,Breakdown,61,mixed,stop,86.68,89.66,80.73,open,2026-12-15,86.53,,,,3,,86.72
+2026-12-14,TKR,Industrials,Mid cap,short,Downtrend rally,61,mixed,limit,106.09,111.21,95.84,open,2026-12-15,106.4,,,,3,,105.39
+2026-12-14,MET,Financials,Large cap,short,Breakdown,60,mixed,stop,87.53,90.9,80.8,open,2026-12-15,87.5,,,,3,,89.32
+2026-12-14,VIAV,Information Technology,Mid cap,short,Downtrend rally,60,mixed,limit,31.07,33.84,25.53,closed,2026-12-15,31.6,2026-12-17,34.86,stop (gap),2,-1.46,36.94
+2026-12-14,WFC,Financials,Large cap,short,Breakdown,60,mixed,stop,73.78,76.67,68.02,closed,2026-12-15,73.565,2026-12-17,76.67,stop,2,-1,76.95
+2026-12-14,JPM,Financials,Large cap,short,Breakdown,58,mixed,stop,292.47,306.72,263.97,open,2026-12-15,291.45,,,,3,,304.23
+2026-12-14,AVTR,Health Care,Mid cap,short,Breakdown,57,mixed,stop,12.99,13.56,11.86,closed,2026-12-15,12.99,2026-12-17,13.56,stop,2,-1,13.62
+2026-12-14,USB,Financials,Large cap,short,Breakdown,56,mixed,stop,51.29,53.41,47.05,open,2026-12-15,51.29,,,,3,,52.4
+2026-12-14,COP,Energy,Large cap,short,Breakdown,55,mixed,stop,125.07,130.49,114.21,open,2026-12-15,123.75,,,,3,,129.81
+2026-12-14,L,Financials,Large cap,short,Breakdown,55,mixed,stop,103.33,106.46,97.09,open,2026-12-15,103.19,,,,3,,103.13
+2026-12-14,VLY,Financials,Mid cap,short,Breakdown,55,mixed,stop,11.85,12.4,10.75,open,2026-12-15,11.85,,,,3,,12.05
+2026-12-14,AFL,Financials,Large cap,short,Breakdown,52,mixed,stop,110.5,117.5,96.5,expired,,,2026-12-17,,,,,113.31
+2026-12-14,MPWR,Information Technology,Large cap,short,Downtrend rally,50,mixed,limit,1288.3,1400.51,1063.88,closed,2026-12-15,1302.43,2026-12-16,1400.51,stop,1,-1,1382.66
+2026-12-14,BBY,Consumer Discretionary,Large cap,short,Breakdown,49,mixed,stop,92.38,98.91,79.3,open,2026-12-15,92.38,,,,3,,95.92
+2026-12-14,HOG,Consumer Discretionary,Mid cap,short,Breakdown,49,mixed,stop,27.66,30.59,21.8,open,2026-12-15,27.66,,,,3,,29.22
+2026-12-14,BLK,Financials,Large cap,short,Breakdown,48,mixed,stop,1069.94,1114.08,981.65,closed,2026-12-15,1069.94,2026-12-18,1114.08,stop,3,-1,1106.31
+2026-12-14,BSY,Information Technology,Mid cap,short,Breakdown,43,mixed,stop,39.65,40.98,37.01,open,2026-12-15,39.65,,,,3,,38.72
+2026-12-11,HBAN,Financials,Large cap,short,Breakdown,84,mixed,stop,12.57,13.63,10.45,open,2026-12-16,12.57,,,,2,,13.23
+2026-12-11,BHF,Financials,Mid cap,short,Breakdown,81,mixed,stop,26.68,32.21,15.61,expired,,,2026-12-16,,,,,28
+2026-12-11,RH,Consumer Discretionary,Mid cap,short,Breakdown,81,mixed,stop,63.01,82.47,24.09,open,2026-12-14,63.01,,,,4,,60.92
+2026-12-11,CART,Consumer Staples,Mid cap,long,Uptrend pullback,80,mixed,limit,56.6,55.56,58.69,open,2026-12-14,56.59,,,,4,,56.33
+2026-12-11,SHOP,,Large cap,long,Breakout,80,mixed,stop,163.45,144.31,201.73,open,2026-12-14,163.45,,,,4,,165.71
+2026-12-11,WAL,Financials,Mid cap,short,Breakdown,80,mixed,stop,61.14,63.69,56.02,open,2026-12-14,61.14,,,,4,,62.37
+2026-12-11,CROX,Consumer Discretionary,Mid cap,long,Uptrend pullback,77,mixed,limit,153.76,148.18,164.92,closed,2026-12-14,153.76,2026-12-14,148.18,stop,0,-1,145.92
+2026-12-11,ELF,Consumer Staples,Mid cap,long,Uptrend pullback,77,mixed,limit,114.96,109.01,126.86,closed,2026-12-14,114.96,2026-12-15,109.01,stop,1,-1,108.75
+2026-12-11,KTOS,Industrials,Mid cap,short,Downtrend rally,77,mixed,limit,32.41,34.22,28.78,open,2026-12-14,32.92,,,,4,,33.49
+2026-12-11,LLY,Health Care,Large cap,long,Uptrend pullback,77,mixed,limit,1374.86,1335.87,1452.84,closed,2026-12-14,1368.95,2026-12-16,1332.125,stop (gap),2,-1.11,1331.11
+2026-12-11,MMM,Industrials,Large cap,long,Uptrend pullback,77,mixed,limit,186.55,182.17,195.3,closed,2026-12-14,186.55,2026-12-14,182.17,stop,0,-1,181.51
+2026-12-11,PSA,Real Estate,Large cap,long,Uptrend pullback,77,mixed,limit,330.56,324.65,342.38,closed,2026-12-14,329.94,2026-12-14,324.65,stop,0,-1,321.66
+2026-12-11,SF,Financials,Mid cap,short,Breakdown,77,mixed,stop,62.05,63.89,58.37,closed,2026-12-16,62.05,2026-12-17,63.89,stop,1,-1,63.93
+2026-12-11,WAT,Health Care,Large cap,long,Uptrend pullback,77,mixed,limit,460.78,446.92,488.51,closed,2026-12-14,460.78,2026-12-18,488.51,target,4,2,483.29
+2026-12-11,ALNY,,Large cap,short,Downtrend rally,76,mixed,limit,170.96,184.74,143.4,open,2026-12-14,172.99,,,,4,,172.37
+2026-12-11,CXT,Information Technology,Mid cap,long,Uptrend pullback,76,mixed,limit,56.64,53.8,62.33,closed,2026-12-14,56.64,2026-12-14,53.8,stop,0,-1,53.78
+2026-12-11,CYTK,Health Care,Mid cap,short,Breakdown,76,mixed,stop,49.22,53.32,41,open,2026-12-15,49.22,,,,3,,50.38
+2026-12-11,ECL,Materials,Large cap,long,Uptrend pullback,76,mixed,limit,303.04,296.55,316.02,closed,2026-12-14,303.04,2026-12-15,296.55,stop,1,-1,294.13
+2026-12-11,MIDD,Industrials,Mid cap,long,Uptrend pullback,76,mixed,limit,130.44,125,141.32,closed,2026-12-14,130.44,2026-12-15,125,stop,1,-1,124.22
+2026-12-11,TREX,Industrials,Mid cap,long,Uptrend pullback,76,mixed,limit,53.36,50.59,58.89,closed,2026-12-14,53.36,2026-12-15,50.59,stop,1,-1,49.31
+2026-12-11,CF,Materials,Large cap,short,Breakdown,75,mixed,stop,106.3,115.68,87.56,open,2026-12-14,106.3,,,,4,,108.95
+2026-12-11,VRSN,Information Technology,Large cap,long,Uptrend pullback,75,mixed,limit,324.75,315.64,342.96,open,2026-12-14,324.75,,,,4,,330.67
+2026-12-11,AMT,Real Estate,Large cap,long,Uptrend pullback,74,mixed,limit,189.2,184.44,198.73,closed,2026-12-14,189.2,2026-12-18,198.73,target,4,2,198.26
+2026-12-11,BAX,Health Care,Large cap,long,Uptrend pullback,74,mixed,limit,25.59,24.67,27.43,open,2026-12-14,25.59,,,,4,,25.75
+2026-12-11,CEG,Utilities,Large cap,short,Breakdown,74,mixed,stop,224.84,241.96,190.6,expired,,,2026-12-16,,,,,252
+2026-12-11,FFIN,Financials,Mid cap,short,Breakdown,74,mixed,stop,26.51,27.13,25.26,closed,2026-12-14,26.51,2026-12-16,25.26,target,2,2.02,25.26
+2026-12-11,NBIX,Health Care,Mid cap,long,Uptrend pullback,74,mixed,limit,166.64,160.5,178.91,closed,2026-12-14,164.5,2026-12-16,160.5,stop,2,-1,160.06
+2026-12-11,APG,Industrials,Mid cap,long,Uptrend pullback,73,mixed,limit,43.94,42.34,47.13,open,2026-12-14,43.94,,,,4,,45.46
+2026-12-11,CUZ,Real Estate,Mid cap,long,Uptrend pullback,73,mixed,limit,29.47,28.79,30.83,closed,2026-12-14,29.47,2026-12-16,28.79,stop,2,-1,28.92
+2026-12-11,GBCI,Financials,Mid cap,short,Breakdown,73,mixed,stop,40.06,41.67,36.86,open,2026-12-14,40.06,,,,4,,39.02
+2026-12-11,J,Industrials,Large cap,long,Uptrend pullback,73,mixed,limit,149.75,145.44,158.38,closed,2026-12-14,149.75,2026-12-15,145.44,stop,1,-1,142.58
+2026-12-11,NOW,Information Technology,Large cap,short,Breakdown,73,mixed,stop,75.24,80.98,63.75,open,2026-12-16,75.24,,,,2,,79.49
+2026-12-11,NXPI,Information Technology,Large cap,long,Uptrend pullback,73,mixed,limit,252,238.54,278.93,open,2026-12-14,249.3,,,,4,,273.59
+2026-12-11,PPG,Materials,Large cap,long,Uptrend pullback,73,mixed,limit,120.52,117.08,127.39,closed,2026-12-14,120.52,2026-12-15,117.08,stop,1,-1,114.1
+2026-12-11,TLN,Utilities,Mid cap,long,Uptrend pullback,73,mixed,limit,360.81,342.92,396.59,closed,2026-12-14,360.81,2026-12-18,396.59,target,4,2,409.15
+2026-12-11,TMUS,Communication Services,Large cap,short,Breakdown,73,mixed,stop,157.62,164.37,144.11,closed,2026-12-15,157.62,2026-12-18,164.37,stop,3,-1,164.96
+2026-12-11,TXRH,Consumer Discretionary,Mid cap,long,Uptrend pullback,73,mixed,limit,189.69,184.55,199.98,closed,2026-12-14,189.69,2026-12-15,184.55,stop,1,-1,180.6
+2026-12-11,VNT,Information Technology,Mid cap,long,Uptrend pullback,73,mixed,limit,43.89,42.49,46.68,closed,2026-12-14,43.89,2026-12-15,42.49,stop,1,-1,41.61
+2026-12-11,AOS,Industrials,Large cap,long,Uptrend pullback,72,mixed,limit,64.28,62.55,67.74,closed,2026-12-14,64.28,2026-12-15,62.55,stop,1,-1,60.91
+2026-12-11,EL,Consumer Staples,Large cap,long,Uptrend pullback,72,mixed,limit,109.16,105.15,117.19,closed,2026-12-14,109.16,2026-12-16,105.15,stop,2,-1,105.5
+2026-12-11,FANG,Energy,Large cap,short,Breakdown,72,mixed,stop,169.62,174.93,159.02,open,2026-12-14,169.62,,,,4,,169.85
+2026-12-11,FHN,Financials,Mid cap,short,Breakdown,72,mixed,stop,20.19,20.73,19.1,open,2026-12-14,20.19,,,,4,,20.19
+2026-12-11,FNB,Financials,Mid cap,short,Breakdown,72,mixed,stop,15.24,15.74,14.26,open,2026-12-14,15.24,,,,4,,15.03
+2026-12-11,GXO,Industrials,Mid cap,long,Uptrend pullback,72,mixed,limit,56.58,54.81,60.12,closed,2026-12-14,56.58,2026-12-15,54.81,stop,1,-1,54.3
+2026-12-11,HAL,Energy,Large cap,short,Breakdown,72,mixed,stop,27.76,30.31,22.64,open,2026-12-14,27.76,,,,4,,29.4
+2026-12-11,HD,Consumer Discretionary,Large cap,long,Uptrend pullback,72,mixed,limit,346.02,337.96,362.15,closed,2026-12-14,346.02,2026-12-15,337.96,stop,1,-1,330.34
+2026-12-11,IR,Industrials,Large cap,long,Uptrend pullback,72,mixed,limit,85.06,82.07,91.03,closed,2026-12-14,85.06,2026-12-15,82.07,stop,1,-1,80.83
+2026-12-11,PR,Energy,Mid cap,short,Breakdown,72,mixed,stop,19.27,20.86,16.1,open,2026-12-14,19.27,,,,4,,19.68
+2026-12-11,SCI,Consumer Discretionary,Mid cap,short,Downtrend rally,72,mixed,limit,72.76,75.2,67.89,open,2026-12-14,72.95,,,,4,,73.5
+2026-12-11,ZION,Financials,Mid cap,short,Breakdown,72,mixed,stop,55.54,57.26,52.1,open,2026-12-14,55.54,,,,4,,55.6
+2026-12-11,AMGN,Health Care,Large cap,long,Uptrend pullback,71,mixed,limit,472.32,460.64,495.68,closed,2026-12-14,472.32,2026-12-16,460.64,stop,2,-1,466.91
+2026-12-11,ARMK,Consumer Discretionary,Mid cap,long,Uptrend pullback,71,mixed,limit,58.65,56.99,61.98,open,2026-12-14,58.65,,,,4,,59.47
+2026-12-11,CVLT,Information Technology,Mid cap,long,Uptrend pullback,71,mixed,limit,169.3,161,185.9,closed,2026-12-14,169.3,2026-12-15,161,stop,1,-1,167.17
+2026-12-11,DD,Industrials,Large cap,long,Uptrend pullback,71,mixed,limit,154.78,150.5,163.33,closed,2026-12-14,154.78,2026-12-15,150.5,stop,1,-1,148.79
+2026-12-11,FBIN,Industrials,Mid cap,long,Uptrend pullback,71,mixed,limit,47.79,45.76,51.85,closed,2026-12-14,47.79,2026-12-15,45.76,stop,1,-1,44.66
+2026-12-11,HCA,Health Care,Large cap,long,Uptrend pullback,71,mixed,limit,481.3,454.66,534.59,open,2026-12-14,481.3,,,,4,,490.26
+2026-12-11,PVH,Consumer Discretionary,Mid cap,long,Uptrend pullback,71,mixed,limit,94.23,90.2,102.29,closed,2026-12-14,94.23,2026-12-15,90.2,stop,1,-1,89.86
+2026-12-11,SLB,Energy,Large cap,short,Breakdown,71,mixed,stop,43.93,45.67,40.44,open,2026-12-14,43.93,,,,4,,44.82
+2026-12-11,TXCP,Financials,Mid cap,short,Breakdown,71,mixed,stop,84.09,87.66,76.96,closed,2026-12-14,84.09,2026-12-14,87.66,stop,0,-1,82
+2026-12-11,ALLE,Industrials,Large cap,long,Uptrend pullback,70,mixed,limit,186.15,180.9,196.64,closed,2026-12-14,186.15,2026-12-15,180.9,stop,1,-1,178.79
+2026-12-11,AMH,Real Estate,Mid cap,long,Uptrend pullback,70,mixed,limit,33.16,32.53,34.42,open,2026-12-14,33.09,,,,4,,32.82
+2026-12-11,BALL,Materials,Large cap,long,Uptrend pullback,70,mixed,limit,64.75,63.12,68.02,closed,2026-12-14,64.75,2026-12-15,63.12,stop,1,-1,62.49
+2026-12-11,BDX,Health Care,Large cap,long,Uptrend pullback,70,mixed,limit,209.73,202.49,224.22,closed,2026-12-14,209.73,2026-12-16,201.93,stop (gap),2,-1.08,207.59
+2026-12-11,CHYM,Financials,Mid cap,long,Uptrend pullback,70,mixed,limit,33.84,32.38,36.76,open,2026-12-14,33.84,,,,4,,33.98
+2026-12-11,DLTR,Consumer Staples,Large cap,long,Uptrend pullback,70,mixed,limit,147.88,141.83,159.98,closed,2026-12-14,147.88,2026-12-16,141.548,stop (gap),2,-1.05,146.71
+2026-12-11,HL,Materials,Mid cap,short,Downtrend rally,70,mixed,limit,12.14,13.65,9.12,open,2026-12-14,12.14,,,,4,,11.7
+2026-12-11,POR,Utilities,Mid cap,short,Breakdown,70,mixed,stop,43.92,45.85,40.05,open,2026-12-16,43.85,,,,2,,44.24
+2026-12-11,RL,Consumer Discretionary,Large cap,long,Uptrend pullback,70,mixed,limit,390.64,373.22,425.48,closed,2026-12-14,390.64,2026-12-16,372.6,stop (gap),2,-1.04,383.36
+2026-12-11,ROIV,Health Care,Mid cap,long,Uptrend pullback,70,mixed,limit,43.69,42.03,47,closed,2026-12-14,43.69,2026-12-18,41.55,stop (gap),4,-1.29,41.68
+2026-12-11,SHW,Materials,Large cap,long,Uptrend pullback,70,mixed,limit,351.96,342.15,371.59,closed,2026-12-14,351.96,2026-12-14,342.15,stop,0,-1,343.46
+2026-12-11,SPG,Real Estate,Large cap,long,Uptrend pullback,70,mixed,limit,227.78,223.89,235.56,closed,2026-12-14,227.78,2026-12-15,223.89,stop,1,-1,220.03
+2026-12-11,TDY,Information Technology,Large cap,long,Uptrend pullback,70,mixed,limit,656.27,637.68,693.46,closed,2026-12-14,656.27,2026-12-16,637.68,stop,2,-1,644.15
+2026-12-11,UMBF,Financials,Mid cap,short,Breakdown,70,mixed,stop,115.36,120.13,105.83,open,2026-12-14,115.36,,,,4,,114.57
+2026-12-11,BXP,Real Estate,Large cap,long,Uptrend pullback,69,mixed,limit,63.02,60.78,67.49,closed,2026-12-14,63.02,2026-12-17,60.59,stop (gap),3,-1.08,62.83
+2026-12-11,CTAS,Industrials,Large cap,long,Uptrend pullback,69,mixed,limit,223.09,218.24,232.79,closed,2026-12-14,223.09,2026-12-15,218.24,stop,1,-1,216.53
+2026-12-11,GATX,Industrials,Mid cap,long,Uptrend pullback,69,mixed,limit,185.78,180.57,196.2,closed,2026-12-14,185.78,2026-12-14,180.57,stop,0,-1,180.47
+2026-12-11,JLL,Real Estate,Mid cap,long,Uptrend pullback,69,mixed,limit,361.32,349.86,384.23,closed,2026-12-14,361.32,2026-12-14,349.86,stop,0,-1,343.69
+2026-12-11,MP,Materials,Mid cap,short,Downtrend rally,69,mixed,limit,35.23,40.67,24.35,open,2026-12-14,35.23,,,,4,,35.11
+2026-12-11,PNC,Financials,Large cap,short,Breakdown,69,mixed,stop,197.16,202.64,186.2,open,2026-12-14,197.16,,,,4,,199.09
+2026-12-11,ZBH,Health Care,Large cap,long,Uptrend pullback,69,mixed,limit,106.69,103.4,113.27,closed,2026-12-14,106.69,2026-12-16,103.4,stop,2,-1,104.15
+2026-12-11,DG,Consumer Staples,Large cap,long,Uptrend pullback,68,mixed,limit,138.26,130.55,153.67,open,2026-12-14,138.26,,,,4,,141.21
+2026-12-11,FERG,Industrials,Large cap,long,Uptrend pullback,68,mixed,limit,248.33,240.18,264.63,closed,2026-12-14,248.33,2026-12-15,240.18,stop,1,-1,237.19
+2026-12-11,FHI,Financials,Mid cap,long,Uptrend pullback,68,mixed,limit,60.52,58.71,64.13,closed,2026-12-14,60.52,2026-12-14,58.71,stop,0,-1,58.55
+2026-12-11,GM,Consumer Discretionary,Large cap,long,Uptrend pullback,68,mixed,limit,84.13,80.08,92.22,open,2026-12-14,84.13,,,,4,,85.1
+2026-12-11,LPX,Industrials,Mid cap,long,Uptrend pullback,68,mixed,limit,76.87,73.75,83.12,closed,2026-12-14,76.87,2026-12-15,73.75,stop,1,-1,71.94
+2026-12-11,PFG,Financials,Large cap,short,Breakdown,68,mixed,stop,88.87,98.15,70.33,expired,,,2026-12-16,,,,,92.41
+2026-12-11,ULTA,Consumer Discretionary,Large cap,long,Uptrend pullback,68,mixed,limit,637.04,614.67,681.78,closed,2026-12-14,637.04,2026-12-15,614.67,stop,1,-1,599.195
+2026-12-11,DINO,Energy,Mid cap,short,Breakdown,67,mixed,stop,81.05,84.93,73.28,closed,2026-12-15,81.05,2026-12-17,84.93,stop,2,-1,85.74
+2026-12-11,EXPD,Industrials,Large cap,long,Uptrend pullback,67,mixed,limit,201.22,196.32,211.03,closed,2026-12-14,201.22,2026-12-15,196.32,stop,1,-1,193.57
+2026-12-11,GKOS,Health Care,Mid cap,long,Uptrend pullback,67,mixed,limit,255.85,244.09,279.37,open,2026-12-14,255.85,,,,4,,267.19
+2026-12-11,ITT,Industrials,Mid cap,long,Uptrend pullback,67,mixed,limit,224.82,217.89,238.68,closed,2026-12-14,224.82,2026-12-15,217.89,stop,1,-1,218
+2026-12-11,MRSH,Financials,Large cap,long,Uptrend pullback,67,mixed,limit,210.65,205.35,221.26,closed,2026-12-14,210.65,2026-12-15,205.35,stop,1,-1,205.82
+2026-12-11,MSA,Industrials,Mid cap,long,Uptrend pullback,67,mixed,limit,185.41,180.26,195.71,closed,2026-12-14,185.41,2026-12-16,180.26,stop,2,-1,181.7
+2026-12-11,MUR,Energy,Mid cap,short,Breakdown,67,mixed,stop,27.36,30.42,21.23,open,2026-12-14,27.36,,,,4,,27.8
+2026-12-11,OVV,Energy,Mid cap,short,Breakdown,67,mixed,stop,55.36,59.81,46.45,open,2026-12-14,55.36,,,,4,,55.53
+2026-12-11,PK,Real Estate,Mid cap,long,Uptrend pullback,67,mixed,limit,16.87,16.42,17.76,closed,2026-12-14,16.87,2026-12-14,16.42,stop,0,-1,16.29
+2026-12-11,RKLB,,Large cap,short,Downtrend rally,67,mixed,limit,55.84,60.9,45.73,open,2026-12-14,58.06,,,,4,,59.93
+2026-12-11,THC,Health Care,Mid cap,long,Uptrend pullback,67,mixed,limit,283.36,263.06,323.95,open,2026-12-15,283.36,,,,3,,297.24
+2026-12-11,CCK,Materials,Mid cap,long,Uptrend pullback,66,mixed,limit,123.38,119.62,130.89,closed,2026-12-14,123.38,2026-12-15,119.62,stop,1,-1,118.54
+2026-12-11,CR,Industrials,Mid cap,long,Uptrend pullback,66,mixed,limit,219.09,211.88,233.5,open,2026-12-14,219.09,,,,4,,224.84
+2026-12-10,BHF,Financials,Mid cap,short,Breakdown,81,mixed,stop,31.45,36.81,20.74,open,2026-12-11,31,,,,5,,27.83
+2026-12-10,RH,Consumer Discretionary,Mid cap,short,Breakdown,81,mixed,stop,82.33,89.98,67.05,closed,2026-12-11,77.225,2026-12-14,64.1,target (gap),1,1.03,58.07
+2026-12-10,ALNY,,Large cap,short,Downtrend rally,80,mixed,limit,173.52,184.76,151.05,open,2026-12-11,174.22,,,,5,,172.37
+2026-12-10,CAH,Health Care,Large cap,long,Uptrend pullback,80,mixed,limit,267.83,261.82,279.85,closed,2026-12-11,267.83,2026-12-15,261.82,stop,2,-1,263.89
+2026-12-10,FIS,Financials,Large cap,short,Breakdown,78,mixed,stop,23.25,24.86,20.02,open,2026-12-11,23.25,,,,5,,24.19
+2026-12-10,BF.B,Consumer Staples,Large cap,long,Uptrend pullback,77,mixed,limit,28.97,28,30.91,closed,2026-12-11,28.97,2026-12-15,28,stop,2,-1,28.02
+2026-12-10,BTSG,Health Care,Mid cap,long,Uptrend pullback,77,mixed,limit,68.06,65.53,73.12,closed,2026-12-11,68.06,2026-12-11,65.53,stop,0,-1,66.18
+2026-12-10,AGCO,Industrials,Mid cap,short,Breakdown,76,mixed,stop,95.37,99.52,87.08,open,2026-12-15,95.37,,,,3,,95.46
+2026-12-10,COF,Financials,Large cap,short,Breakdown,75,mixed,stop,168.52,175.57,154.42,open,2026-12-14,168.52,,,,4,,170.95
+2026-12-10,HCA,Health Care,Large cap,long,Uptrend pullback,75,mixed,limit,477.13,454.53,522.33,open,2026-12-14,477.13,,,,4,,490.26
+2026-12-10,IESC,Industrials,Mid cap,short,Downtrend rally,75,mixed,limit,178.05,192.71,148.72,open,2026-12-11,180.37,,,,5,,184
+2026-12-10,MKSI,Information Technology,Mid cap,short,Downtrend rally,75,mixed,limit,191.76,207.41,160.47,closed,2026-12-11,194.58,2026-12-17,214.22,stop (gap),4,-1.53,217.62
+2026-12-10,MMS,Industrials,Mid cap,long,Uptrend pullback,75,mixed,limit,64.31,62.04,68.84,closed,2026-12-11,64.31,2026-12-16,61.18,stop (gap),3,-1.38,59.88
+2026-12-10,NOVT,Information Technology,Mid cap,short,Downtrend rally,75,mixed,limit,120.04,126.67,106.79,closed,2026-12-11,120.04,2026-12-16,126.67,stop,3,-1,129.35
+2026-12-10,IPGP,Information Technology,Mid cap,short,Downtrend rally,74,mixed,limit,66.74,70.63,58.96,closed,2026-12-11,67.08,2026-12-17,71.09,stop (gap),4,-1.13,69.12
+2026-12-10,SFM,Consumer Staples,Mid cap,short,Downtrend rally,74,mixed,limit,50.28,52.42,46,closed,2026-12-11,50.49,2026-12-16,46,target,3,2.33,46.59
+2026-12-10,SF,Financials,Mid cap,short,Breakdown,73,mixed,stop,62.77,66.39,55.51,open,2026-12-11,62.77,,,,5,,63.59
+2026-12-10,COHR,Information Technology,Large cap,short,Downtrend rally,72,mixed,limit,239.19,262.34,192.89,closed,2026-12-11,239.19,2026-12-14,262.34,stop,1,-1,252.12
+2026-12-10,FN,Information Technology,Mid cap,short,Downtrend rally,72,mixed,limit,325.8,354.53,268.34,closed,2026-12-11,325.8,2026-12-16,354.53,stop,3,-1,361.38
+2026-12-10,MTSI,Information Technology,Mid cap,short,Downtrend rally,72,mixed,limit,217.4,236.37,179.45,closed,2026-12-11,218.69,2026-12-14,236.37,stop,1,-1,231.4
+2026-12-10,WHR,Consumer Discretionary,Mid cap,short,Breakdown,72,mixed,stop,20.34,22.52,15.97,closed,2026-12-14,20.34,2026-12-18,22.52,stop,4,-1,22.18
+2026-12-10,ANF,Consumer Discretionary,Mid cap,long,Uptrend pullback,71,mixed,limit,178.24,168.3,198.12,open,2026-12-11,178.14,,,,5,,178.99
+2026-12-10,NVT,Industrials,Mid cap,short,Downtrend rally,71,mixed,limit,109.13,116.6,94.19,closed,2026-12-11,109.4,2026-12-16,116.6,stop,3,-1,115.46
+2026-12-10,THC,Health Care,Mid cap,long,Uptrend pullback,71,mixed,limit,278.48,263.07,309.31,expired,,,2026-12-15,,,,,282.75
+2026-12-10,ABBV,Health Care,Large cap,long,Uptrend pullback,70,mixed,limit,293.04,285.55,308.02,closed,2026-12-11,292.98,2026-12-15,285.55,stop,2,-1,280.53
+2026-12-10,BE,Industrials,Large cap,short,Downtrend rally,70,mixed,limit,180.31,203.41,134.1,closed,2026-12-11,180.31,2026-12-17,203.41,stop,4,-1,212.21
+2026-12-10,CW,Industrials,Mid cap,short,Downtrend rally,70,mixed,limit,472.2,487.53,441.55,closed,2026-12-11,473.11,2026-12-14,487.53,stop,1,-1,484.04
+2026-12-10,DG,Consumer Staples,Large cap,long,Uptrend pullback,70,mixed,limit,134.83,130.27,143.95,expired,,,2026-12-15,,,,,137.2
+2026-12-10,DOCN,Information Technology,Mid cap,short,Downtrend rally,70,mixed,limit,75.82,83.16,61.15,closed,2026-12-14,75.82,2026-12-17,83.16,stop,3,-1,83.75
+2026-12-10,EME,Industrials,Large cap,short,Downtrend rally,70,mixed,limit,631.23,676.37,540.94,closed,2026-12-11,633.51,2026-12-17,676.37,stop,4,-1,681.35
+2026-12-10,HL,Materials,Mid cap,short,Downtrend rally,70,mixed,limit,12.33,13.65,9.69,open,2026-12-11,12.53,,,,5,,11.7
+2026-12-10,LITE,Information Technology,Large cap,short,Downtrend rally,70,mixed,limit,552.6,612.63,432.54,closed,2026-12-11,552.6,2026-12-14,612.63,stop,1,-1,575.05
+2026-12-10,NOV,Energy,Mid cap,short,Downtrend rally,70,mixed,limit,17.76,18.85,15.59,expired,,,2026-12-15,,,,,16.36
+2026-12-10,SITM,Information Technology,Mid cap,short,Downtrend rally,70,mixed,limit,135.91,148.86,110.01,closed,2026-12-11,135.91,2026-12-14,148.86,stop,1,-1,141.07
+2026-12-10,STX,Information Technology,Large cap,short,Downtrend rally,70,mixed,limit,504.57,558.58,396.55,closed,2026-12-11,506.005,2026-12-16,558.58,stop,3,-1,567.56
+2026-12-10,UAL,Industrials,Large cap,short,Downtrend rally,70,mixed,limit,102.15,108.16,90.12,closed,2026-12-11,107.265,2026-12-11,108.16,stop,0,-1,113.19
+2026-12-10,WDC,Information Technology,Large cap,short,Downtrend rally,70,mixed,limit,296.74,328.06,234.09,closed,2026-12-11,297,2026-12-15,328.06,stop,2,-1,313.16
+2026-12-10,AEIS,Information Technology,Mid cap,short,Downtrend rally,69,mixed,limit,206.33,221.32,176.36,closed,2026-12-11,208.21,2026-12-16,221.39,stop (gap),3,-1.01,219.28
+2026-12-10,CDE,Materials,Mid cap,short,Downtrend rally,69,mixed,limit,12.59,13.98,9.81,open,2026-12-11,12.92,,,,5,,12.6
+2026-12-10,CRWV,,Large cap,short,Downtrend rally,69,mixed,limit,43.93,49.32,33.16,closed,2026-12-11,44.555,2026-12-17,49.98,stop (gap),4,-1.14,51.61
+2026-12-10,DASH,Consumer Discretionary,Large cap,short,Downtrend rally,69,mixed,limit,166.38,178.04,143.06,open,2026-12-11,169.19,,,,5,,171.67
+2026-12-10,EAT,Consumer Discretionary,Mid cap,long,Uptrend pullback,69,mixed,limit,206.26,194.33,230.12,open,2026-12-15,206.26,,,,3,,212.43
+2026-12-10,HUM,Health Care,Large cap,long,Uptrend pullback,69,mixed,limit,425.25,406.96,461.83,closed,2026-12-11,425.08,2026-12-14,406.96,stop,1,-1,408.82
+2026-12-10,KEYS,Information Technology,Large cap,short,Downtrend rally,69,mixed,limit,287.78,305.29,252.77,closed,2026-12-11,288.5,2026-12-14,305.29,stop,1,-1,303.38
+2026-12-10,LFUS,Information Technology,Mid cap,short,Downtrend rally,69,mixed,limit,366.93,391.18,318.44,closed,2026-12-11,366.93,2026-12-17,391.18,stop,4,-1,392.71
+2026-12-10,MTZ,Industrials,Mid cap,short,Downtrend rally,69,mixed,limit,165.69,183.72,129.62,closed,2026-12-11,167.01,2026-12-17,183.72,stop,4,-1,186.99
+2026-12-10,SCHW,Financials,Large cap,short,Downtrend rally,69,mixed,limit,92.46,95.66,86.07,expired,,,2026-12-15,,,,,89.12
+2026-12-10,ALK,Industrials,Mid cap,short,Downtrend rally,68,mixed,limit,35.06,36.95,31.29,closed,2026-12-11,37.01,2026-12-11,36.95,stop,0,1,39.09
+2026-12-10,BWXT,Industrials,Mid cap,short,Downtrend rally,68,mixed,limit,126.24,136.91,104.91,open,2026-12-11,128.01,,,,5,,136.01
+2026-12-10,KHC,Consumer Staples,Large cap,long,Uptrend pullback,68,mixed,limit,25,23.99,27.03,closed,2026-12-11,25,2026-12-15,23.99,stop,2,-1,23.64
+2026-12-10,VST,Utilities,Large cap,short,Downtrend rally,68,mixed,limit,131.62,139.87,115.11,closed,2026-12-11,134.745,2026-12-18,139.87,stop,5,-1,139.86
+2026-12-10,ZION,Financials,Mid cap,short,Breakdown,68,mixed,stop,56.81,59.29,51.84,open,2026-12-11,56.63,,,,5,,55.6
+2026-12-10,BKNG,Consumer Discretionary,Large cap,short,Downtrend rally,67,mixed,limit,151.16,157.63,138.21,closed,2026-12-11,154.51,2026-12-11,157.63,stop,0,-1,155.47
+2026-12-10,CVS,Health Care,Large cap,short,Downtrend rally,67,mixed,limit,82.05,86.48,73.18,expired,,,2026-12-15,,,,,77.87
+2026-12-10,GKOS,Health Care,Mid cap,long,Uptrend pullback,67,mixed,limit,254.74,243.34,277.53,open,2026-12-11,250.92,,,,5,,267.19
+2026-12-10,GMED,Health Care,Mid cap,short,Downtrend rally,67,mixed,limit,73.57,76.53,67.64,closed,2026-12-11,74.43,2026-12-11,76.53,stop,0,-1,78.14
+2026-12-10,GNTX,Consumer Discretionary,Mid cap,short,Downtrend rally,67,mixed,limit,19.62,20.13,18.59,closed,2026-12-11,19.735,2026-12-11,20.13,stop,0,-1,20.06
+2026-12-10,KLAC,Information Technology,Large cap,short,Downtrend rally,67,mixed,limit,136.25,146.91,114.93,closed,2026-12-11,138.75,2026-12-17,148.47,stop (gap),4,-1.19,151.3
+2026-12-10,PH,Industrials,Large cap,short,Downtrend rally,67,mixed,limit,924.22,972.81,827.05,open,2026-12-11,924.22,,,,5,,939.69
+2026-12-10,ROK,Industrials,Large cap,short,Downtrend rally,67,mixed,limit,384.37,403.59,345.93,open,2026-12-11,384.37,,,,5,,398.15
+2026-12-10,SLAB,Information Technology,Mid cap,long,Breakout,67,mixed,stop,225.58,222.73,231.27,open,2026-12-15,225.58,,,,3,,225.84
+2026-12-10,VIAV,Information Technology,Mid cap,short,Downtrend rally,67,mixed,limit,30.3,33.42,24.07,closed,2026-12-11,30.3,2026-12-16,33.42,stop,3,-1,33.27
+2026-12-10,RF,Financials,Large cap,short,Breakdown,66,mixed,stop,24.91,26.05,22.61,open,2026-12-11,24.82,,,,5,,24.13
+2026-12-10,RKLB,,Large cap,short,Downtrend rally,66,mixed,limit,56.67,61.06,47.89,open,2026-12-11,56.95,,,,5,,59.93
+2026-12-10,RMBS,Information Technology,Mid cap,short,Downtrend rally,66,mixed,limit,77.88,83.79,66.06,closed,2026-12-11,77.93,2026-12-14,83.79,stop,1,-1,80.15
+2026-12-10,SANM,Information Technology,Mid cap,short,Downtrend rally,66,mixed,limit,156.67,167.55,134.91,closed,2026-12-11,157.28,2026-12-16,172.56,stop (gap),3,-1.49,172.57
+2026-12-10,UMBF,Financials,Mid cap,short,Breakdown,66,mixed,stop,118.03,121.84,110.4,open,2026-12-11,117.66,,,,5,,114.57
+2026-12-10,WFRD,Energy,Mid cap,short,Downtrend rally,66,mixed,limit,78.86,84.93,66.71,expired,,,2026-12-15,,,,,75.27
+2026-12-10,ALGM,Information Technology,Mid cap,short,Downtrend rally,65,mixed,limit,29.04,31.17,24.76,closed,2026-12-11,29.16,2026-12-17,31.96,stop (gap),4,-1.39,34.59
+2026-12-10,BDC,Information Technology,Mid cap,short,Downtrend rally,65,mixed,limit,101.21,108.91,85.8,open,2026-12-11,101.37,,,,5,,103.5
+2026-12-10,IBKR,Financials,Large cap,short,Downtrend rally,65,mixed,limit,77.33,82.13,67.72,closed,2026-12-11,77.33,2026-12-18,82.13,stop,5,-1,81.37
+2026-12-10,KEX,Industrials,Mid cap,short,Downtrend rally,65,mixed,limit,127.59,136.7,109.36,expired,,,2026-12-15,,,,,120.8
+2026-12-10,KNF,Materials,Mid cap,short,Downtrend rally,65,mixed,limit,52.6,56.48,44.83,open,2026-12-11,53.34,,,,5,,50.99
+2026-12-10,MP,Materials,Mid cap,short,Downtrend rally,65,mixed,limit,36.29,40.68,27.51,open,2026-12-11,36.54,,,,5,,35.11
+2026-12-10,PWR,Industrials,Large cap,short,Downtrend rally,65,mixed,limit,598.57,651.66,492.39,closed,2026-12-11,599.23,2026-12-17,651.66,stop,4,-1,652.51
+2026-12-10,SAIA,Industrials,Mid cap,short,Downtrend rally,65,mixed,limit,315.28,339.94,265.96,open,2026-12-11,315.28,,,,5,,312.3
+2026-12-10,ST,Industrials,Mid cap,short,Downtrend rally,65,mixed,limit,36.97,39.38,32.14,open,2026-12-11,37.09,,,,5,,37.8
+2026-12-10,STRL,Industrials,Mid cap,short,Downtrend rally,65,mixed,limit,274.62,305.56,212.73,closed,2026-12-11,279.49,2026-12-17,317.32,stop (gap),4,-1.45,318.27
+2026-12-10,XYL,Industrials,Large cap,short,Downtrend rally,65,mixed,limit,96.09,101.15,85.97,open,2026-12-11,96.96,,,,5,,94.58
+2026-12-10,CF,Materials,Large cap,short,Downtrend rally,64,mixed,limit,115.57,120.4,105.91,expired,,,2026-12-15,,,,,106.04
+2026-12-10,EQIX,Real Estate,Large cap,short,Downtrend rally,64,mixed,limit,978.38,1027.69,879.76,closed,2026-12-11,985.995,2026-12-16,1027.69,stop,3,-1,1034.4
+2026-12-10,FANG,Energy,Large cap,short,Downtrend rally,63,mixed,limit,180.5,185.39,170.72,expired,,,2026-12-15,,,,,162.85
+2026-12-10,PCAR,Industrials,Large cap,short,Downtrend rally,63,mixed,limit,106.75,112.68,94.88,open,2026-12-11,107.08,,,,5,,103.61
+2026-12-10,PPL,Utilities,Large cap,short,Breakdown,63,mixed,stop,33.67,34.64,31.74,open,2026-12-11,33.67,,,,5,,32.83
+2026-12-10,REXR,Real Estate,Mid cap,short,Breakdown,63,mixed,stop,34.73,36.11,31.95,closed,2026-12-11,34.73,2026-12-14,36.11,stop,1,-1,35.97
+2026-12-10,TKR,Industrials,Mid cap,short,Downtrend rally,63,mixed,limit,105.35,111.23,93.59,open,2026-12-11,105.55,,,,5,,105.39
+2026-12-10,EWBC,Financials,Mid cap,short,Breakdown,62,mixed,stop,112.95,117.89,103.08,open,2026-12-11,112.76,,,,5,,113.71
+2026-12-10,MOG.A,Industrials,Mid cap,short,Downtrend rally,62,mixed,limit,329.5,351.01,286.48,open,2026-12-11,329.5,,,,5,,333.71
+2026-12-10,NTRS,Financials,Large cap,short,Breakdown,62,mixed,stop,154.9,160.76,143.16,open,2026-12-11,154.9,,,,5,,155.26
+2026-12-10,FLR,Industrials,Mid cap,short,Downtrend rally,61,mixed,limit,48.12,52.54,39.28,open,2026-12-11,48.42,,,,5,,51.46
+2026-12-10,HUBB,Industrials,Large cap,short,Downtrend rally,61,mixed,limit,418.48,447.18,361.08,open,2026-12-11,419.59,,,,5,,435.4
+2026-12-10,DTM,Energy,Mid cap,short,Downtrend rally,60,mixed,limit,118.31,123.74,107.45,open,2026-12-15,118.31,,,,3,,121.59
+2026-12-10,GWRE,Information Technology,Mid cap,short,Breakdown,60,mixed,stop,130.14,137.92,114.59,open,2026-12-11,130.14,,,,5,,133.28
+2026-12-10,EXE,Energy,Large cap,short,Downtrend rally,58,mixed,limit,84.66,86.92,80.13,expired,,,2026-12-15,,,,,80.66
+2026-12-10,MTN,Consumer Discretionary,Mid cap,short,Breakdown,58,mixed,stop,131.58,141.37,112,open,2026-12-14,131.58,,,,4,,126.72
+2026-12-10,SSB,Financials,Mid cap,short,Breakdown,58,mixed,stop,90.62,93.64,84.57,closed,2026-12-11,90.32,2026-12-16,84.57,target,3,1.73,85.31
+2026-12-10,LSTR,Industrials,Mid cap,short,Downtrend rally,57,mixed,limit,151.11,164.1,125.13,open,2026-12-11,151.11,,,,5,,145.32
+2026-12-10,PFG,Financials,Large cap,short,Breakdown,57,mixed,stop,97.79,106.03,81.3,open,2026-12-11,95.03,,,,5,,95.77
+2026-12-10,CRBG,Financials,Mid cap,short,Breakdown,56,mixed,stop,30.91,33.9,24.92,open,2026-12-11,30.83,,,,5,,31.63
+2026-12-10,LUV,Industrials,Large cap,short,Breakdown,55,mixed,stop,40.52,43.42,34.73,expired,,,2026-12-15,,,,,42.34
+2026-12-09,CART,Consumer Staples,Mid cap,long,Uptrend pullback,80,mixed,limit,56.67,55.59,58.84,closed,2026-12-10,56.41,2026-12-16,55.59,stop,4,-1,56.81
+2026-12-09,CHDN,Consumer Discretionary,Mid cap,long,Uptrend pullback,80,mixed,limit,95.83,93.03,101.43,closed,2026-12-10,94.84,2026-12-11,93.03,stop,1,-1,92.5
+2026-12-09,TLN,Utilities,Mid cap,long,Uptrend pullback,80,mixed,limit,378.56,357.42,420.84,closed,2026-12-10,371.22,2026-12-11,357.42,stop,1,-1,360.81
+2026-12-09,FCFS,Financials,Mid cap,short,Downtrend rally,79,mixed,limit,175.04,183.07,158.98,closed,2026-12-10,175.04,2026-12-14,183.07,stop,2,-1,177.04
+2026-12-09,FAST,Industrials,Large cap,long,Uptrend pullback,77,mixed,limit,53.44,52.11,56.09,closed,2026-12-10,52.99,2026-12-10,52.11,stop,0,-1,51.69
+2026-12-09,NXPI,Information Technology,Large cap,long,Uptrend pullback,77,mixed,limit,262.06,246.67,292.84,closed,2026-12-10,257.39,2026-12-14,246.67,stop,2,-1,240.55
+2026-12-09,ADBE,Information Technology,Large cap,short,Breakdown,76,mixed,stop,206.2,220.78,177.06,open,2026-12-10,197.71,,,,6,,205.09
+2026-12-09,BLK,Financials,Large cap,long,Uptrend pullback,76,mixed,limit,1139.51,1105.07,1208.4,closed,2026-12-10,1123.35,2026-12-10,1105.07,stop,0,-1,1091.06
+2026-12-09,CHWY,Consumer Discretionary,Mid cap,long,Breakout,76,mixed,stop,27.31,24.18,33.58,open,2026-12-14,27.31,,,,4,,26.31
+2026-12-09,ICE,Financials,Large cap,long,Breakout,76,mixed,stop,185.13,180.61,194.17,expired,,,2026-12-14,,,,,177.43
+2026-12-09,LIN,Materials,Large cap,long,Uptrend pullback,76,mixed,limit,519.96,510.76,538.35,closed,2026-12-10,512.08,2026-12-10,510.76,stop,0,-1,507.98
+2026-12-09,NBIX,Health Care,Mid cap,long,Uptrend pullback,76,mixed,limit,168.93,161.67,183.44,closed,2026-12-10,166.92,2026-12-16,161.67,stop,4,-1,160.06
+2026-12-09,RRC,Energy,Mid cap,long,Uptrend pullback,76,mixed,limit,50.28,48.47,53.91,closed,2026-12-10,50.28,2026-12-11,48.47,stop,1,-1,48.24
+2026-12-09,SSD,Industrials,Mid cap,long,Uptrend pullback,76,mixed,limit,195.2,189.59,206.42,closed,2026-12-10,192.88,2026-12-10,189.59,stop,0,-1,187.1
+2026-12-09,CXT,Information Technology,Mid cap,long,Uptrend pullback,75,mixed,limit,55.97,53.62,60.67,closed,2026-12-10,55.26,2026-12-15,53.62,stop,3,-1,52.4
+2026-12-09,DASH,Consumer Discretionary,Large cap,short,Downtrend rally,75,mixed,limit,172.51,183.81,149.9,open,2026-12-11,172.51,,,,5,,171.67
+2026-12-09,ABBV,Health Care,Large cap,long,Uptrend pullback,74,mixed,limit,291.54,285.26,304.09,closed,2026-12-10,290.3,2026-12-15,285.26,stop,3,-1,280.53
+2026-12-09,CCI,Real Estate,Large cap,long,Uptrend pullback,74,mixed,limit,87.26,83.64,94.5,open,2026-12-10,87.26,,,,6,,90.03
+2026-12-09,HAL,Energy,Large cap,short,Downtrend rally,74,mixed,limit,31.47,32.43,29.55,expired,,,2026-12-14,,,,,26.79
+2026-12-09,CASY,Consumer Staples,Large cap,long,Breakout,73,mixed,stop,742.62,685.48,856.91,open,2026-12-10,742.62,,,,6,,775.7
+2026-12-09,CGNX,Information Technology,Mid cap,short,Downtrend rally,73,mixed,limit,48.79,51.2,43.97,open,2026-12-10,48.79,,,,6,,49.33
+2026-12-09,CMC,Materials,Mid cap,short,Downtrend rally,73,mixed,limit,59.91,62.62,54.49,expired,,,2026-12-14,,,,,54
+2026-12-09,SWX,Utilities,Mid cap,long,Uptrend pullback,73,mixed,limit,88.63,86.47,92.94,closed,2026-12-10,87.6,2026-12-10,86.47,stop,0,-1,85.62
+2026-12-09,AOS,Industrials,Large cap,long,Uptrend pullback,72,mixed,limit,65.47,63.79,68.83,closed,2026-12-10,64.71,2026-12-10,63.79,stop,0,-1,63.58
+2026-12-09,CUZ,Real Estate,Mid cap,long,Uptrend pullback,72,mixed,limit,29.74,28.82,31.57,closed,2026-12-10,29.47,2026-12-16,28.82,stop,4,-1,28.92
+2026-12-09,FBIN,Industrials,Mid cap,long,Uptrend pullback,72,mixed,limit,47.99,45.78,52.41,closed,2026-12-10,47.99,2026-12-15,45.78,stop,3,-1,44.66
+2026-12-09,H,Consumer Discretionary,Mid cap,long,Breakout,72,mixed,stop,198.45,191.58,212.21,expired,,,2026-12-14,,,,,190.42
+2026-12-09,HD,Consumer Discretionary,Large cap,long,Uptrend pullback,72,mixed,limit,350.62,342.45,366.95,closed,2026-12-10,349.25,2026-12-10,342.45,stop,0,-1,345.15
+2026-12-09,HUM,Health Care,Large cap,long,Uptrend pullback,72,mixed,limit,424,405.96,460.08,closed,2026-12-10,424,2026-12-14,405.96,stop,2,-1,408.82
+2026-12-09,ITW,Industrials,Large cap,long,Uptrend pullback,72,mixed,limit,285.69,278.97,299.14,closed,2026-12-10,282.58,2026-12-10,278.97,stop,0,-1,275.96
+2026-12-09,LAMR,Real Estate,Mid cap,long,Uptrend pullback,72,mixed,limit,157.42,154.23,163.81,closed,2026-12-10,157.42,2026-12-10,154.23,stop,0,-1,155.65
+2026-12-09,LPX,Industrials,Mid cap,long,Uptrend pullback,72,mixed,limit,78.03,74.71,84.66,closed,2026-12-10,76.86,2026-12-10,74.71,stop,0,-1,74.57
+2026-12-09,SIRI,Communication Services,Mid cap,long,Uptrend pullback,72,mixed,limit,32.34,31.39,34.24,closed,2026-12-10,32.04,2026-12-15,31.39,stop,3,-1,31.31
+2026-12-09,HSIC,Health Care,Large cap,long,Uptrend pullback,71,mixed,limit,86.18,83.85,90.84,closed,2026-12-10,85.1,2026-12-15,83.85,stop,3,-1,83.61
+2026-12-09,NUE,Materials,Large cap,long,Uptrend pullback,71,mixed,limit,266.22,257.14,284.38,closed,2026-12-10,262.57,2026-12-10,257.14,stop,0,-1,252.93
+2026-12-09,OC,Industrials,Mid cap,long,Breakout,71,mixed,stop,137.55,129.81,153.02,expired,,,2026-12-14,,,,,125.89
+2026-12-09,OLLI,Consumer Discretionary,Mid cap,long,Uptrend pullback,71,mixed,limit,96.43,85.37,118.56,open,2026-12-10,96.33,,,,6,,98.55
+2026-12-09,PPG,Materials,Large cap,long,Uptrend pullback,71,mixed,limit,123.14,118.73,131.96,closed,2026-12-10,121.23,2026-12-10,118.73,stop,0,-1,118.14
+2026-12-09,SCI,Consumer Discretionary,Mid cap,short,Downtrend rally,71,mixed,limit,73.79,76.42,68.52,open,2026-12-10,73.79,,,,6,,73.5
+2026-12-09,WTS,Industrials,Mid cap,long,Uptrend pullback,71,mixed,limit,364.42,353.31,386.63,closed,2026-12-10,359.2,2026-12-10,353.31,stop,0,-1,347.93
+2026-12-09,ASH,Materials,Mid cap,long,Uptrend pullback,70,mixed,limit,72.74,71.12,75.99,closed,2026-12-10,72.26,2026-12-16,71.12,stop,4,-1,71.35
+2026-12-09,AYI,Industrials,Mid cap,long,Uptrend pullback,70,mixed,limit,328.26,314.06,356.66,closed,2026-12-10,323.92,2026-12-10,314.06,stop,0,-1,308.86
+2026-12-09,BEN,Financials,Large cap,long,Uptrend pullback,70,mixed,limit,33.83,32.83,35.84,closed,2026-12-10,33.41,2026-12-10,32.83,stop,0,-1,32.34
+2026-12-09,ECL,Materials,Large cap,long,Uptrend pullback,70,mixed,limit,309.81,303.74,321.95,closed,2026-12-10,305.4,2026-12-10,303.74,stop,0,-1,300
+2026-12-09,F,Consumer Discretionary,Large cap,short,Downtrend rally,70,mixed,limit,11.52,12.32,9.92,open,2026-12-10,11.52,,,,6,,11.86
+2026-12-09,HCA,Health Care,Large cap,long,Uptrend pullback,70,mixed,limit,476.05,454.4,519.35,open,2026-12-10,471.46,,,,6,,490.26
+2026-12-09,NSC,Industrials,Large cap,long,Uptrend pullback,70,mixed,limit,329.77,322.58,344.15,closed,2026-12-10,326.92,2026-12-10,322.58,stop,0,-1,321.31
+2026-12-09,ORLY,Consumer Discretionary,Large cap,long,Uptrend pullback,70,mixed,limit,91.14,89,95.43,closed,2026-12-10,90.59,2026-12-15,89,stop,3,-1,85.83
+2026-12-09,T,Communication Services,Large cap,short,Downtrend rally,70,mixed,limit,22.33,23.64,19.71,closed,2026-12-10,22.38,2026-12-18,23.64,stop,6,-1,23.62
+2026-12-09,TRMB,Information Technology,Large cap,short,Downtrend rally,70,mixed,limit,54.46,56.09,51.21,expired,,,2026-12-14,,,,,53.3
+2026-12-09,AVY,Materials,Large cap,long,Uptrend pullback,69,mixed,limit,184.68,180.79,192.46,closed,2026-12-10,182.29,2026-12-10,180.79,stop,0,-1,179.69
+2026-12-09,CL,Consumer Staples,Large cap,long,Uptrend pullback,69,mixed,limit,99.47,97.51,103.38,closed,2026-12-10,98.55,2026-12-10,97.51,stop,0,-1,98.18
+2026-12-09,THC,Health Care,Mid cap,long,Uptrend pullback,69,mixed,limit,277.92,263.01,307.75,open,2026-12-10,275.55,,,,6,,297.24
+2026-12-09,VRTX,Health Care,Large cap,long,Uptrend pullback,69,mixed,limit,541.07,523.42,576.37,closed,2026-12-10,533.5,2026-12-10,523.42,stop,0,-1,524.58
+2026-12-09,ALV,Consumer Discretionary,Mid cap,long,Uptrend pullback,68,mixed,limit,121.37,117.94,128.23,closed,2026-12-10,119.95,2026-12-15,117.94,stop,3,-1,114.8
+2026-12-09,BXP,Real Estate,Large cap,long,Uptrend pullback,68,mixed,limit,63.26,60.79,68.2,closed,2026-12-10,63.04,2026-12-17,60.59,stop (gap),5,-1.09,62.83
+2026-12-09,EPR,Real Estate,Mid cap,long,Uptrend pullback,68,mixed,limit,60.84,59.43,63.66,closed,2026-12-10,60.5,2026-12-14,59.43,stop,2,-1,59.06
+2026-12-09,KKR,Financials,Large cap,short,Downtrend rally,68,mixed,limit,92.89,96.04,86.6,expired,,,2026-12-14,,,,,87.19
+2026-12-09,KNX,Industrials,Mid cap,short,Downtrend rally,68,mixed,limit,61.28,64.43,54.97,expired,,,2026-12-14,,,,,57.38
+2026-12-09,PKG,Materials,Large cap,long,Uptrend pullback,68,mixed,limit,245.3,239.43,257.04,closed,2026-12-10,242.85,2026-12-10,239.43,stop,0,-1,238.67
+2026-12-09,TOST,Financials,Mid cap,long,Uptrend pullback,68,mixed,limit,35.09,33.67,37.93,closed,2026-12-10,34.24,2026-12-10,33.67,stop,0,-1,32.41
+2026-12-09,ALLE,Industrials,Large cap,long,Uptrend pullback,67,mixed,limit,188.63,184.5,196.89,closed,2026-12-10,187.13,2026-12-10,184.5,stop,0,-1,182.92
+2026-12-09,ARES,Financials,Large cap,long,Uptrend pullback,67,mixed,limit,134.47,129.4,144.61,closed,2026-12-10,132.45,2026-12-10,129.4,stop,0,-1,128.25
+2026-12-09,BROS,Consumer Discretionary,Mid cap,short,Downtrend rally,67,mixed,limit,35.65,38.37,30.22,expired,,,2026-12-14,,,,,32.63
+2026-12-09,FTV,Industrials,Large cap,long,Uptrend pullback,67,mixed,limit,66.92,65.49,69.79,closed,2026-12-10,66.15,2026-12-10,65.49,stop,0,-1,63.95
+2026-12-09,MAS,Industrials,Large cap,long,Uptrend pullback,67,mixed,limit,85.36,82.63,90.81,closed,2026-12-10,84.17,2026-12-10,82.63,stop,0,-1,82.6
+2026-12-09,NFG,Utilities,Mid cap,short,Downtrend rally,67,mixed,limit,73.85,75.46,70.63,closed,2026-12-10,73.85,2026-12-11,70.63,target,1,2,70.35
+2026-12-09,IEX,Industrials,Large cap,long,Uptrend pullback,66,mixed,limit,234.42,228.77,245.71,closed,2026-12-10,231.98,2026-12-10,228.77,stop,0,-1,223.53
+2026-12-09,DOC,Real Estate,Large cap,long,Uptrend pullback,65,mixed,limit,20.2,19.75,21.1,closed,2026-12-10,20.16,2026-12-10,19.75,stop,0,-1,19.72
+2026-12-09,GL,Financials,Large cap,short,Downtrend rally,65,mixed,limit,154.47,157.9,147.61,expired,,,2026-12-14,,,,,143.27
+2026-12-09,MAA,Real Estate,Large cap,short,Downtrend rally,65,mixed,limit,115.33,119.7,106.6,open,2026-12-10,115.33,,,,6,,117
+2026-12-09,SHW,Materials,Large cap,long,Uptrend pullback,65,mixed,limit,359.14,349.29,378.83,closed,2026-12-10,352.59,2026-12-10,349.29,stop,0,-1,344.7
+2026-12-09,BMY,Health Care,Large cap,long,Uptrend pullback,64,mixed,limit,62.35,60.62,65.8,closed,2026-12-10,61.66,2026-12-11,60.62,stop,1,-1,59.9
+2026-12-09,NTRS,Financials,Large cap,short,Breakdown,64,mixed,stop,157.32,169.11,133.76,open,2026-12-10,157.32,,,,6,,155.26
+2026-12-09,PLD,Real Estate,Large cap,short,Downtrend rally,64,mixed,limit,127.3,130.27,121.36,closed,2026-12-14,127.3,2026-12-18,130.27,stop,4,-1,128.86
+2026-12-09,CTAS,Industrials,Large cap,long,Uptrend pullback,63,mixed,limit,224.02,218.11,235.84,closed,2026-12-10,222.27,2026-12-15,218.11,stop,3,-1,216.53
+2026-12-09,GATX,Industrials,Mid cap,long,Uptrend pullback,63,mixed,limit,191.68,185.44,204.15,closed,2026-12-10,189.65,2026-12-10,185.44,stop,0,-1,184.41
+2026-12-09,FR,Real Estate,Mid cap,short,Downtrend rally,62,mixed,limit,54.9,56.99,50.73,open,2026-12-10,54.9,,,,6,,55.32
+2026-12-09,TTC,Industrials,Mid cap,long,Uptrend pullback,62,mixed,limit,106,103.76,110.48,closed,2026-12-10,104.77,2026-12-10,103.76,stop,0,-1,101.71
+2026-12-09,CMG,Consumer Discretionary,Large cap,long,Breakout,59,mixed,stop,40.87,38.46,45.69,closed,2026-12-11,40.87,2026-12-14,38.46,stop,1,-1,37.69
+2026-12-09,EGP,Real Estate,Mid cap,short,Downtrend rally,59,mixed,limit,196.61,203.5,182.84,open,2026-12-14,196.61,,,,4,,194.98
+2026-12-09,AVAV,Industrials,Mid cap,long,Breakout,58,mixed,stop,142.77,119.45,189.41,closed,2026-12-10,142.77,2026-12-16,119.45,stop,4,-1,123.46
+2026-12-09,PODD,Health Care,Large cap,short,Downtrend rally,58,mixed,limit,137.24,142.9,125.92,closed,2026-12-14,137.24,2026-12-17,142.9,stop,3,-1,143.25
+2026-12-09,CCL,Consumer Discretionary,Large cap,long,Uptrend pullback,55,mixed,limit,29.8,27.92,33.57,open,2026-12-10,29.41,,,,6,,31.25
+2026-12-09,NOV,Energy,Mid cap,long,Breakout,53,mixed,stop,18.73,17.7,20.78,expired,,,2026-12-14,,,,,16.53
+2026-12-09,LUV,Industrials,Large cap,short,Breakdown,51,mixed,stop,41.75,44.93,35.37,closed,2026-12-10,41.75,2026-12-11,44.93,stop,1,-1,43.74
+2026-12-08,NDAQ,Financials,Large cap,long,Breakout,82,mixed,stop,117.26,112.34,127.09,closed,2026-12-09,117.26,2026-12-10,112.34,stop,1,-1,112.17
+2026-12-08,BSY,Information Technology,Mid cap,long,Uptrend pullback,80,mixed,limit,42.49,41.11,45.25,closed,2026-12-09,42.4,2026-12-10,41.11,stop,1,-1,40.72
+2026-12-08,SFM,Consumer Staples,Mid cap,short,Downtrend rally,80,mixed,limit,51.21,53.43,46.77,closed,2026-12-09,51.38,2026-12-16,46.77,target,5,2.25,46.59
+2026-12-08,TRI,,Large cap,long,Uptrend pullback,80,mixed,limit,111.84,107.69,120.15,closed,2026-12-09,111.84,2026-12-10,107.69,stop,1,-1,106.39
+2026-12-08,WMT,Consumer Staples,Large cap,long,Uptrend pullback,80,mixed,limit,126.31,123.57,131.79,closed,2026-12-09,126.245,2026-12-10,123.57,stop,1,-1,124.37
+2026-12-08,AIZ,Financials,Large cap,long,Uptrend pullback,79,mixed,limit,314.42,308.21,326.84,closed,2026-12-09,314.18,2026-12-10,308.21,stop,1,-1,305.79
+2026-12-08,BRK.B,Financials,Large cap,long,Uptrend pullback,79,mixed,limit,577.37,568.54,595.02,closed,2026-12-09,576,2026-12-09,568.54,stop,0,-1,571.49
+2026-12-08,CAH,Health Care,Large cap,long,Uptrend pullback,79,mixed,limit,269.39,263.08,282,closed,2026-12-09,268.34,2026-12-15,263.08,stop,4,-1,263.89
+2026-12-08,APG,Industrials,Mid cap,long,Uptrend pullback,77,mixed,limit,45.09,43.48,48.31,closed,2026-12-09,44.83,2026-12-10,43.48,stop,1,-1,43.15
+2026-12-08,FIS,Financials,Large cap,short,Breakdown,77,mixed,stop,24.59,26.51,20.73,open,2026-12-09,24.59,,,,7,,24.19
+2026-12-08,HQY,Health Care,Mid cap,long,Uptrend pullback,77,mixed,limit,101.7,97.89,109.32,closed,2026-12-09,101.7,2026-12-10,97.89,stop,1,-1,99.39
+2026-12-08,RRC,Energy,Mid cap,long,Uptrend pullback,77,mixed,limit,49.62,48.09,52.67,closed,2026-12-10,49.62,2026-12-11,48.09,stop,1,-1,48.24
+2026-12-08,APPF,Information Technology,Mid cap,long,Uptrend pullback,76,mixed,limit,219.26,208.7,240.38,closed,2026-12-09,219.26,2026-12-10,208.7,stop,1,-1,206.16
+2026-12-08,BWA,Consumer Discretionary,Mid cap,short,Downtrend rally,76,mixed,limit,49.3,52.83,42.25,open,2026-12-09,49.3,,,,7,,49.22
+2026-12-08,CACI,Industrials,Mid cap,long,Breakout,76,mixed,stop,737.97,705.18,803.55,closed,2026-12-09,737.97,2026-12-16,699.44,stop (gap),5,-1.18,690.33
+2026-12-08,CDE,Materials,Mid cap,short,Downtrend rally,76,mixed,limit,13.27,14.06,11.69,open,2026-12-09,13.56,,,,7,,12.6
+2026-12-08,HL,Materials,Mid cap,short,Downtrend rally,76,mixed,limit,13.01,13.71,11.61,closed,2026-12-09,13.2,2026-12-16,11.42,target (gap),5,3.49,11.36
+2026-12-08,LAMR,Real Estate,Mid cap,long,Uptrend pullback,76,mixed,limit,156.96,153.44,163.99,closed,2026-12-09,156.96,2026-12-11,153.44,stop,2,-1,153.47
+2026-12-08,NOVT,Information Technology,Mid cap,short,Downtrend rally,76,mixed,limit,122,129.25,107.49,closed,2026-12-09,122,2026-12-16,129.25,stop,5,-1,129.35
+2026-12-08,CINF,Financials,Large cap,long,Uptrend pullback,75,mixed,limit,187.26,183.89,194.01,closed,2026-12-09,187.26,2026-12-10,183.89,stop,1,-1,180.66
+2026-12-08,FIX,Industrials,Large cap,short,Downtrend rally,75,mixed,limit,1137.95,1237.65,938.56,open,2026-12-09,1137.95,,,,7,,1217.38
+2026-12-08,MKSI,Information Technology,Mid cap,short,Downtrend rally,75,mixed,limit,198.66,217.03,161.92,closed,2026-12-09,198.66,2026-12-17,217.03,stop,6,-1,217.62
+2026-12-08,AMZN,Consumer Discretionary,Large cap,long,Uptrend pullback,74,mixed,limit,259.43,250.08,278.14,closed,2026-12-09,259.43,2026-12-10,250.08,stop,1,-1,249.89
+2026-12-08,FCFS,Financials,Mid cap,short,Downtrend rally,74,mixed,limit,176.38,183.06,163.02,closed,2026-12-09,176.38,2026-12-14,183.06,stop,3,-1,177.04
+2026-12-08,KLAC,Information Technology,Large cap,short,Downtrend rally,74,mixed,limit,139.71,150.75,117.63,closed,2026-12-09,139.71,2026-12-17,150.75,stop,6,-1,151.3
+2026-12-08,MTD,Health Care,Large cap,long,Uptrend pullback,74,mixed,limit,1718.87,1671.89,1812.84,closed,2026-12-09,1717.52,2026-12-10,1671.89,stop,1,-1,1665.34
+2026-12-08,AAPL,Information Technology,Large cap,long,Uptrend pullback,73,mixed,limit,354.05,342.42,377.31,closed,2026-12-09,353.56,2026-12-10,342.42,stop,1,-1,341.43
+2026-12-08,AYI,Industrials,Mid cap,long,Uptrend pullback,73,mixed,limit,324.41,313.84,345.54,closed,2026-12-09,324.4,2026-12-10,313.84,stop,1,-1,308.86
+2026-12-08,CL,Consumer Staples,Large cap,long,Uptrend pullback,73,mixed,limit,99.05,97.05,103.06,closed,2026-12-09,98.66,2026-12-11,97.05,stop,2,-1,96.65
+2026-12-08,F,Consumer Discretionary,Large cap,short,Downtrend rally,73,mixed,limit,11.79,12.32,10.73,open,2026-12-09,11.79,,,,7,,11.86
+2026-12-08,FTNT,Information Technology,Large cap,long,Breakout,73,mixed,stop,186.86,167.43,225.72,expired,,,2026-12-11,,,,,173.11
+2026-12-08,RL,Consumer Discretionary,Large cap,long,Uptrend pullback,73,mixed,limit,392.07,379.63,416.96,closed,2026-12-09,388.53,2026-12-10,379.63,stop,1,-1,381.82
+2026-12-08,TOL,Consumer Discretionary,Mid cap,short,Breakdown,73,mixed,stop,136.08,142.74,122.76,expired,,,2026-12-11,,,,,137.76
+2026-12-08,TREX,Industrials,Mid cap,long,Uptrend pullback,73,mixed,limit,53.49,51.31,57.86,closed,2026-12-09,53.49,2026-12-10,51.31,stop,1,-1,51.45
+2026-12-08,FFIN,Financials,Mid cap,short,Breakdown,72,mixed,stop,27.1,27.98,25.34,closed,2026-12-09,27.1,2026-12-15,25.34,target,4,2,25.43
+2026-12-08,GRMN,Consumer Discretionary,Large cap,long,Uptrend pullback,72,mixed,limit,287.05,278.23,304.69,closed,2026-12-09,286.44,2026-12-10,278.23,stop,1,-1,276.87
+2026-12-08,RMD,Health Care,Large cap,long,Uptrend pullback,72,mixed,limit,239.31,232.53,252.87,closed,2026-12-09,239.31,2026-12-10,232.53,stop,1,-1,231.33
+2026-12-08,CROX,Consumer Discretionary,Mid cap,long,Uptrend pullback,71,mixed,limit,157.34,151.65,168.72,closed,2026-12-09,156.73,2026-12-10,151.65,stop,1,-1,153.67
+2026-12-08,FERG,Industrials,Large cap,long,Uptrend pullback,71,mixed,limit,258.29,249.07,276.73,closed,2026-12-09,257.45,2026-12-10,249.07,stop,1,-1,244.35
+2026-12-08,GGG,Industrials,Mid cap,short,Downtrend rally,71,mixed,limit,71.54,73.97,66.68,open,2026-12-09,71.54,,,,7,,69.09
+2026-12-08,HSIC,Health Care,Large cap,long,Uptrend pullback,71,mixed,limit,85.98,83.37,91.2,closed,2026-12-09,85.98,2026-12-16,83.13,stop (gap),5,-1.09,84.08
+2026-12-08,KIM,Real Estate,Large cap,long,Uptrend pullback,71,mixed,limit,25.29,24.86,26.15,closed,2026-12-09,25.25,2026-12-14,24.86,stop,3,-1,24.86
+2026-12-08,MET,Financials,Large cap,long,Uptrend pullback,71,mixed,limit,99.56,97.23,104.22,closed,2026-12-09,99.38,2026-12-10,97.23,stop,1,-1,91.56
+2026-12-08,SCI,Consumer Discretionary,Mid cap,short,Downtrend rally,71,mixed,limit,73.85,76.43,68.69,open,2026-12-09,73.85,,,,7,,73.5
+2026-12-08,ABBV,Health Care,Large cap,long,Uptrend pullback,70,mixed,limit,290.91,283.82,305.1,closed,2026-12-09,289.25,2026-12-15,283.82,stop,4,-1,280.53
+2026-12-08,BE,Industrials,Large cap,short,Downtrend rally,70,mixed,limit,188.74,226.38,113.45,open,2026-12-09,188.74,,,,7,,212.87
+2026-12-08,CF,Materials,Large cap,short,Downtrend rally,70,mixed,limit,116.58,123.82,102.09,open,2026-12-09,116.78,,,,7,,108.95
+2026-12-08,CMC,Materials,Mid cap,short,Downtrend rally,70,mixed,limit,59.93,62.64,54.52,closed,2026-12-09,59.93,2026-12-14,54.52,target,3,2,54
+2026-12-08,CNO,Financials,Mid cap,long,Uptrend pullback,70,mixed,limit,55.56,54.35,57.99,closed,2026-12-09,55.22,2026-12-09,54.35,stop,0,-1,55.1
+2026-12-08,COHR,Information Technology,Large cap,short,Downtrend rally,70,mixed,limit,230.5,260.41,170.69,closed,2026-12-09,230.5,2026-12-14,261.185,stop (gap),3,-1.03,252.12
+2026-12-08,CTSH,Information Technology,Large cap,long,Uptrend pullback,70,mixed,limit,64.3,61.76,69.37,closed,2026-12-09,64.3,2026-12-11,61.76,stop,2,-1,61.42
+2026-12-08,DASH,Consumer Discretionary,Large cap,short,Downtrend rally,70,mixed,limit,174.04,183.84,154.45,open,2026-12-09,174.2,,,,7,,171.67
+2026-12-08,ECL,Materials,Large cap,long,Uptrend pullback,70,mixed,limit,309.57,303.43,321.86,closed,2026-12-09,309.51,2026-12-10,303.43,stop,1,-1,300
+2026-12-08,ITW,Industrials,Large cap,long,Uptrend pullback,70,mixed,limit,284.55,278.43,296.79,closed,2026-12-09,283.85,2026-12-10,278.43,stop,1,-1,275.96
+2026-12-08,J,Industrials,Large cap,long,Uptrend pullback,70,mixed,limit,152.7,148.14,161.82,closed,2026-12-09,152.7,2026-12-14,148.14,stop,3,-1,147.7
+2026-12-08,SNA,Industrials,Large cap,short,Downtrend rally,70,mixed,limit,354.59,368.72,326.33,open,2026-12-09,354.59,,,,7,,340.58
+2026-12-08,SPG,Real Estate,Large cap,long,Uptrend pullback,70,mixed,limit,231,227.1,238.81,closed,2026-12-09,227.75,2026-12-09,227.1,stop,0,-1,229.55
+2026-12-08,TRMB,Information Technology,Large cap,short,Downtrend rally,70,mixed,limit,54.76,56.38,51.52,closed,2026-12-09,54.99,2026-12-16,56.38,stop,5,-1,55.48
+2026-12-08,WDC,Information Technology,Large cap,short,Downtrend rally,70,mixed,limit,298.52,328.53,238.51,closed,2026-12-09,298.52,2026-12-15,328.53,stop,4,-1,313.16
+2026-12-08,ARES,Financials,Large cap,long,Uptrend pullback,69,mixed,limit,133.01,128.36,142.31,closed,2026-12-09,133.01,2026-12-10,128.36,stop,1,-1,128.25
+2026-12-08,CMCSA,Communication Services,Large cap,long,Breakout,69,mixed,stop,27.47,25.91,30.6,closed,2026-12-09,27.47,2026-12-15,25.91,stop,4,-1,25.79
+2026-12-08,EME,Industrials,Large cap,short,Downtrend rally,69,mixed,limit,648.67,689.92,566.16,open,2026-12-09,648.67,,,,7,,687.22
+2026-12-08,FHI,Financials,Mid cap,long,Uptrend pullback,69,mixed,limit,62.17,60.42,65.67,closed,2026-12-09,62.17,2026-12-10,60.42,stop,1,-1,59.82
+2026-12-08,GOOG,Communication Services,Large cap,short,Downtrend rally,69,mixed,limit,280.06,292.86,254.46,open,2026-12-09,280.06,,,,7,,278.61
+2026-12-08,GOOGL,Communication Services,Large cap,short,Downtrend rally,69,mixed,limit,284.55,296.82,260.01,closed,2026-12-09,284.55,2026-12-16,260.01,target,5,2,266
+2026-12-08,MP,Materials,Mid cap,short,Downtrend rally,69,mixed,limit,36.45,42.54,24.26,open,2026-12-09,37.26,,,,7,,35.11
+2026-12-08,SW,Materials,Large cap,short,Downtrend rally,69,mixed,limit,40.47,43.65,34.1,open,2026-12-09,40.67,,,,7,,38.15
+2026-12-08,CHTR,Communication Services,Large cap,long,Breakout,68,mixed,stop,184.45,162.07,229.19,expired,,,2026-12-11,,,,,175.76
+2026-12-08,CTAS,Industrials,Large cap,long,Uptrend pullback,68,mixed,limit,221.75,216.68,231.89,closed,2026-12-09,221.75,2026-12-15,216.68,stop,4,-1,216.53
+2026-12-08,KNX,Industrials,Mid cap,short,Downtrend rally,68,mixed,limit,61.35,65.6,52.85,open,2026-12-09,61.35,,,,7,,58.51
+2026-12-08,OLLI,Consumer Discretionary,Mid cap,long,Uptrend pullback,68,mixed,limit,92.87,84.92,108.77,open,2026-12-09,92.87,,,,7,,98.55
+2026-12-08,AFL,Financials,Large cap,long,Uptrend pullback,67,mixed,limit,125.01,120.57,133.89,closed,2026-12-09,124.72,2026-12-10,120.57,stop,1,-1,119.77
+2026-12-08,MDLZ,Consumer Staples,Large cap,long,Uptrend pullback,67,mixed,limit,67.01,65.3,70.43,closed,2026-12-09,66.93,2026-12-10,65.3,stop,1,-1,65.34
+2026-12-08,TOST,Financials,Mid cap,long,Uptrend pullback,67,mixed,limit,34.75,33.3,37.65,closed,2026-12-09,34.75,2026-12-10,33.3,stop,1,-1,32.41
+2026-12-08,MCHP,Information Technology,Large cap,short,Downtrend rally,66,mixed,limit,58.6,65.67,44.45,open,2026-12-09,58.6,,,,7,,64.51
+2026-12-08,PGR,Financials,Large cap,long,Uptrend pullback,66,mixed,limit,231.57,226.36,241.99,closed,2026-12-09,231.09,2026-12-11,225.57,stop (gap),2,-1.17,223.23
+2026-12-08,WAB,Industrials,Large cap,long,Uptrend pullback,66,mixed,limit,293.82,285.18,311.09,closed,2026-12-09,291.98,2026-12-10,285.18,stop,1,-1,281.82
+2026-12-08,ABT,Health Care,Large cap,long,Uptrend pullback,65,mixed,limit,107.67,102.33,118.35,closed,2026-12-09,107.67,2026-12-16,102.33,stop,5,-1,104.79
+2026-12-08,CARR,Industrials,Large cap,short,Downtrend rally,65,mixed,limit,53.56,57.62,45.44,open,2026-12-09,53.72,,,,7,,49.19
+2026-12-08,CVS,Health Care,Large cap,short,Downtrend rally,65,mixed,limit,83.31,87.99,73.94,open,2026-12-09,83.31,,,,7,,79.01
+2026-12-08,EQIX,Real Estate,Large cap,short,Downtrend rally,65,mixed,limit,993.56,1030,920.68,closed,2026-12-09,993.56,2026-12-16,1030,stop,5,-1,1034.4
+2026-12-08,KEX,Industrials,Mid cap,short,Downtrend rally,65,mixed,limit,132.78,140.33,117.67,open,2026-12-09,132.78,,,,7,,124.8
+2026-12-08,SAIA,Industrials,Mid cap,short,Downtrend rally,65,mixed,limit,323.29,360.8,248.27,open,2026-12-09,327.21,,,,7,,312.3
+2026-12-08,AZO,Consumer Discretionary,Large cap,short,Breakdown,64,mixed,stop,3012.96,3266.08,2506.72,expired,,,2026-12-11,,,,,3165.59
+2026-12-08,GL,Financials,Large cap,short,Downtrend rally,64,mixed,limit,154.84,158.3,147.92,closed,2026-12-09,154.84,2026-12-10,147.92,target,1,2,147.82
+2026-12-08,GNTX,Consumer Discretionary,Mid cap,short,Downtrend rally,64,mixed,limit,19.63,20.87,17.16,open,2026-12-09,19.66,,,,7,,19.66
+2026-12-08,HUBB,Industrials,Large cap,short,Downtrend rally,64,mixed,limit,433.18,455.31,388.93,open,2026-12-09,433.18,,,,7,,435.4
+2026-12-08,OC,Industrials,Mid cap,long,Breakout,64,mixed,stop,134.28,120.57,161.7,open,2026-12-09,134.28,,,,7,,129.94
+2026-12-08,VMI,Industrials,Mid cap,short,Downtrend rally,64,mixed,limit,414.1,444.51,353.28,open,2026-12-09,414.1,,,,7,,404.83
+2026-12-08,IBM,Information Technology,Large cap,long,Breakout,63,mixed,stop,287.39,265.26,331.64,closed,2026-12-09,287.39,2026-12-15,265.26,stop,4,-1,265.64
+2026-12-08,OTIS,Industrials,Large cap,short,Breakdown,63,mixed,stop,73.43,77.97,64.34,open,2026-12-09,73.37,,,,7,,68.69
+2026-12-08,SEIC,Financials,Mid cap,long,Uptrend pullback,63,mixed,limit,107.52,104.7,113.16,closed,2026-12-09,107.52,2026-12-10,104.7,stop,1,-1,102.7
+2026-12-08,OKTA,Information Technology,Large cap,long,Uptrend pullback,62,mixed,limit,223.47,200.62,269.17,closed,2026-12-09,216.99,2026-12-10,200.62,stop,1,-1,196.28
+2026-12-08,SLAB,Information Technology,Mid cap,long,Uptrend pullback,62,mixed,limit,222.55,221.38,224.89,closed,2026-12-09,222.2,2026-12-10,224.89,target,1,3.28,225.2
+2026-12-08,CCL,Consumer Discretionary,Large cap,long,Uptrend pullback,61,mixed,limit,29.01,27.92,31.19,closed,2026-12-09,28.84,2026-12-18,31.19,target,7,2.55,31.25
+2026-12-08,SON,Materials,Mid cap,short,Downtrend rally,61,mixed,limit,47.83,49.63,44.22,closed,2026-12-09,47.83,2026-12-16,44.13,target (gap),5,2.06,43.94
+2026-12-08,MUSA,Consumer Discretionary,Mid cap,short,Downtrend rally,60,mixed,limit,498.12,518.62,457.12,open,2026-12-09,498.12,,,,7,,493.41
+2026-12-08,NDSN,Industrials,Large cap,long,Uptrend pullback,52,mixed,limit,332.03,323.87,348.34,closed,2026-12-09,332.03,2026-12-10,323.87,stop,1,-1,317.29
+2026-12-07,ARE,Real Estate,Large cap,short,Breakdown,80,mixed,stop,37.82,40.11,33.24,open,2026-12-09,37.82,,,,7,,38.42
+2026-12-07,CART,Consumer Staples,Mid cap,long,Uptrend pullback,80,mixed,limit,56.79,55.32,59.73,open,2026-12-08,56.595,,,,8,,56.33
+2026-12-07,SWK,Industrials,Large cap,long,Uptrend pullback,80,mixed,limit,109.94,106.22,117.39,closed,2026-12-08,109.94,2026-12-09,106.22,stop,1,-1,106.98
+2026-12-07,JEF,Financials,Mid cap,short,Downtrend rally,79,mixed,limit,41.8,43.48,38.44,closed,2026-12-08,42.32,2026-12-11,38.44,target,3,3.34,38.69
+2026-12-07,LAD,Consumer Discretionary,Mid cap,short,Downtrend rally,78,mixed,limit,287.68,298.79,265.46,open,2026-12-08,287.68,,,,8,,287.29
+2026-12-07,CYTK,Health Care,Mid cap,short,Downtrend rally,77,mixed,limit,60.23,65.1,50.5,expired,,,2026-12-10,,,,,52.32
+2026-12-07,CACI,Industrials,Mid cap,long,Breakout,76,mixed,stop,725.53,702.84,770.91,closed,2026-12-08,725.53,2026-12-16,699.44,stop (gap),6,-1.15,690.33
+2026-12-07,GME,Consumer Discretionary,Mid cap,long,Uptrend pullback,76,mixed,limit,25.7,24.51,28.07,closed,2026-12-08,25.465,2026-12-11,21.67,stop (gap),3,-3.97,20.8
+2026-12-07,HAS,Consumer Discretionary,Large cap,long,Uptrend pullback,76,mixed,limit,114.04,109.96,122.19,closed,2026-12-08,113.42,2026-12-18,109.96,stop,8,-1,112.37
+2026-12-07,NOVT,Information Technology,Mid cap,short,Downtrend rally,76,mixed,limit,122.48,132.27,102.9,closed,2026-12-08,122.72,2026-12-17,132.38,stop (gap),7,-1.01,134.1
+2026-12-07,PFE,Health Care,Large cap,long,Uptrend pullback,76,mixed,limit,28.92,27.9,30.97,closed,2026-12-08,28.84,2026-12-11,27.9,stop,3,-1,27.82
+2026-12-07,PGR,Financials,Large cap,long,Uptrend pullback,76,mixed,limit,229.26,223.93,239.93,closed,2026-12-08,228.27,2026-12-11,223.93,stop,3,-1,223.23
+2026-12-07,WAL,Financials,Mid cap,short,Breakdown,76,mixed,stop,63.9,67.06,57.58,open,2026-12-08,63.9,,,,8,,62.37
+2026-12-07,BWA,Consumer Discretionary,Mid cap,short,Downtrend rally,75,mixed,limit,50.15,52.86,44.73,open,2026-12-08,50.41,,,,8,,49.22
+2026-12-07,HCA,Health Care,Large cap,long,Uptrend pullback,75,mixed,limit,475.12,444.94,535.49,open,2026-12-08,473.05,,,,8,,490.26
+2026-12-07,LAMR,Real Estate,Mid cap,long,Uptrend pullback,75,mixed,limit,155.93,152.43,162.94,closed,2026-12-08,155.93,2026-12-14,152.43,stop,4,-1,151.67
+2026-12-07,AA,Materials,Mid cap,short,Downtrend rally,74,mixed,limit,36.15,38.26,31.92,open,2026-12-08,36.51,,,,8,,36.12
+2026-12-07,BKR,Energy,Large cap,short,Downtrend rally,74,mixed,limit,47.68,50,43.04,open,2026-12-08,47.97,,,,8,,47.2
+2026-12-07,BR,Industrials,Large cap,long,Uptrend pullback,74,mixed,limit,186.75,174.21,211.84,expired,,,2026-12-10,,,,,194.54
+2026-12-07,CRS,Industrials,Mid cap,short,Downtrend rally,74,mixed,limit,288.57,327.37,210.97,open,2026-12-08,292.44,,,,8,,312.81
+2026-12-07,DHR,Health Care,Large cap,long,Uptrend pullback,74,mixed,limit,233.3,224.4,251.11,closed,2026-12-08,232.44,2026-12-10,224.4,stop,2,-1,222.15
+2026-12-07,HAL,Energy,Large cap,short,Downtrend rally,74,mixed,limit,31.29,32.39,29.09,closed,2026-12-08,31.685,2026-12-11,29.03,target (gap),3,3.77,27.82
+2026-12-07,HLT,Consumer Discretionary,Large cap,long,Uptrend pullback,74,mixed,limit,370.13,362.87,384.66,closed,2026-12-08,368.55,2026-12-14,362.87,stop,4,-1,360.79
+2026-12-07,PYPL,Financials,Large cap,long,Uptrend pullback,74,mixed,limit,57.84,56.2,61.13,closed,2026-12-08,57.54,2026-12-10,56.125,stop (gap),2,-1.06,54.56
+2026-12-07,TMO,Health Care,Large cap,long,Uptrend pullback,74,mixed,limit,709.34,685.28,757.47,closed,2026-12-08,707.79,2026-12-10,685.28,stop,2,-1,673.88
+2026-12-07,FTI,Energy,Mid cap,short,Downtrend rally,73,mixed,limit,61.39,63.5,57.18,closed,2026-12-08,61.63,2026-12-09,63.5,stop,1,-1,62.96
+2026-12-07,LSTR,Industrials,Mid cap,short,Downtrend rally,73,mixed,limit,154.65,163.8,136.35,open,2026-12-08,160.6,,,,8,,145.32
+2026-12-07,RRC,Energy,Mid cap,long,Uptrend pullback,73,mixed,limit,49.51,47.96,52.6,closed,2026-12-08,49.51,2026-12-14,47.96,stop,4,-1,47.64
+2026-12-07,TRU,Industrials,Mid cap,long,Uptrend pullback,73,mixed,limit,78.11,74.76,84.82,closed,2026-12-08,78.11,2026-12-10,74.76,stop,2,-1,73.61
+2026-12-07,AAPL,Information Technology,Large cap,long,Uptrend pullback,72,mixed,limit,349.46,341.85,364.67,closed,2026-12-08,349.46,2026-12-10,341.85,stop,2,-1,341.43
+2026-12-07,CUZ,Real Estate,Mid cap,long,Uptrend pullback,72,mixed,limit,29.64,28.82,31.27,closed,2026-12-08,29.64,2026-12-16,28.82,stop,6,-1,28.92
+2026-12-07,WHR,Consumer Discretionary,Mid cap,short,Breakdown,72,mixed,stop,22.3,25.16,16.57,open,2026-12-08,22.3,,,,8,,22.18
+2026-12-07,CW,Industrials,Mid cap,short,Downtrend rally,71,mixed,limit,462.71,489.52,409.09,closed,2026-12-08,465.6,2026-12-15,489.52,stop,5,-1,474.51
+2026-12-07,NOV,Energy,Mid cap,short,Downtrend rally,71,mixed,limit,17.74,18.28,16.66,closed,2026-12-08,17.83,2026-12-09,18.28,stop,1,-1,18.58
+2026-12-07,PLD,Real Estate,Large cap,short,Downtrend rally,71,mixed,limit,127.59,130.28,122.2,closed,2026-12-08,127.59,2026-12-18,130.28,stop,8,-1,128.86
+2026-12-07,ROK,Industrials,Large cap,short,Downtrend rally,71,mixed,limit,390.82,412.64,347.19,open,2026-12-08,392.59,,,,8,,398.15
+2026-12-07,BE,Industrials,Large cap,short,Downtrend rally,70,mixed,limit,195.27,239.53,106.75,open,2026-12-08,196.96,,,,8,,212.87
+2026-12-07,GGG,Industrials,Mid cap,short,Downtrend rally,70,mixed,limit,71.79,73.98,67.42,open,2026-12-08,72.04,,,,8,,69.09
+2026-12-07,SNA,Industrials,Large cap,short,Downtrend rally,70,mixed,limit,357.18,368.76,334.03,closed,2026-12-08,357.66,2026-12-16,332.4,target (gap),6,2.28,335.16
+2026-12-07,SW,Materials,Large cap,short,Downtrend rally,70,mixed,limit,41.25,43.65,36.45,open,2026-12-08,41.34,,,,8,,38.15
+2026-12-07,ABT,Health Care,Large cap,long,Uptrend pullback,69,mixed,limit,106.47,99.64,120.12,open,2026-12-08,106.47,,,,8,,104.93
+2026-12-07,ARWR,Health Care,Mid cap,short,Downtrend rally,69,mixed,limit,49.25,56.3,35.15,open,2026-12-09,49.25,,,,7,,44.77
+2026-12-07,CBT,Materials,Mid cap,short,Downtrend rally,69,mixed,limit,71.19,75.38,62.8,closed,2026-12-08,71.39,2026-12-18,62.8,target,8,2.15,62.47
+2026-12-07,EME,Industrials,Large cap,short,Downtrend rally,69,mixed,limit,651.76,713.08,529.11,open,2026-12-08,654.88,,,,8,,687.22
+2026-12-07,FCFS,Financials,Mid cap,short,Downtrend rally,69,mixed,limit,179.26,185.79,166.2,open,2026-12-08,179.26,,,,8,,176.98
+2026-12-07,IESC,Industrials,Mid cap,short,Downtrend rally,69,mixed,limit,183.39,214.15,121.88,open,2026-12-08,185.3,,,,8,,184
+2026-12-07,KEYS,Information Technology,Large cap,short,Downtrend rally,69,mixed,limit,290.51,314.48,242.57,closed,2026-12-08,290.81,2026-12-16,314.48,stop,6,-1,314.82
+2026-12-07,KNF,Materials,Mid cap,short,Downtrend rally,69,mixed,limit,51.98,55.04,45.87,closed,2026-12-08,52.08,2026-12-09,55.04,stop,1,-1,55.37
+2026-12-07,KNX,Industrials,Mid cap,short,Downtrend rally,69,mixed,limit,61.61,65.61,53.61,open,2026-12-08,61.98,,,,8,,58.51
+2026-12-07,MP,Materials,Mid cap,short,Downtrend rally,69,mixed,limit,37.52,42.63,27.3,open,2026-12-08,37.9,,,,8,,35.11
+2026-12-07,MTZ,Industrials,Mid cap,short,Downtrend rally,69,mixed,limit,170.13,203.17,104.05,open,2026-12-08,170.96,,,,8,,185.43
+2026-12-07,CF,Materials,Large cap,short,Downtrend rally,68,mixed,limit,117.76,123.84,105.6,closed,2026-12-08,117.91,2026-12-15,105.6,target,5,2.08,106.04
+2026-12-07,CMC,Materials,Mid cap,short,Downtrend rally,68,mixed,limit,60.04,62.63,54.85,closed,2026-12-08,60.94,2026-12-14,54.85,target,4,3.6,54
+2026-12-07,CVS,Health Care,Large cap,short,Downtrend rally,68,mixed,limit,83.77,87.99,75.32,closed,2026-12-08,83.9,2026-12-16,75.32,target,6,2.1,76.74
+2026-12-07,MKSI,Information Technology,Mid cap,short,Downtrend rally,68,mixed,limit,201.57,230.67,143.37,open,2026-12-08,203.56,,,,8,,213.27
+2026-12-07,VIAV,Information Technology,Mid cap,short,Downtrend rally,68,mixed,limit,30.02,35.17,19.72,closed,2026-12-08,30.63,2026-12-17,35.17,stop,7,-1,36.94
+2026-12-07,WRB,Financials,Large cap,long,Uptrend pullback,68,mixed,limit,77.16,75.48,80.52,closed,2026-12-08,76.92,2026-12-10,75.48,stop,2,-1,75.64
+2026-12-07,AFL,Financials,Large cap,long,Uptrend pullback,67,mixed,limit,124.88,120.55,133.53,closed,2026-12-08,124.84,2026-12-10,120.55,stop,2,-1,119.77
+2026-12-07,AGCO,Industrials,Mid cap,short,Downtrend rally,67,mixed,limit,102.12,109.79,86.78,expired,,,2026-12-10,,,,,96
+2026-12-07,ALLY,Financials,Mid cap,short,Downtrend rally,67,mixed,limit,36.7,37.65,34.81,open,2026-12-08,36.85,,,,8,,36.43
+2026-12-07,BXP,Real Estate,Large cap,long,Uptrend pullback,67,mixed,limit,63.26,61.46,66.85,closed,2026-12-08,63.26,2026-12-09,61.46,stop,1,-1,63.26
+2026-12-07,DECK,Consumer Discretionary,Large cap,short,Breakdown,67,mixed,stop,75.47,81.15,64.11,open,2026-12-08,75.47,,,,8,,75.7
+2026-12-07,FANG,Energy,Large cap,short,Downtrend rally,67,mixed,limit,180.17,188.84,162.84,closed,2026-12-08,180.17,2026-12-15,162.84,target,5,2,162.85
+2026-12-07,KKR,Financials,Large cap,short,Downtrend rally,67,mixed,limit,92.84,98.29,81.94,open,2026-12-08,93.64,,,,8,,92.24
+2026-12-07,LFUS,Information Technology,Mid cap,short,Downtrend rally,67,mixed,limit,379.13,415.61,306.16,open,2026-12-08,383.74,,,,8,,396.46
+2026-12-07,SSB,Financials,Mid cap,short,Breakdown,67,mixed,stop,93.95,96.98,87.89,closed,2026-12-08,93.95,2026-12-11,87.89,target,3,2,87.99
+2026-12-07,ST,Industrials,Mid cap,short,Downtrend rally,67,mixed,limit,38.19,40.7,33.17,open,2026-12-08,38.45,,,,8,,37.8
+2026-12-07,ALGM,Information Technology,Mid cap,short,Downtrend rally,66,mixed,limit,29.12,34.56,18.23,closed,2026-12-08,29.625,2026-12-17,34.56,stop,7,-1,34.59
+2026-12-07,BKNG,Consumer Discretionary,Large cap,short,Downtrend rally,66,mixed,limit,148.69,155.34,135.38,closed,2026-12-08,149.22,2026-12-09,155.34,stop,1,-1,155.42
+2026-12-07,CPT,Real Estate,Large cap,short,Downtrend rally,66,mixed,limit,98.27,100.6,93.61,open,2026-12-08,98.27,,,,8,,96.89
+2026-12-07,FHN,Financials,Mid cap,short,Breakdown,66,mixed,stop,20.98,21.83,19.3,open,2026-12-08,20.98,,,,8,,20.19
+2026-12-07,IPGP,Information Technology,Mid cap,short,Downtrend rally,66,mixed,limit,63.92,74.22,43.31,open,2026-12-08,64.88,,,,8,,69
+2026-12-07,MTSI,Information Technology,Mid cap,short,Downtrend rally,66,mixed,limit,219.99,257.16,145.64,closed,2026-12-08,222.985,2026-12-17,265.008,stop (gap),7,-1.23,271.1
+2026-12-07,BDC,Information Technology,Mid cap,short,Downtrend rally,65,mixed,limit,103.47,117.18,76.04,open,2026-12-08,104.7,,,,8,,103.5
+2026-12-07,CARR,Industrials,Large cap,short,Downtrend rally,65,mixed,limit,53.84,57.64,46.24,open,2026-12-08,53.9,,,,8,,49.19
+2026-12-07,HXL,Industrials,Mid cap,short,Downtrend rally,65,mixed,limit,77.03,80.48,70.13,open,2026-12-08,77.65,,,,8,,77.98
+2026-12-07,KBH,Consumer Discretionary,Mid cap,short,Downtrend rally,65,mixed,limit,46.08,48.8,40.63,closed,2026-12-09,46.08,2026-12-16,40.3,target (gap),5,2.13,40.07
+2026-12-07,KEY,Financials,Large cap,short,Breakdown,65,mixed,stop,18.92,19.47,17.81,closed,2026-12-09,18.92,2026-12-14,17.81,target,3,2.02,17.59
+2026-12-07,NVT,Industrials,Mid cap,short,Downtrend rally,65,mixed,limit,109.32,122.56,82.83,closed,2026-12-08,109.68,2026-12-17,122.56,stop,7,-1,120.05
+2026-12-07,RKLB,,Large cap,short,Downtrend rally,65,mixed,limit,54.49,62.59,38.28,open,2026-12-08,55.18,,,,8,,59.93
+2026-12-07,TKR,Industrials,Mid cap,short,Downtrend rally,65,mixed,limit,106.08,111.93,94.39,open,2026-12-08,107.14,,,,8,,105.39
+2026-12-07,VNOM,Energy,Mid cap,short,Downtrend rally,65,mixed,limit,42.24,43.38,39.96,closed,2026-12-08,42.24,2026-12-11,39.96,target,3,2,38.93
+2026-12-07,HUBB,Industrials,Large cap,short,Downtrend rally,64,mixed,limit,437.33,460.28,391.43,open,2026-12-08,437.94,,,,8,,435.4
+2026-12-07,TSCO,Consumer Discretionary,Large cap,short,Breakdown,64,mixed,stop,34.66,37.36,29.26,open,2026-12-08,34.56,,,,8,,35.46
+2026-12-07,UAL,Industrials,Large cap,short,Downtrend rally,64,mixed,limit,102,110.77,84.46,closed,2026-12-08,102.63,2026-12-11,110.77,stop,3,-1,113.19
+2026-12-07,VMI,Industrials,Mid cap,short,Downtrend rally,64,mixed,limit,414.21,449.73,343.17,open,2026-12-08,416,,,,8,,404.83
+2026-12-07,GNTX,Consumer Discretionary,Mid cap,short,Downtrend rally,63,mixed,limit,19.91,20.87,17.99,open,2026-12-08,19.91,,,,8,,19.66
+2026-12-07,MOG.A,Industrials,Mid cap,short,Downtrend rally,63,mixed,limit,336.66,358.85,292.28,open,2026-12-08,338.61,,,,8,,333.71
+2026-12-07,WMS,Industrials,Mid cap,short,Downtrend rally,63,mixed,limit,117.91,123.59,106.54,open,2026-12-08,117.91,,,,8,,114.81
+2026-12-07,COHR,Information Technology,Large cap,short,Downtrend rally,62,mixed,limit,238.95,282.97,150.91,closed,2026-12-08,241.3,2026-12-17,282.97,stop,7,-1,287.37
+2026-12-07,FR,Real Estate,Mid cap,short,Downtrend rally,62,mixed,limit,55.13,57,51.4,open,2026-12-08,55.13,,,,8,,55.32
+2026-12-07,TT,Industrials,Large cap,short,Downtrend rally,62,mixed,limit,405.71,440.17,336.79,open,2026-12-08,408.65,,,,8,,396.3
+2026-12-07,EQIX,Real Estate,Large cap,short,Downtrend rally,61,mixed,limit,1007.85,1038.52,946.5,closed,2026-12-08,1009.86,2026-12-17,1049.21,stop (gap),7,-1.37,1049.55
+2026-12-07,SAIA,Industrials,Mid cap,short,Downtrend rally,61,mixed,limit,327.39,361.75,258.67,open,2026-12-08,327.39,,,,8,,312.3
+2026-12-07,SON,Materials,Mid cap,short,Downtrend rally,61,mixed,limit,48.13,49.64,45.11,closed,2026-12-09,48.13,2026-12-15,45.11,target,4,2,44.75
+2026-12-07,FIVE,Consumer Discretionary,Mid cap,short,Breakdown,60,mixed,stop,191.48,211.76,150.91,open,2026-12-08,190.775,,,,8,,195.02
+2026-12-07,SLAB,Information Technology,Mid cap,long,Uptrend pullback,59,mixed,limit,222.25,221.22,224.3,closed,2026-12-08,222.02,2026-12-10,224.3,target,2,2.85,225.2
+2026-12-07,EGP,Real Estate,Mid cap,short,Downtrend rally,58,mixed,limit,197.38,203.56,185.03,open,2026-12-08,197.38,,,,8,,194.98
+2026-12-07,BBWI,Consumer Discretionary,Mid cap,short,Breakdown,57,mixed,stop,16.57,17.91,13.88,open,2026-12-09,16.57,,,,7,,15.02
+2026-12-07,GIS,Consumer Staples,Large cap,short,Downtrend rally,56,mixed,limit,33.2,34.83,29.94,expired,,,2026-12-10,,,,,31.91
+2026-12-04,ARWR,Health Care,Mid cap,short,Downtrend rally,80,mixed,limit,52,56.28,43.44,expired,,,2026-12-09,,,,,49.51
+2026-12-04,BSY,Information Technology,Mid cap,long,Uptrend pullback,80,mixed,limit,42.83,41.42,45.65,closed,2026-12-07,42.83,2026-12-10,41.15,stop (gap),3,-1.19,40.72
+2026-12-04,CAT,Industrials,Large cap,short,Downtrend rally,80,mixed,limit,586.44,612.14,535.04,expired,,,2026-12-09,,,,,574.87
+2026-12-04,MTD,Health Care,Large cap,long,Uptrend pullback,80,mixed,limit,1711.17,1664.35,1804.81,closed,2026-12-07,1699.67,2026-12-10,1664.35,stop,3,-1,1665.34
+2026-12-04,RVTY,Health Care,Large cap,long,Uptrend pullback,80,mixed,limit,157.53,150.53,171.54,closed,2026-12-07,155.53,2026-12-09,150.53,stop,2,-1,151.54
+2026-12-04,TREX,Industrials,Mid cap,long,Uptrend pullback,80,mixed,limit,54.21,52.08,58.47,closed,2026-12-07,54.06,2026-12-08,52.08,stop,1,-1,53.49
+2026-12-04,BKR,Energy,Large cap,short,Downtrend rally,79,mixed,limit,48.91,50.56,45.61,closed,2026-12-07,48.91,2026-12-11,45.61,target,4,2,46.39
+2026-12-04,MORN,Financials,Mid cap,long,Uptrend pullback,79,mixed,limit,236.11,228.94,250.45,expired,,,2026-12-09,,,,,242.19
+2026-12-04,MSTR,,Large cap,short,Breakdown,79,mixed,stop,63.1,72.99,43.34,open,2026-12-07,63.1,,,,9,,59.15
+2026-12-04,AHR,Real Estate,Mid cap,long,Breakout,78,mixed,stop,62.55,60.43,66.79,closed,2026-12-07,63.09,2026-12-10,60.43,stop,3,-1,61.31
+2026-12-04,CHDN,Consumer Discretionary,Mid cap,long,Uptrend pullback,78,mixed,limit,95.42,90.9,104.47,closed,2026-12-08,95.42,2026-12-14,90.9,stop,4,-1,90.75
+2026-12-04,BAH,Industrials,Mid cap,long,Breakout,77,mixed,stop,103.25,97.5,114.74,open,2026-12-07,104.83,,,,9,,107.1
+2026-12-04,DASH,Consumer Discretionary,Large cap,short,Downtrend rally,77,mixed,limit,171.39,179.24,155.69,closed,2026-12-07,172.05,2026-12-07,179.24,stop,0,-1,180.59
+2026-12-04,KDP,Consumer Staples,Large cap,long,Uptrend pullback,77,mixed,limit,35.16,34.11,37.26,closed,2026-12-07,35.16,2026-12-09,34.11,stop,2,-1,34.18
+2026-12-04,SWK,Industrials,Large cap,long,Uptrend pullback,77,mixed,limit,109.58,105.79,117.16,closed,2026-12-07,109.21,2026-12-09,105.79,stop,2,-1,106.98
+2026-12-04,WMT,Consumer Staples,Large cap,long,Uptrend pullback,77,mixed,limit,126.76,123.97,132.34,closed,2026-12-07,126.76,2026-12-10,123.97,stop,3,-1,124.37
+2026-12-04,AFG,Financials,Mid cap,long,Uptrend pullback,76,mixed,limit,155.44,152.36,161.61,closed,2026-12-07,155.44,2026-12-08,152.36,stop,1,-1,153.13
+2026-12-04,AVY,Materials,Large cap,long,Uptrend pullback,76,mixed,limit,186.44,182.33,194.66,closed,2026-12-07,186.44,2026-12-10,182.29,stop (gap),3,-1.01,179.69
+2026-12-04,BG,Consumer Staples,Large cap,short,Downtrend rally,76,mixed,limit,91.01,94.5,84.03,open,2026-12-07,91.43,,,,9,,87.03
+2026-12-04,CW,Industrials,Mid cap,short,Downtrend rally,76,mixed,limit,471.38,489.63,434.89,closed,2026-12-09,474,2026-12-15,489.63,stop,4,-1,474.51
+2026-12-04,HAS,Consumer Discretionary,Large cap,long,Uptrend pullback,76,mixed,limit,112.62,109.45,118.96,closed,2026-12-08,112.62,2026-12-09,118.96,target,1,2,120.2
+2026-12-04,WHR,Consumer Discretionary,Mid cap,short,Breakdown,76,mixed,stop,23.55,27.4,15.85,open,2026-12-07,23.55,,,,9,,22.18
+2026-12-04,BWA,Consumer Discretionary,Mid cap,short,Downtrend rally,75,mixed,limit,51.22,53.17,47.32,expired,,,2026-12-09,,,,,49.49
+2026-12-04,FIX,Industrials,Large cap,short,Downtrend rally,75,mixed,limit,1183.17,1296.46,956.58,expired,,,2026-12-09,,,,,1159.88
+2026-12-04,GLW,Information Technology,Large cap,short,Downtrend rally,75,mixed,limit,112.93,124.26,90.27,expired,,,2026-12-09,,,,,108.51
+2026-12-04,HCA,Health Care,Large cap,long,Uptrend pullback,75,mixed,limit,470.63,444.78,522.33,open,2026-12-07,470.63,,,,9,,490.26
+2026-12-04,IESC,Industrials,Mid cap,short,Downtrend rally,75,mixed,limit,193.52,214.2,152.17,expired,,,2026-12-09,,,,,188.18
+2026-12-04,LAMR,Real Estate,Mid cap,long,Uptrend pullback,75,mixed,limit,155.25,152.14,161.47,closed,2026-12-07,155.25,2026-12-14,152.14,stop,5,-1,151.67
+2026-12-04,MLI,Industrials,Mid cap,short,Downtrend rally,75,mixed,limit,53.22,54.82,50.02,expired,,,2026-12-09,,,,,52.36
+2026-12-04,PGR,Financials,Large cap,long,Uptrend pullback,75,mixed,limit,229.16,223.88,239.73,closed,2026-12-07,229.16,2026-12-11,223.88,stop,4,-1,223.23
+2026-12-04,PKG,Materials,Large cap,long,Uptrend pullback,75,mixed,limit,247.32,240.8,260.35,closed,2026-12-07,247.32,2026-12-10,240.8,stop,3,-1,238.67
+2026-12-04,SLB,Energy,Large cap,short,Downtrend rally,75,mixed,limit,48.43,50.54,44.21,closed,2026-12-07,48.43,2026-12-11,44.21,target,4,2,44.11
+2026-12-04,TRI,,Large cap,long,Uptrend pullback,75,mixed,limit,110.27,103.94,122.92,closed,2026-12-07,110.27,2026-12-14,103.94,stop,5,-1,104.2
+2026-12-04,ALK,Industrials,Mid cap,short,Downtrend rally,74,mixed,limit,36.83,38.58,33.33,expired,,,2026-12-09,,,,,35.76
+2026-12-04,CCI,Real Estate,Large cap,long,Uptrend pullback,74,mixed,limit,85.9,81.79,94.11,open,2026-12-07,85.9,,,,9,,90.03
+2026-12-04,FORM,Information Technology,Mid cap,short,Downtrend rally,74,mixed,limit,79.83,90.54,58.41,expired,,,2026-12-09,,,,,78
+2026-12-04,HLT,Consumer Discretionary,Large cap,long,Uptrend pullback,74,mixed,limit,369.84,362.26,385,closed,2026-12-07,369.84,2026-12-14,362.26,stop,5,-1,360.79
+2026-12-04,MCK,Health Care,Large cap,long,Uptrend pullback,74,mixed,limit,1073.8,1034.93,1151.55,closed,2026-12-07,1073.8,2026-12-16,1030.42,stop (gap),7,-1.12,1036.58
+2026-12-04,PFE,Health Care,Large cap,long,Uptrend pullback,74,mixed,limit,28.86,27.89,30.79,closed,2026-12-07,28.86,2026-12-11,27.89,stop,4,-1,27.82
+2026-12-04,SPXC,Industrials,Mid cap,short,Downtrend rally,74,mixed,limit,146.01,155.17,127.68,open,2026-12-09,146.01,,,,7,,151.73
+2026-12-04,TMO,Health Care,Large cap,long,Uptrend pullback,74,mixed,limit,705.92,671.2,775.36,closed,2026-12-07,702.02,2026-12-11,670.99,stop (gap),4,-1.01,671.34
+2026-12-04,UTHR,Health Care,Mid cap,long,Uptrend pullback,74,mixed,limit,565.24,536.67,622.38,open,2026-12-07,559.87,,,,9,,561.23
+2026-12-04,AIG,Financials,Large cap,long,Uptrend pullback,73,mixed,limit,80.25,78.66,83.43,closed,2026-12-07,80.25,2026-12-08,78.66,stop,1,-1,79.28
+2026-12-04,BROS,Consumer Discretionary,Mid cap,short,Downtrend rally,73,mixed,limit,35.36,37.49,31.11,closed,2026-12-07,35.71,2026-12-09,37.49,stop,2,-1,35.65
+2026-12-04,CL,Consumer Staples,Large cap,long,Uptrend pullback,73,mixed,limit,99.08,96.52,104.2,closed,2026-12-07,99.08,2026-12-11,96.52,stop,4,-1,96.65
+2026-12-04,COIN,Financials,Large cap,short,Breakdown,73,mixed,stop,90.25,100.2,70.33,expired,,,2026-12-09,,,,,107.39
+2026-12-04,DHR,Health Care,Large cap,long,Uptrend pullback,73,mixed,limit,232.6,221.68,254.45,closed,2026-12-07,232.48,2026-12-11,221.55,stop (gap),4,-1.01,222.37
+2026-12-04,EHC,Health Care,Mid cap,long,Uptrend pullback,73,mixed,limit,137.28,129.97,151.89,closed,2026-12-07,137.28,2026-12-14,129.97,stop,5,-1,130.01
+2026-12-04,EME,Industrials,Large cap,short,Downtrend rally,73,mixed,limit,669.82,713.22,583.02,expired,,,2026-12-09,,,,,667.05
+2026-12-04,ESS,Real Estate,Large cap,long,Uptrend pullback,73,mixed,limit,276.45,269.25,290.86,closed,2026-12-07,276.45,2026-12-09,269.25,stop,2,-1,269.07
+2026-12-04,KBH,Consumer Discretionary,Mid cap,short,Downtrend rally,73,mixed,limit,46.56,48.8,42.09,closed,2026-12-07,47.92,2026-12-14,42.09,target,5,6.63,41.69
+2026-12-04,KLAC,Information Technology,Large cap,short,Downtrend rally,73,mixed,limit,145.65,159.49,117.98,expired,,,2026-12-09,,,,,143.6
+2026-12-04,MCO,Financials,Large cap,long,Uptrend pullback,73,mixed,limit,491.57,472.78,529.15,expired,,,2026-12-09,,,,,498.46
+2026-12-04,THG,Financials,Mid cap,long,Uptrend pullback,73,mixed,limit,242.44,235.75,255.81,closed,2026-12-07,242.44,2026-12-10,235.75,stop,3,-1,235.61
+2026-12-04,VRSK,Industrials,Large cap,long,Uptrend pullback,73,mixed,limit,202.52,194.79,217.99,open,2026-12-07,202.52,,,,9,,206.91
+2026-12-04,ASH,Materials,Mid cap,long,Uptrend pullback,72,mixed,limit,72.31,70.55,75.83,open,2026-12-07,72.25,,,,9,,71.43
+2026-12-04,CGNX,Information Technology,Mid cap,short,Downtrend rally,72,mixed,limit,49.99,53.28,43.41,expired,,,2026-12-09,,,,,48.79
+2026-12-04,CINF,Financials,Large cap,long,Uptrend pullback,72,mixed,limit,188.6,184,197.8,closed,2026-12-07,188.6,2026-12-10,183.98,stop (gap),3,-1,180.66
+2026-12-04,CMI,Industrials,Large cap,short,Downtrend rally,72,mixed,limit,444.05,466.02,400.12,open,2026-12-09,444.05,,,,7,,433.24
+2026-12-04,FTNT,Information Technology,Large cap,long,Breakout,72,mixed,stop,179.72,166.52,206.11,closed,2026-12-07,179.9,2026-12-15,166.52,stop,6,-1,171.6
+2026-12-04,HXL,Industrials,Mid cap,short,Downtrend rally,72,mixed,limit,78.3,80.74,73.43,closed,2026-12-08,78.3,2026-12-11,73.43,target,3,2,75.98
+2026-12-04,IBKR,Financials,Large cap,short,Downtrend rally,72,mixed,limit,75.04,78.96,67.2,closed,2026-12-07,75.04,2026-12-09,79.098,stop (gap),2,-1.04,79.73
+2026-12-04,JKHY,Financials,Large cap,long,Uptrend pullback,72,mixed,limit,174.54,168.19,187.24,closed,2026-12-07,174.54,2026-12-08,168.19,stop,1,-1,161.78
+2026-12-04,JNJ,Health Care,Large cap,long,Uptrend pullback,72,mixed,limit,268.29,261.02,282.83,closed,2026-12-07,268.29,2026-12-10,261.02,stop,3,-1,257.19
+2026-12-04,MKSI,Information Technology,Mid cap,short,Downtrend rally,72,mixed,limit,208.82,230.72,165.02,expired,,,2026-12-09,,,,,202.2
+2026-12-04,NOVT,Information Technology,Mid cap,short,Downtrend rally,72,mixed,limit,124.52,132.31,108.92,closed,2026-12-09,124.52,2026-12-17,132.38,stop (gap),6,-1.01,134.1
+2026-12-04,RDDT,Communication Services,Large cap,short,Downtrend rally,72,mixed,limit,97.39,103.41,85.35,closed,2026-12-07,97.9,2026-12-18,103.41,stop,9,-1,107.84
+2026-12-04,TRMB,Information Technology,Large cap,short,Downtrend rally,72,mixed,limit,54.4,56.32,50.56,closed,2026-12-07,54.69,2026-12-16,56.32,stop,7,-1,55.48
+2026-12-04,BA,Industrials,Large cap,short,Downtrend rally,71,mixed,limit,169.49,179.08,150.31,expired,,,2026-12-09,,,,,162.4
+2026-12-04,CAH,Health Care,Large cap,long,Uptrend pullback,71,mixed,limit,270.11,261.74,286.85,closed,2026-12-07,270.11,2026-12-15,261.74,stop,6,-1,263.89
+2026-12-04,CUZ,Real Estate,Mid cap,long,Uptrend pullback,71,mixed,limit,29.53,28.82,30.94,closed,2026-12-07,29.53,2026-12-16,28.82,stop,7,-1,28.92
+2026-12-04,MET,Financials,Large cap,long,Uptrend pullback,71,mixed,limit,99.53,97.14,104.31,closed,2026-12-07,99.53,2026-12-10,97.14,stop,3,-1,91.56
+2026-12-04,PNW,Utilities,Large cap,long,Uptrend pullback,71,mixed,limit,105.32,102.51,110.94,closed,2026-12-07,105.32,2026-12-08,102.51,stop,1,-1,101.45
+2026-12-04,ROK,Industrials,Large cap,short,Downtrend rally,71,mixed,limit,402.62,416.37,375.11,expired,,,2026-12-09,,,,,399.31
+2026-12-04,BAX,Health Care,Large cap,long,Uptrend pullback,70,mixed,limit,26.57,24.99,29.72,open,2026-12-07,26.57,,,,9,,25.75
+2026-12-04,C,Financials,Large cap,short,Downtrend rally,70,mixed,limit,116.59,121.66,106.45,closed,2026-12-07,116.59,2026-12-14,106.45,target,5,2,106.32
+2026-12-04,CEG,Utilities,Large cap,short,Downtrend rally,70,mixed,limit,248.05,272.59,198.97,expired,,,2026-12-09,,,,,242.32
+2026-12-04,CHE,Health Care,Mid cap,long,Uptrend pullback,70,mixed,limit,556.22,528.99,610.69,closed,2026-12-07,556.22,2026-12-09,528.99,stop,2,-1,525.16
+2026-12-04,DOCN,Information Technology,Mid cap,short,Downtrend rally,70,mixed,limit,80.88,89.97,62.69,expired,,,2026-12-09,,,,,80.69
+2026-12-04,DUOL,Consumer Discretionary,Mid cap,long,Uptrend pullback,70,mixed,limit,161.3,143.33,197.23,open,2026-12-08,160.75,,,,8,,176.68
+2026-12-04,ETN,Industrials,Large cap,short,Downtrend rally,70,mixed,limit,342.78,367.08,294.18,expired,,,2026-12-09,,,,,336.56
+2026-12-04,LITE,Information Technology,Large cap,short,Downtrend rally,70,mixed,limit,577.87,650.5,432.6,closed,2026-12-09,577.87,2026-12-17,654.18,stop (gap),6,-1.05,699.42
+2026-12-04,MTSI,Information Technology,Mid cap,short,Downtrend rally,70,mixed,limit,226.35,257.24,164.57,closed,2026-12-09,226.35,2026-12-17,265.008,stop (gap),6,-1.25,271.1
+2026-12-04,PATH,Information Technology,Mid cap,short,Breakdown,70,mixed,stop,10.01,11.44,7.15,open,2026-12-07,10.01,,,,9,,9.12
+2026-12-04,RMD,Health Care,Large cap,long,Uptrend pullback,70,mixed,limit,239.68,228.38,262.27,open,2026-12-07,239.68,,,,9,,240.82
+2026-12-04,RS,Materials,Mid cap,long,Uptrend pullback,70,mixed,limit,429.8,413.93,461.53,closed,2026-12-07,428.99,2026-12-08,413.93,stop,1,-1,412.42
+2026-12-04,STX,Information Technology,Large cap,short,Downtrend rally,70,mixed,limit,543.12,626.47,376.43,expired,,,2026-12-09,,,,,537.92
+2026-12-04,TEL,Information Technology,Large cap,long,Uptrend pullback,70,mixed,limit,216.61,208.62,232.59,closed,2026-12-07,212.35,2026-12-09,208.62,stop,2,-1,210.02
+2026-12-04,THC,Health Care,Mid cap,long,Uptrend pullback,70,mixed,limit,281.2,264.59,314.42,open,2026-12-07,281.2,,,,9,,297.24
+2026-12-04,TT,Industrials,Large cap,short,Downtrend rally,70,mixed,limit,422.35,440.07,386.9,expired,,,2026-12-09,,,,,413.26
+2026-12-04,WDC,Information Technology,Large cap,short,Downtrend rally,70,mixed,limit,315.64,351.14,244.63,expired,,,2026-12-09,,,,,315.12
+2026-12-04,WLK,Materials,Mid cap,short,Downtrend rally,70,mixed,limit,60.93,63.1,56.59,closed,2026-12-07,60.93,2026-12-10,56.59,target,3,2,56.43
+2026-12-04,WMS,Industrials,Mid cap,short,Downtrend rally,70,mixed,limit,120.14,124.91,110.6,open,2026-12-07,120.14,,,,9,,114.81
+2026-12-04,ABBV,Health Care,Large cap,long,Uptrend pullback,69,mixed,limit,289.55,281.7,305.26,closed,2026-12-07,289.55,2026-12-15,281.7,stop,6,-1,280.53
+2026-12-04,AIZ,Financials,Large cap,long,Uptrend pullback,69,mixed,limit,315.01,306.04,332.95,closed,2026-12-07,315.01,2026-12-10,306.04,stop,3,-1,305.79
+2026-12-04,CRWV,,Large cap,short,Downtrend rally,69,mixed,limit,47.94,58.48,26.85,expired,,,2026-12-09,,,,,46.94
+2026-12-04,EG,Financials,Large cap,long,Uptrend pullback,69,mixed,limit,416.28,405.05,438.73,closed,2026-12-07,416.28,2026-12-10,405.05,stop,3,-1,402.44
+2026-12-04,GOOG,Communication Services,Large cap,short,Downtrend rally,69,mixed,limit,281.53,298.85,246.89,open,2026-12-07,286.35,,,,9,,278.61
+2026-12-04,GOOGL,Communication Services,Large cap,short,Downtrend rally,69,mixed,limit,285.17,302.49,250.53,open,2026-12-07,290.52,,,,9,,282.49
+2026-12-04,HUBB,Industrials,Large cap,short,Downtrend rally,69,mixed,limit,442.85,460.39,407.78,open,2026-12-07,442.85,,,,9,,435.4
