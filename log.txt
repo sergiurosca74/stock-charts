@@ -1,0 +1,18 @@
+[1s] S&P 500: 503
+[21s] Nasdaq 100: 101
+[21s] S&P 400: 400
+[22s] Alpaca assets: 14449
+[23s] candles 100/921
+[23s] candles 200/921
+[24s] candles 300/921
+[24s] candles 400/921
+[25s] candles 500/921
+[25s] candles 600/921
+[26s] candles 700/921
+[26s] candles 800/921
+[27s] candles 900/921
+[27s] candles 921/921
+[27s] as of 2026-12-31, market down
+[34s] earnings dates: 1259
+[34s] scanned 906 (no data 5, stale 0, illiquid 7); ideas 84, near-setups 426
+[34s] autopilot: equity 95942.49, 8 open, 2 pending, 2 new orders; idea tracker: 1794 ideas, 691 closed
